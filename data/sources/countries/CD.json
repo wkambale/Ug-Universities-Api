@@ -1,0 +1,32 @@
+{
+  "country": "CD",
+  "country_name": "Democratic Republic of the Congo",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "cd_minesu",
+      "name": "Ministere de l'Enseignement Superieur et Universitaire",
+      "abbreviation": "MINESU",
+      "website": "https://minesursi.gouv.cd/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "cd_minesu_register",
+      "source_type": "official_government",
+      "source_name": "MINESU Official Directory of Authorized Higher Education Institutions",
+      "source_url": "https://minesursi.gouv.cd/",
+      "publisher": "MINESU (Democratic Republic of the Congo)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National ministry responsible for authorization and ministerial decrees for universities and instituts superieurs."
+    }
+  ],
+  "collection_methodology": "Phase 4 (Central Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Democratic Republic of the Congo; coverage status remains source_mapped.",
+    "Source mapping complete. Track provincial campuses and ministerial closure decrees carefully."
+  ]
+}

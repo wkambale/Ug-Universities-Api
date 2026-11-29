@@ -1,0 +1,32 @@
+{
+  "country": "CM",
+  "country_name": "Cameroon",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "cm_minesup",
+      "name": "Ministere de l'Enseignement Superieur",
+      "abbreviation": "MINESUP",
+      "website": "https://www.minesup.gov.cm/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "cm_minesup_register",
+      "source_type": "official_government",
+      "source_name": "MINESUP State Universities and Private Higher Education Institutes Directory",
+      "source_url": "https://www.minesup.gov.cm/",
+      "publisher": "MINESUP (Cameroon)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National ministry authorizing state universities and Instituts Prives d'Enseignement Superieur (IPES)."
+    }
+  ],
+  "collection_methodology": "Phase 3 (West Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Cameroon; coverage status remains source_mapped.",
+    "Source mapping complete. Support bilingual French and English official and alternative names."
+  ]
+}

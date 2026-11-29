@@ -1,0 +1,32 @@
+{
+  "country": "GQ",
+  "country_name": "Equatorial Guinea",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "gq_meud",
+      "name": "Ministerio de Educacion, Ensenanza Universitaria y Deportes",
+      "abbreviation": "MEUD",
+      "website": null,
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "gq_meud_decrees",
+      "source_type": "official_government",
+      "source_name": "MEUD Statutory Higher Education Decrees",
+      "source_url": null,
+      "publisher": "MEUD (Equatorial Guinea)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "No stable dedicated online registry URL has been verified; institutional collection relies on official state decrees and institutional portals."
+    }
+  ],
+  "collection_methodology": "Phase 4 (Central Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Equatorial Guinea; coverage status remains source_mapped.",
+    "Source mapping complete. Dedicated online registry URL is unverified and intentionally left null."
+  ]
+}

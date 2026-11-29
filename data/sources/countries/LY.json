@@ -1,0 +1,32 @@
+{
+  "country": "LY",
+  "country_name": "Libya",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "ly_qaa",
+      "name": "National Center for Quality Assurance and Accreditation of Educational and Training Institutions",
+      "abbreviation": "QAA",
+      "website": "https://qaa.ly/",
+      "authority_type": "accreditation_agency"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "ly_qaa_register",
+      "source_type": "regulatory_authority",
+      "source_name": "QAA Accredited Higher Education Institutions Register",
+      "source_url": "https://qaa.ly/",
+      "publisher": "National Center for Quality Assurance and Accreditation (Libya)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National center publishing institutional accreditation decisions for Libyan public and private universities."
+    }
+  ],
+  "collection_methodology": "Phase 6 (North Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Libya; coverage status remains source_mapped.",
+    "Source mapping complete. Capture Arabic and English names and accreditation validity dates when published."
+  ]
+}

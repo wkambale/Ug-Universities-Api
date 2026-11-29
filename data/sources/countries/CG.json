@@ -1,0 +1,32 @@
+{
+  "country": "CG",
+  "country_name": "Republic of the Congo",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "cg_mesrsit",
+      "name": "Ministere de l'Enseignement Superieur, de la Recherche Scientifique et de l'Innovation Technologique",
+      "abbreviation": "MESRSIT",
+      "website": "https://enseignement-superieur.gouv.cg/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "cg_mesrsit_register",
+      "source_type": "official_government",
+      "source_name": "MESRSIT Accredited Public and Private Institutions Directory",
+      "source_url": "https://enseignement-superieur.gouv.cg/",
+      "publisher": "MESRSIT (Republic of the Congo)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National ministry governing public universities and approved private higher education establishments."
+    }
+  ],
+  "collection_methodology": "Phase 4 (Central Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Republic of the Congo; coverage status remains source_mapped.",
+    "Source mapping complete. Distinguish Republic of the Congo (CG) clearly from Democratic Republic of the Congo (CD)."
+  ]
+}

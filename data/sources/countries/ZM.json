@@ -1,0 +1,32 @@
+{
+  "country": "ZM",
+  "country_name": "Zambia",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "zm_hea",
+      "name": "Higher Education Authority",
+      "abbreviation": "HEA",
+      "website": "https://www.hea.org.zm/",
+      "authority_type": "accreditation_agency"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "zm_hea_register",
+      "source_type": "regulatory_authority",
+      "source_name": "HEA Registered Higher Education Institutions Directory",
+      "source_url": "https://www.hea.org.zm/",
+      "publisher": "Higher Education Authority (Zambia)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Statutory authority publishing registered public and private higher education institutions and deregistration notices in Zambia."
+    }
+  ],
+  "collection_methodology": "Phase 5 (Southern Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Zambia; coverage status remains source_mapped.",
+    "Source mapping complete. Track HEA deregistration and suspension notices carefully."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "country": "TD",
+  "country_name": "Chad",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "td_mesrsfp",
+      "name": "Ministere de l'Enseignement Superieur, de la Recherche Scientifique et de la Formation Professionnelle",
+      "abbreviation": "MESRSFP",
+      "website": "https://mesrsfp.gouv.td/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "td_mesrsfp_register",
+      "source_type": "official_government",
+      "source_name": "MESRSFP Recognized Higher Education Institutions Directory",
+      "source_url": "https://mesrsfp.gouv.td/",
+      "publisher": "MESRSFP (Chad)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National ministry responsible for public universities and private higher education authorization in Chad."
+    }
+  ],
+  "collection_methodology": "Phase 4 (Central Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Chad; coverage status remains source_mapped.",
+    "Source mapping complete. Support French and Arabic institutional naming conventions."
+  ]
+}

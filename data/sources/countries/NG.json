@@ -1,0 +1,32 @@
+{
+  "country": "NG",
+  "country_name": "Nigeria",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "ng_nuc",
+      "name": "National Universities Commission",
+      "abbreviation": "NUC",
+      "website": "https://www.nuc.edu.ng/",
+      "authority_type": "national_council"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "ng_nuc_register",
+      "source_type": "regulatory_authority",
+      "source_name": "NUC Approved Federal, State, and Private Universities Directory",
+      "source_url": "https://www.nuc.edu.ng/",
+      "publisher": "National Universities Commission (Nigeria)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Primary federal statutory regulator for Nigerian universities. Separate councils oversee polytechnics (NBTE) and colleges of education (NCCE)."
+    }
+  ],
+  "collection_methodology": "Phase 3 (West Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Nigeria; coverage status remains source_mapped.",
+    "Source mapping complete. Separate registers from NBTE and NCCE should be mapped when expanding beyond degree-awarding universities."
+  ]
+}

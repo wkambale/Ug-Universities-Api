@@ -1,0 +1,32 @@
+{
+  "country": "MZ",
+  "country_name": "Mozambique",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "mz_cnaq",
+      "name": "Conselho Nacional de Avaliacao da Qualidade do Ensino Superior",
+      "abbreviation": "CNAQ",
+      "website": "https://www.cnaq.ac.mz/",
+      "authority_type": "accreditation_agency"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "mz_cnaq_register",
+      "source_type": "regulatory_authority",
+      "source_name": "CNAQ Accredited Higher Education Institutions Registry",
+      "source_url": "https://www.cnaq.ac.mz/",
+      "publisher": "CNAQ (Mozambique)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National quality evaluation and accreditation council for higher education in Mozambique."
+    }
+  ],
+  "collection_methodology": "Phase 5 (Southern Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Mozambique; coverage status remains source_mapped.",
+    "Source mapping complete. Preserve Portuguese official names and regional campuses."
+  ]
+}

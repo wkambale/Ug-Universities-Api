@@ -1,0 +1,32 @@
+{
+  "country": "MW",
+  "country_name": "Malawi",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "mw_nche",
+      "name": "National Council for Higher Education",
+      "abbreviation": "NCHE",
+      "website": "https://www.nche.ac.mw/",
+      "authority_type": "national_council"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "mw_nche_register",
+      "source_type": "regulatory_authority",
+      "source_name": "NCHE Accredited Public and Private Higher Education Institutions",
+      "source_url": "https://www.nche.ac.mw/",
+      "publisher": "National Council for Higher Education (Malawi)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Primary regulator publishing accredited public and private universities in Malawi, including delinked constituent colleges of UNIMA."
+    }
+  ],
+  "collection_methodology": "Phase 5 (Southern Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Malawi; coverage status remains source_mapped.",
+    "Source mapping complete. Model delinked public universities (such as MUBAS, KUHeS, and LUANAR) with clear historical lineage."
+  ]
+}

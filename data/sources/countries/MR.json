@@ -1,0 +1,32 @@
+{
+  "country": "MR",
+  "country_name": "Mauritania",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "mr_amaqes",
+      "name": "Autorite Mauritanienne d'Assurance Qualite de l'Enseignement Superieur",
+      "abbreviation": "AMAQES",
+      "website": "https://www.amaqes.mr/",
+      "authority_type": "accreditation_agency"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "mr_amaqes_register",
+      "source_type": "regulatory_authority",
+      "source_name": "AMAQES Higher Education Quality Assurance Directory",
+      "source_url": "https://www.amaqes.mr/",
+      "publisher": "AMAQES (Mauritania)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National quality assurance authority evaluating public and private higher education establishments in Mauritania."
+    }
+  ],
+  "collection_methodology": "Phase 6 (North Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Mauritania; coverage status remains source_mapped.",
+    "Source mapping complete. Capture Arabic and French official institutional names."
+  ]
+}

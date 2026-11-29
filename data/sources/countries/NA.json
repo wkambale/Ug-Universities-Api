@@ -1,0 +1,32 @@
+{
+  "country": "NA",
+  "country_name": "Namibia",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "na_nche",
+      "name": "National Council for Higher Education",
+      "abbreviation": "NCHE",
+      "website": "https://www.nche.org.na/",
+      "authority_type": "national_council"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "na_nche_register",
+      "source_type": "regulatory_authority",
+      "source_name": "NCHE Registered Higher Education Institutions Directory",
+      "source_url": "https://www.nche.org.na/",
+      "publisher": "National Council for Higher Education (Namibia)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Statutory council overseeing public and registered private higher education institutions in Namibia."
+    }
+  ],
+  "collection_methodology": "Phase 5 (Southern Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Namibia; coverage status remains source_mapped.",
+    "Source mapping complete. Record institutional renamings (such as Polytechnic of Namibia to NUST) as former_names."
+  ]
+}

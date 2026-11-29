@@ -1,0 +1,32 @@
+{
+  "country": "CF",
+  "country_name": "Central African Republic",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "cf_mesrsit",
+      "name": "Ministere de l'Enseignement Superieur, de la Recherche Scientifique et de l'Innovation Technologique",
+      "abbreviation": "MESRSIT",
+      "website": null,
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "cf_mesrsit_decrees",
+      "source_type": "official_government",
+      "source_name": "MESRSIT Official Ministerial Decrees and Public Notices",
+      "source_url": null,
+      "publisher": "MESRSIT (Central African Republic)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "No stable dedicated ministerial portal URL has been verified; institutional data collection relies on published official decrees and institutional citations."
+    }
+  ],
+  "collection_methodology": "Phase 4 (Central Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Central African Republic; coverage status remains source_mapped.",
+    "Source mapping complete. Dedicated online registry URL is unverified and intentionally left null rather than assumed."
+  ]
+}

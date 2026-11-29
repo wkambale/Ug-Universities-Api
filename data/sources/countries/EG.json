@@ -1,0 +1,39 @@
+{
+  "country": "EG",
+  "country_name": "Egypt",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "eg_scu",
+      "name": "Supreme Council of Universities",
+      "abbreviation": "SCU",
+      "website": "https://scu.eg/",
+      "authority_type": "national_council"
+    },
+    {
+      "authority_key": "eg_naqaae",
+      "name": "National Authority for Quality Assurance and Accreditation of Education",
+      "abbreviation": "NAQAAE",
+      "website": "https://naqaae.eg/",
+      "authority_type": "accreditation_agency"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "eg_scu_register",
+      "source_type": "regulatory_authority",
+      "source_name": "SCU Public, Private, and National Universities Directory",
+      "source_url": "https://scu.eg/",
+      "publisher": "Supreme Council of Universities (Egypt)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Primary governing council for public universities alongside NAQAAE accreditation records."
+    }
+  ],
+  "collection_methodology": "Phase 6 (North Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Egypt; coverage status remains source_mapped.",
+    "Source mapping complete. Support Arabic and English official and alternative names during collection."
+  ]
+}

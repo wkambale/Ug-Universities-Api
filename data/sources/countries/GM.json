@@ -1,0 +1,32 @@
+{
+  "country": "GM",
+  "country_name": "Gambia",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "gm_naqaa",
+      "name": "National Accreditation and Quality Assurance Authority",
+      "abbreviation": "NAQAA",
+      "website": "https://naqaa.gm/",
+      "authority_type": "accreditation_agency"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "gm_naqaa_register",
+      "source_type": "regulatory_authority",
+      "source_name": "NAQAA Registered and Accredited Tertiary Institutions",
+      "source_url": "https://naqaa.gm/",
+      "publisher": "NAQAA (The Gambia)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Statutory authority accrediting tertiary and higher education institutions in The Gambia."
+    }
+  ],
+  "collection_methodology": "Phase 3 (West Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Gambia; coverage status remains source_mapped.",
+    "Source mapping complete. Capture NAQAA registration and accreditation distinction accurately."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "country": "AO",
+  "country_name": "Angola",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "ao_mescti",
+      "name": "Ministerio do Ensino Superior, Ciencia, Tecnologia e Inovacao",
+      "abbreviation": "MESCTI",
+      "website": "https://mescti.gov.ao/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "ao_mescti_register",
+      "source_type": "official_government",
+      "source_name": "MESCTI Instituicoes de Ensino Superior Register",
+      "source_url": "https://mescti.gov.ao/",
+      "publisher": "MESCTI (Angola)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National ministry overseeing public and private higher education institutions in Angola alongside INAAREES quality evaluations."
+    }
+  ],
+  "collection_methodology": "Phase 4 (Central Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Angola; coverage status remains source_mapped.",
+    "Source mapping complete. Record Portuguese official names accurately."
+  ]
+}

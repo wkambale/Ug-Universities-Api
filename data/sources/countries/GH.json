@@ -1,0 +1,32 @@
+{
+  "country": "GH",
+  "country_name": "Ghana",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "gh_gtec",
+      "name": "Ghana Tertiary Education Commission",
+      "abbreviation": "GTEC",
+      "website": "https://gtec.edu.gh/",
+      "authority_type": "national_council"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "gh_gtec_register",
+      "source_type": "regulatory_authority",
+      "source_name": "GTEC Accredited Tertiary Institutions Register",
+      "source_url": "https://gtec.edu.gh/",
+      "publisher": "Ghana Tertiary Education Commission",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Statutory body formed by merging NCTE and NAB to regulate tertiary accreditation in Ghana."
+    }
+  ],
+  "collection_methodology": "Phase 3 (West Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Ghana; coverage status remains source_mapped.",
+    "Source mapping complete. Distinguish chartered private universities from mentoring-affiliated university colleges during ingestion."
+  ]
+}

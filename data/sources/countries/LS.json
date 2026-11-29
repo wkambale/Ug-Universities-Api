@@ -1,0 +1,32 @@
+{
+  "country": "LS",
+  "country_name": "Lesotho",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "ls_che",
+      "name": "Council on Higher Education",
+      "abbreviation": "CHE",
+      "website": "https://www.che.ac.ls/",
+      "authority_type": "national_council"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "ls_che_register",
+      "source_type": "regulatory_authority",
+      "source_name": "CHE Accredited Higher Education Institutions Register",
+      "source_url": "https://www.che.ac.ls/",
+      "publisher": "Council on Higher Education (Lesotho)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Statutory council overseeing registration and accreditation of higher education institutions in Lesotho."
+    }
+  ],
+  "collection_methodology": "Phase 5 (Southern Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Lesotho; coverage status remains source_mapped.",
+    "Source mapping complete. Capture both public universities and recognized colleges."
+  ]
+}

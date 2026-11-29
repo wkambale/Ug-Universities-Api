@@ -1,0 +1,32 @@
+{
+  "country": "TG",
+  "country_name": "Togo",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "tg_mesr",
+      "name": "Ministere de l'Enseignement Superieur et de la Recherche",
+      "abbreviation": "MESR",
+      "website": "https://edusup.gouv.tg/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "tg_mesr_register",
+      "source_type": "official_government",
+      "source_name": "MESR Higher Education Institutions Directory",
+      "source_url": "https://edusup.gouv.tg/",
+      "publisher": "MESR (Togo)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National ministry overseeing public universities and recognized private higher education establishments in Togo."
+    }
+  ],
+  "collection_methodology": "Phase 3 (West Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Togo; coverage status remains source_mapped.",
+    "Source mapping complete. Cross-check CAMES recognition where published alongside national decrees."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "country": "BW",
+  "country_name": "Botswana",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "bw_bqa",
+      "name": "Botswana Qualifications Authority",
+      "abbreviation": "BQA",
+      "website": "https://www.bqa.org.bw/",
+      "authority_type": "accreditation_agency"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "bw_bqa_register",
+      "source_type": "regulatory_authority",
+      "source_name": "BQA Registered and Accredited Education and Training Providers",
+      "source_url": "https://www.bqa.org.bw/",
+      "publisher": "Botswana Qualifications Authority",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Statutory authority maintaining the register of accredited tertiary providers in Botswana."
+    }
+  ],
+  "collection_methodology": "Phase 5 (Southern Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Botswana; coverage status remains source_mapped.",
+    "Source mapping complete. Filter for higher education degree-awarding providers during ingestion."
+  ]
+}
