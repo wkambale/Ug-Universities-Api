@@ -1,0 +1,9 @@
+{
+  "country": "BI",
+  "dataset_version": "0.1.0",
+  "last_updated": "2026-11-29",
+  "coverage_status": "partial",
+  "institution_count": 3,
+  "license": "CC BY 4.0",
+  "notes": "Phase 2 East Africa starter pack covering 3 established universities in Burundi pending full CNES and MENRS register ingestion."
+}

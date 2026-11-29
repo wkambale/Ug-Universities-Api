@@ -1,0 +1,246 @@
+[
+  {
+    "aua_id": "AUA-TZ-000001",
+    "slug": "university-of-dar-es-salaam-tz",
+    "name": "University of Dar es Salaam",
+    "official_name": "University of Dar es Salaam",
+    "abbreviation": "UDSM",
+    "country": "TZ",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.udsm.ac.tz/",
+    "official_languages": [
+      "en",
+      "sw"
+    ],
+    "campuses": [
+      {
+        "name": "Mwalimu Julius K. Nyerere Mlimani Campus",
+        "campus_type": "main",
+        "city": "Dar es Salaam",
+        "region": "Dar es Salaam",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "udsm.ac.tz",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "tz_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "tz_tcu",
+        "status": "not_verified",
+        "source_key": "tz_tcu_register",
+        "notes": "Pending individual reconciliation against the TCU Universities Registered in Tanzania list."
+      }
+    ],
+    "source_keys": [
+      "tz_tcu_register",
+      "tz_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-TZ-000002",
+    "slug": "sokoine-university-of-agriculture-tz",
+    "name": "Sokoine University of Agriculture",
+    "official_name": "Sokoine University of Agriculture",
+    "abbreviation": "SUA",
+    "country": "TZ",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.sua.ac.tz/",
+    "official_languages": [
+      "en",
+      "sw"
+    ],
+    "campuses": [
+      {
+        "name": "Edward Moringe Campus",
+        "campus_type": "main",
+        "city": "Morogoro",
+        "region": "Morogoro",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "sua.ac.tz",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "tz_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "tz_tcu",
+        "status": "not_verified",
+        "source_key": "tz_tcu_register",
+        "notes": "Pending individual reconciliation against the TCU Universities Registered in Tanzania list."
+      }
+    ],
+    "source_keys": [
+      "tz_tcu_register",
+      "tz_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-TZ-000003",
+    "slug": "muhimbili-university-of-health-and-allied-sciences-tz",
+    "name": "Muhimbili University of Health and Allied Sciences",
+    "official_name": "Muhimbili University of Health and Allied Sciences",
+    "abbreviation": "MUHAS",
+    "country": "TZ",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://muhas.ac.tz/",
+    "official_languages": [
+      "en",
+      "sw"
+    ],
+    "campuses": [
+      {
+        "name": "Upanga Main Campus",
+        "campus_type": "main",
+        "city": "Dar es Salaam",
+        "region": "Dar es Salaam",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "muhas.ac.tz",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "tz_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "tz_tcu",
+        "status": "not_verified",
+        "source_key": "tz_tcu_register",
+        "notes": "Pending individual reconciliation against the TCU Universities Registered in Tanzania list."
+      }
+    ],
+    "source_keys": [
+      "tz_tcu_register",
+      "tz_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-TZ-000004",
+    "slug": "the-university-of-dodoma-tz",
+    "name": "The University of Dodoma",
+    "official_name": "The University of Dodoma",
+    "abbreviation": "UDOM",
+    "country": "TZ",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.udom.ac.tz/",
+    "official_languages": [
+      "en",
+      "sw"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Dodoma",
+        "region": "Dodoma",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "udom.ac.tz",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "tz_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "tz_tcu",
+        "status": "not_verified",
+        "source_key": "tz_tcu_register",
+        "notes": "Pending individual reconciliation against the TCU Universities Registered in Tanzania list."
+      }
+    ],
+    "source_keys": [
+      "tz_tcu_register",
+      "tz_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-TZ-000005",
+    "slug": "nelson-mandela-african-institution-of-science-and-technology-tz",
+    "name": "Nelson Mandela African Institution of Science and Technology",
+    "official_name": "Nelson Mandela African Institution of Science and Technology",
+    "abbreviation": "NM-AIST",
+    "country": "TZ",
+    "institution_type": "specialised_higher_education_institution",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.nm-aist.ac.tz/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Tengeru Main Campus",
+        "campus_type": "main",
+        "city": "Arusha",
+        "region": "Arusha",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "nm-aist.ac.tz",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "tz_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "tz_tcu",
+        "status": "not_verified",
+        "source_key": "tz_tcu_register",
+        "notes": "Pending individual reconciliation against the TCU Universities Registered in Tanzania list."
+      }
+    ],
+    "source_keys": [
+      "tz_tcu_register",
+      "tz_official_websites"
+    ]
+  }
+]

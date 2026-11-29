@@ -1,0 +1,157 @@
+[
+  {
+    "aua_id": "AUA-BI-000001",
+    "slug": "universite-du-burundi-bi",
+    "name": "Universite du Burundi",
+    "official_name": "Universite du Burundi",
+    "abbreviation": "UB",
+    "country": "BI",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.ub.edu.bi/",
+    "alternative_names": [
+      "University of Burundi"
+    ],
+    "official_languages": [
+      "fr",
+      "rn"
+    ],
+    "campuses": [
+      {
+        "name": "Campus Mutanga",
+        "campus_type": "main",
+        "city": "Bujumbura",
+        "region": "Bujumbura Mairie",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ub.edu.bi",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "bi_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "bi_cnes",
+        "status": "not_verified",
+        "source_key": "bi_cnes_register",
+        "notes": "Pending individual reconciliation against CNES and MENRS statutory decrees."
+      }
+    ],
+    "source_keys": [
+      "bi_cnes_register",
+      "bi_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-BI-000002",
+    "slug": "hope-africa-university-bi",
+    "name": "Hope Africa University",
+    "official_name": "Hope Africa University",
+    "abbreviation": "HAU",
+    "country": "BI",
+    "institution_type": "university",
+    "ownership": "private",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "http://hopeafricauniversity.org/",
+    "alternative_names": [
+      "Universite Espoir d'Afrique"
+    ],
+    "official_languages": [
+      "en",
+      "fr"
+    ],
+    "campuses": [
+      {
+        "name": "Ngagara Campus",
+        "campus_type": "main",
+        "city": "Bujumbura",
+        "region": "Bujumbura Mairie",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "hopeafricauniversity.org",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "bi_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "bi_cnes",
+        "status": "not_verified",
+        "source_key": "bi_cnes_register",
+        "notes": "Pending individual reconciliation against CNES and MENRS statutory decrees."
+      }
+    ],
+    "source_keys": [
+      "bi_cnes_register",
+      "bi_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-BI-000003",
+    "slug": "universite-du-lac-tanganyika-bi",
+    "name": "Universite du Lac Tanganyika",
+    "official_name": "Universite du Lac Tanganyika",
+    "abbreviation": "ULT",
+    "country": "BI",
+    "institution_type": "university",
+    "ownership": "private",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.ult.bi/",
+    "alternative_names": [
+      "University of Lake Tanganyika"
+    ],
+    "official_languages": [
+      "fr"
+    ],
+    "campuses": [
+      {
+        "name": "Campus Mutanga",
+        "campus_type": "main",
+        "city": "Bujumbura",
+        "region": "Bujumbura Mairie",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ult.bi",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "bi_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "bi_cnes",
+        "status": "not_verified",
+        "source_key": "bi_cnes_register",
+        "notes": "Pending individual reconciliation against CNES and MENRS statutory decrees."
+      }
+    ],
+    "source_keys": [
+      "bi_cnes_register",
+      "bi_official_websites"
+    ]
+  }
+]

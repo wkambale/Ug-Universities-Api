@@ -1,0 +1,22 @@
+[
+  {
+    "source_key": "tz_tcu_register",
+    "source_type": "regulatory_authority",
+    "source_name": "TCU Universities Registered in Tanzania Register",
+    "source_url": "https://www.tcu.go.tz/",
+    "publisher": "Tanzania Commission for Universities",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public government regulatory information",
+    "notes": "Authoritative regulator for registered universities, university colleges, and university centres in Tanzania."
+  },
+  {
+    "source_key": "tz_official_websites",
+    "source_type": "official_institution",
+    "source_name": "Official Tanzanian University Institutional Websites",
+    "source_url": "https://www.tcu.go.tz/",
+    "publisher": "Listed Tanzanian Universities",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public institutional identification information",
+    "notes": "Official institutional websites and main campus cities cross-checked from public portals."
+  }
+]

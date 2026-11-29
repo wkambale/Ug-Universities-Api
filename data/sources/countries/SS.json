@@ -1,0 +1,40 @@
+{
+  "country": "SS",
+  "country_name": "South Sudan",
+  "coverage_status": "partial",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "ss_nche",
+      "name": "National Council for Higher Education",
+      "abbreviation": "NCHE",
+      "website": "https://www.mohest.gov.ss/",
+      "authority_type": "national_council"
+    },
+    {
+      "authority_key": "ss_mohest",
+      "name": "Ministry of Higher Education, Science and Technology",
+      "abbreviation": "MoHEST",
+      "website": "https://www.mohest.gov.ss/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "ss_mohest_register",
+      "source_type": "official_government",
+      "source_name": "MoHEST Public and Private Higher Education Institutions Directory",
+      "source_url": "https://www.mohest.gov.ss/",
+      "publisher": "Ministry of Higher Education, Science and Technology (South Sudan)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National ministry and council overseeing recognition of public and private universities in the Republic of South Sudan."
+    }
+  ],
+  "collection_methodology": "Verified starter pack covering 3 major national public universities in South Sudan with official institutional domains and MoHEST authority linkage. Private universities and remaining public universities require verification against official MoHEST and NCHE releases.",
+  "limitations": [
+    "This starter pack covers 3 public universities only; additional public universities (such as Dr. John Garang Memorial University of Science and Technology and Rumbek University) and private universities require formal source verification before addition.",
+    "Accreditation statuses remain not_verified until individual NCHE recognition dates are documented.",
+    "Campus coordinates and secondary campuses are omitted until verified."
+  ]
+}

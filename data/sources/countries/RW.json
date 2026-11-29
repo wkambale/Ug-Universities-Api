@@ -1,0 +1,40 @@
+{
+  "country": "RW",
+  "country_name": "Rwanda",
+  "coverage_status": "partial",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "rw_hec",
+      "name": "Higher Education Council",
+      "abbreviation": "HEC",
+      "website": "https://www.hec.gov.rw/",
+      "authority_type": "national_council"
+    },
+    {
+      "authority_key": "rw_mineduc",
+      "name": "Ministry of Education",
+      "abbreviation": "MINEDUC",
+      "website": "https://www.mineduc.gov.rw/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "rw_hec_register",
+      "source_type": "regulatory_authority",
+      "source_name": "HEC Accredited Higher Learning Institutions Register",
+      "source_url": "https://www.hec.gov.rw/",
+      "publisher": "Higher Education Council (Rwanda)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Primary national authority overseeing accreditation and quality assurance of public and private higher learning institutions in Rwanda."
+    }
+  ],
+  "collection_methodology": "Verified starter pack covering core Rwandan public and private higher learning institutions with official domains and HEC authority linkage. Remaining HEC-accredited institutions and regional campuses are tracked iteratively.",
+  "limitations": [
+    "This starter pack covers 4 institutions only; additional private universities, higher learning institutes, and Rwanda Polytechnic colleges require follow-up ingestion.",
+    "Accreditation statuses remain not_verified until individually reconciled against current HEC accreditation records.",
+    "Campus coordinates and constituent colleges of the University of Rwanda are omitted until verified."
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "source_key": "rw_hec_register",
+    "source_type": "regulatory_authority",
+    "source_name": "HEC Accredited Higher Learning Institutions Register",
+    "source_url": "https://www.hec.gov.rw/",
+    "publisher": "Higher Education Council (Rwanda)",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public government regulatory information",
+    "notes": "National higher education regulatory authority publishing accredited public and private higher learning institutions in Rwanda."
+  },
+  {
+    "source_key": "rw_official_websites",
+    "source_type": "official_institution",
+    "source_name": "Official Rwandan Higher Learning Institution Websites",
+    "source_url": "https://www.hec.gov.rw/",
+    "publisher": "Listed Rwandan Higher Learning Institutions",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public institutional identification information",
+    "notes": "Primary website domains and campus cities cross-checked from official institutional portals."
+  }
+]

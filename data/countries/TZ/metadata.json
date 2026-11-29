@@ -1,0 +1,9 @@
+{
+  "country": "TZ",
+  "dataset_version": "0.1.0",
+  "last_updated": "2026-11-29",
+  "coverage_status": "partial",
+  "institution_count": 5,
+  "license": "CC BY 4.0",
+  "notes": "Phase 2 East Africa starter pack covering 5 established Tanzanian public universities pending full TCU register ingestion."
+}

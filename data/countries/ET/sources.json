@@ -1,0 +1,22 @@
+[
+  {
+    "source_key": "et_eta_register",
+    "source_type": "regulatory_authority",
+    "source_name": "ETA Accredited Higher Education Institutions Register",
+    "source_url": "https://neta.gov.et/",
+    "publisher": "Education and Training Authority (Ethiopia)",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public government regulatory information",
+    "notes": "Primary federal authority responsible for accreditation and quality assurance of higher education institutions in Ethiopia."
+  },
+  {
+    "source_key": "et_official_websites",
+    "source_type": "official_institution",
+    "source_name": "Official Ethiopian University Websites",
+    "source_url": "https://moe.gov.et/",
+    "publisher": "Listed Ethiopian Federal Universities",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public institutional identification information",
+    "notes": "Primary website domains and campus cities cross-checked from official institutional portals."
+  }
+]

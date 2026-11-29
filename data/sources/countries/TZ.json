@@ -1,0 +1,40 @@
+{
+  "country": "TZ",
+  "country_name": "Tanzania",
+  "coverage_status": "partial",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "tz_tcu",
+      "name": "Tanzania Commission for Universities",
+      "abbreviation": "TCU",
+      "website": "https://www.tcu.go.tz/",
+      "authority_type": "national_council"
+    },
+    {
+      "authority_key": "tz_moest",
+      "name": "Ministry of Education, Science and Technology",
+      "abbreviation": "MoEST",
+      "website": "https://www.moe.go.tz/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "tz_tcu_register",
+      "source_type": "regulatory_authority",
+      "source_name": "TCU Universities Registered in Tanzania Register",
+      "source_url": "https://www.tcu.go.tz/",
+      "publisher": "Tanzania Commission for Universities",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Primary statutory authority publishing registered public and private universities, university colleges, and campuses in Tanzania."
+    }
+  ],
+  "collection_methodology": "Verified starter pack covering 5 established Tanzanian public universities with official domains and TCU authority linkage. Full ingestion of all TCU-registered public and private universities and university colleges is tracked iteratively.",
+  "limitations": [
+    "This starter pack covers 5 public universities only; private universities, university colleges, and university centres listed by TCU are not yet ingested.",
+    "Accreditation statuses remain not_verified until individual TCU charter and registration snapshots are recorded.",
+    "Campus coordinates and secondary campuses are omitted until verified against official institutional records."
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "source_key": "bi_cnes_register",
+    "source_type": "regulatory_authority",
+    "source_name": "CNES Higher Education Institutions Registry",
+    "source_url": "http://www.cnes-burundi.bi/",
+    "publisher": "Commission Nationale de l'Enseignement Superieur (Burundi)",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public government regulatory information",
+    "notes": "National higher education commission overseeing recognition and evaluation of higher education institutions in Burundi."
+  },
+  {
+    "source_key": "bi_official_websites",
+    "source_type": "official_institution",
+    "source_name": "Official Burundian University Websites",
+    "source_url": "https://mesrs.gov.bi/",
+    "publisher": "Listed Burundian Universities",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public institutional identification information",
+    "notes": "Official institutional websites and main campus locations cross-checked from public portals."
+  }
+]
