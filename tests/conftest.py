@@ -14,6 +14,7 @@ os.environ["ADMIN_TOKEN"] = "test-token"
 os.environ["SECRET_KEY"] = "test-secret"
 os.environ["ENVIRONMENT"] = "testing"
 
+from app.core.security import rate_limiter  # noqa: E402
 from app.database import Base, get_db  # noqa: E402
 from app.main import app  # noqa: E402
 
@@ -35,9 +36,11 @@ app.dependency_overrides[get_db] = override_get_db
 
 @pytest.fixture(autouse=True)
 async def create_tables():
+    rate_limiter.reset()
     async with engine_test.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     yield
+    rate_limiter.reset()
     async with engine_test.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
 

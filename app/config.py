@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pydantic import field_validator, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _VALID_ENVIRONMENTS = frozenset({"development", "testing", "staging", "production"})
@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     SECRET_KEY: str
     ENVIRONMENT: str = "production"
     CORS_ORIGINS: str = "*"
+    MAX_REQUEST_BODY_BYTES: int = Field(default=65_536, ge=1024)
+    RATE_LIMIT_ENABLED: bool = True
+    WRITE_RATE_LIMIT_PER_MINUTE: int = Field(default=60, ge=1)
+    EXPORT_RATE_LIMIT_PER_MINUTE: int = Field(default=20, ge=1)
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
