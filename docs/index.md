@@ -27,6 +27,8 @@ African Universities API is an open-data REST API providing verified and source-
 - [SDK guides](sdk-guides.md): Client patterns for Python and JavaScript or TypeScript applications.
 - [Country data pack onboarding](country-onboarding.md): Adding new African country registers and verified data packs.
 - [Architecture audit](architecture-audit.md): Baseline platform architecture and canonical schema design.
+- [Deployment guide](deployment.md): Deploying on Google Cloud Run with Cloud SQL and Secret Manager.
+- [Operations runbook](operations-runbook.md): Monitoring, backups, restore verification, token rotation, and incident response.
 
 ## Governance and project policies
 
