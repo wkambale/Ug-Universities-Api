@@ -4,6 +4,8 @@ import json
 
 import pytest
 
+from app.universities.router import _sanitize_csv_cell
+
 
 @pytest.mark.asyncio
 async def test_export_json(client, admin_headers):
@@ -89,7 +91,7 @@ async def test_export_csv(client, admin_headers):
 @pytest.mark.asyncio
 async def test_export_neutralizes_csv_formulas_and_filters_inactive(client, admin_headers):
     """CSV export neutralizes formula prefixes and both exports default to active rows."""
-    await client.post(
+    create_res = await client.post(
         "/api/v1/universities/",
         json={
             "name": "=CMD|' /C calc'!A0",
@@ -98,11 +100,12 @@ async def test_export_neutralizes_csv_formulas_and_filters_inactive(client, admi
             "type": "private",
             "latitude": -0.613,
             "longitude": 30.654,
-            "domains": ["-evil.ac.ug"],
-            "web_pages": ['\t=HYPERLINK("http://evil")'],
+            "domains": ["safe.ac.ug"],
+            "web_pages": ["https://safe.ac.ug"],
         },
         headers=admin_headers,
     )
+    assert create_res.status_code == 201
     inactive_res = await client.post(
         "/api/v1/universities/",
         json={
@@ -133,10 +136,13 @@ async def test_export_neutralizes_csv_formulas_and_filters_inactive(client, admi
     assert rows[0]["name"].startswith("'=")
     assert rows[0]["abbrev"].startswith("'+")
     assert rows[0]["location"].startswith("'@")
-    assert rows[0]["domains"].startswith("'-")
-    assert rows[0]["web_pages"].startswith("'\t=")
     # Negative numeric coordinates remain clean numbers
     assert rows[0]["latitude"] == "-0.613"
+
+    # Direct verification of leading minus and whitespace-prefixed formula cells
+    assert _sanitize_csv_cell("-evil.ac.ug") == "'-evil.ac.ug"
+    assert _sanitize_csv_cell('\t=HYPERLINK("http://evil")') == '\'\t=HYPERLINK("http://evil")'
+    assert _sanitize_csv_cell(-0.613) == -0.613
 
     inactive_json = await client.get("/api/v1/universities/export/json?is_active=false")
     assert len(inactive_json.json()["data"]) == 1

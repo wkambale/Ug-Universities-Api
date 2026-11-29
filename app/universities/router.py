@@ -1,10 +1,11 @@
 import csv
 import io
-import logging
 from typing import Annotated
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Depends, Query, status
 from fastapi.responses import StreamingResponse
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.responses import error_response, success_response
@@ -19,8 +20,6 @@ from app.universities.schemas import (
     UniversityType,
     UniversityUpdate,
 )
-
-logger = logging.getLogger("uvicorn.error")
 
 router = APIRouter()
 
@@ -50,13 +49,31 @@ async def list_universities(
     # Calculate pagination info
     total_pages = (total_count + filters.page_size - 1) // filters.page_size
     next_page = filters.page + 1 if filters.page < total_pages else None
-    prev_page = filters.page - 1 if filters.page > 1 else None
+    if total_pages == 0 or filters.page <= 1:
+        prev_page = None
+    elif filters.page > total_pages:
+        prev_page = total_pages
+    else:
+        prev_page = filters.page - 1
 
-    # Simple URL generation for pagination
-    def get_url(page: int | None):
+    def get_url(page: int | None) -> str | None:
         if page is None:
             return None
-        return f"/api/v1/universities/?page={page}&page_size={filters.page_size}"
+        params: dict[str, str | int] = {
+            "page": page,
+            "page_size": filters.page_size,
+        }
+        if filters.type is not None:
+            params["type"] = filters.type.value
+        if filters.location is not None:
+            params["location"] = filters.location
+        if filters.search is not None:
+            params["search"] = filters.search
+        if filters.ordering is not None:
+            params["ordering"] = filters.ordering
+        if filters.is_active is False:
+            params["is_active"] = "false"
+        return f"/api/v1/universities/?{urlencode(params)}"
 
     return {
         "status": "success",
@@ -196,14 +213,14 @@ async def create_university(data: UniversityCreate, db: AsyncSession = Depends(g
     repo = UniversityRepository(db)
     try:
         university = await repo.create(data)
-        return success_response(
-            UniversityOut.model_validate(university), status_code=status.HTTP_201_CREATED
-        )
-    except Exception:
-        logger.exception("Failed to create university: %s", data.name)
+    except IntegrityError:
         return error_response(
-            message="Could not create university. It may already exist.", code=400
+            message="A university with this name already exists.",
+            code=status.HTTP_409_CONFLICT,
         )
+    return success_response(
+        UniversityOut.model_validate(university), status_code=status.HTTP_201_CREATED
+    )
 
 
 @router.put(
@@ -214,11 +231,17 @@ async def create_university(data: UniversityCreate, db: AsyncSession = Depends(g
     tags=["Universities"],
 )
 async def update_university_full(
-    id: int, data: UniversityUpdate, db: AsyncSession = Depends(get_db)
+    id: int, data: UniversityCreate, db: AsyncSession = Depends(get_db)
 ):
-    """Full update of an existing university. Requires admin bearer token."""
+    """Full replacement of an existing university. Requires admin bearer token."""
     repo = UniversityRepository(db)
-    university = await repo.update(id, data)
+    try:
+        university = await repo.replace(id, data)
+    except IntegrityError:
+        return error_response(
+            message="A university with this name already exists.",
+            code=status.HTTP_409_CONFLICT,
+        )
     if not university:
         return error_response(message="University not found", code=status.HTTP_404_NOT_FOUND)
     return success_response(UniversityOut.model_validate(university))
@@ -236,7 +259,13 @@ async def update_university_partial(
 ):
     """Partial update of an existing university. Requires admin bearer token."""
     repo = UniversityRepository(db)
-    university = await repo.update(id, data)
+    try:
+        university = await repo.update(id, data)
+    except IntegrityError:
+        return error_response(
+            message="A university with this name already exists.",
+            code=status.HTTP_409_CONFLICT,
+        )
     if not university:
         return error_response(message="University not found", code=status.HTTP_404_NOT_FOUND)
     return success_response(UniversityOut.model_validate(university))
