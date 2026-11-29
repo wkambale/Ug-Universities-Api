@@ -132,8 +132,9 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         if request.method in _WRITE_METHODS:
             bucket_name = "write"
             limit = settings.WRITE_RATE_LIMIT_PER_MINUTE
-        elif request.method == "GET" and request.url.path.startswith(
-            "/api/v1/universities/export/"
+        elif request.method == "GET" and (
+            request.url.path.startswith("/api/v1/universities/export/")
+            or request.url.path.startswith("/api/v1/export/")
         ):
             bucket_name = "export"
             limit = settings.EXPORT_RATE_LIMIT_PER_MINUTE
