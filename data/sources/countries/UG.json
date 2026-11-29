@@ -1,0 +1,52 @@
+{
+  "country": "UG",
+  "country_name": "Uganda",
+  "coverage_status": "published",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "ug_nche",
+      "name": "National Council for Higher Education",
+      "abbreviation": "NCHE",
+      "website": "https://unche.or.ug/",
+      "authority_type": "national_council"
+    },
+    {
+      "authority_key": "ug_moes",
+      "name": "Ministry of Education and Sports",
+      "abbreviation": "MoES",
+      "website": "https://www.education.go.ug/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "ug_nche_register",
+      "source_type": "regulatory_authority",
+      "source_name": "NCHE Accredited Institutions Register",
+      "source_url": "https://unche.or.ug/",
+      "publisher": "National Council for Higher Education (Uganda)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Primary statutory authority for university charters, provisional licenses, and institutional recognition in Uganda."
+    },
+    {
+      "source_key": "ug_baseline_dataset",
+      "source_type": "community_submission",
+      "source_name": "Uganda Universities API baseline directory (uganda-universities-domains.json)",
+      "source_url": "https://github.com/wkambale/africa-universities-api/blob/main/uganda-universities-domains.json",
+      "publisher": "African Universities API Contributors",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "CC BY 4.0",
+      "notes": "Migrated 47-institution baseline dataset. Records remain partially_verified with not_verified accreditation until individually reconciled against current NCHE charter and license publications."
+    }
+  ],
+  "collection_methodology": "Baseline records were migrated deterministically from uganda-universities-domains.json with stable AUA-UG identifiers, normalized domains, and explicit verification status. Authoritative NCHE reconciliation is tracked per institution without assuming accreditation or HTTPS availability.",
+  "limitations": [
+    "All 47 baseline records currently carry verification_status partially_verified and accreditation status not_verified until individually reconciled with NCHE charter dates and active licenses.",
+    "All 47 legacy web_pages use plain http:// URLs and require individual HTTPS verification.",
+    "Multi-campus institutions currently record only their primary campus entry.",
+    "Certain baseline coordinate pairs (such as All Saints University in Lira) require field verification against official campus addresses.",
+    "Newer licensed private universities, university colleges, and tertiary institutes licensed by NCHE after the original baseline compilation are tracked for future addition."
+  ]
+}

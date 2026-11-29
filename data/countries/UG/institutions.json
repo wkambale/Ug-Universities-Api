@@ -1,0 +1,2305 @@
+[
+  {
+    "aua_id": "AUA-UG-000001",
+    "slug": "aga-khan-university-ug",
+    "name": "Aga Khan University",
+    "official_name": "Aga Khan University",
+    "abbreviation": "AKU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 1983,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.aku.edu/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kampala",
+        "latitude": 0.32101,
+        "longitude": 32.56872,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "aku.edu",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000002",
+    "slug": "africa-renewal-university-ug",
+    "name": "Africa Renewal University",
+    "official_name": "Africa Renewal University",
+    "abbreviation": "AfRU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2007,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.afru.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Buloba",
+        "latitude": 0.3262,
+        "longitude": 32.44042,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "afru.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000003",
+    "slug": "african-rural-university-for-women-ug",
+    "name": "African Rural University for Women",
+    "official_name": "African Rural University for Women",
+    "abbreviation": "ARU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2005,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.aru.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kagadi",
+        "latitude": 0.94211,
+        "longitude": 30.81928,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "aru.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000004",
+    "slug": "all-saints-university-ug",
+    "name": "All Saints University",
+    "official_name": "All Saints University",
+    "abbreviation": "ASU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2008,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.asul.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Lira",
+        "latitude": 0.34555,
+        "longitude": 32.56093,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "asul.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000005",
+    "slug": "ankole-western-university-ug",
+    "name": "Ankole Western University",
+    "official_name": "Ankole Western University",
+    "abbreviation": "AWU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2010,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.awu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kabwohe",
+        "latitude": -0.57365,
+        "longitude": 30.38135,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "awu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000006",
+    "slug": "bishop-stuart-university-ug",
+    "name": "Bishop Stuart University",
+    "official_name": "Bishop Stuart University",
+    "abbreviation": "BSU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2002,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.bsu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Mbarara",
+        "latitude": -0.60703,
+        "longitude": 30.66186,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "bsu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000007",
+    "slug": "bugema-university-ug",
+    "name": "Bugema University",
+    "official_name": "Bugema University",
+    "abbreviation": "BMU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 1948,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.bugemauniv.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Bugema",
+        "latitude": 0.5705,
+        "longitude": 32.64374,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "bugemauniv.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000008",
+    "slug": "busitema-university-ug",
+    "name": "Busitema University",
+    "official_name": "Busitema University",
+    "abbreviation": "BU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 2007,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.busitema.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Busitema",
+        "latitude": 0.54551,
+        "longitude": 34.02007,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "busitema.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000009",
+    "slug": "busoga-university-ug",
+    "name": "Busoga University",
+    "official_name": "Busoga University",
+    "abbreviation": "BGU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 1999,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.busogauniversity.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Iganga",
+        "latitude": 0.59185,
+        "longitude": 33.45914,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "busogauniversity.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000010",
+    "slug": "cavendish-university-uganda-ug",
+    "name": "Cavendish University Uganda",
+    "official_name": "Cavendish University Uganda",
+    "abbreviation": "CUU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2008,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.cavendish.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kampala",
+        "latitude": 0.30115,
+        "longitude": 32.59344,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "cavendish.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000011",
+    "slug": "central-buganda-university-ug",
+    "name": "Central Buganda University",
+    "official_name": "Central Buganda University",
+    "abbreviation": "CBU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2006,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.cbu2000.com/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kampala",
+        "latitude": 0.18609,
+        "longitude": 31.89957,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "cbu2000.com",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000012",
+    "slug": "clarke-international-university-ug",
+    "name": "Clarke International University",
+    "official_name": "Clarke International University",
+    "abbreviation": "CIU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2001,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.ciu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Muyenga",
+        "latitude": 0.29245,
+        "longitude": 32.62505,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ciu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000013",
+    "slug": "great-lakes-regional-university-ug",
+    "name": "Great Lakes Regional University",
+    "official_name": "Great Lakes Regional University",
+    "abbreviation": "GLRU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2012,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.greatlakesuni.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kanungu",
+        "latitude": -0.88427,
+        "longitude": 29.75611,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "greatlakesuni.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000014",
+    "slug": "gulu-university-ug",
+    "name": "Gulu University",
+    "official_name": "Gulu University",
+    "abbreviation": "GU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 2002,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.gu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Gulu",
+        "latitude": 2.78819,
+        "longitude": 32.31685,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "gu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000015",
+    "slug": "ibanda-university-ug",
+    "name": "Ibanda University",
+    "official_name": "Ibanda University",
+    "abbreviation": "IU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2010,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.ibandauniversity.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Ibanda",
+        "latitude": -0.12252,
+        "longitude": 30.50081,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ibandauniversity.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000016",
+    "slug": "isbat-university-ug",
+    "name": "ISBAT University",
+    "official_name": "ISBAT University",
+    "abbreviation": "ISBAT",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2005,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.isbatuniversity.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kampala",
+        "latitude": 0.33456,
+        "longitude": 32.60141,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "isbatuniversity.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000017",
+    "slug": "islamic-university-in-uganda-ug",
+    "name": "Islamic University in Uganda",
+    "official_name": "Islamic University in Uganda",
+    "abbreviation": "IUIU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 1988,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.iuiu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Mbale",
+        "latitude": 1.09903,
+        "longitude": 34.17351,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "iuiu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000018",
+    "slug": "international-university-of-east-africa-ug",
+    "name": "International University of East Africa",
+    "official_name": "International University of East Africa",
+    "abbreviation": "IUEA",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2010,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.iuea.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kansanga",
+        "latitude": 0.28611,
+        "longitude": 32.60785,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "iuea.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000019",
+    "slug": "kampala-international-university-ug",
+    "name": "Kampala International University",
+    "official_name": "Kampala International University",
+    "abbreviation": "KIU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2001,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.kiu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kansanga",
+        "latitude": 0.2947,
+        "longitude": 32.60402,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "kiu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000020",
+    "slug": "kampala-university-ug",
+    "name": "Kampala University",
+    "official_name": "Kampala University",
+    "abbreviation": "KU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2003,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.ku.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Ggaba",
+        "latitude": 0.28107,
+        "longitude": 32.54094,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ku.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000021",
+    "slug": "king-ceasar-university-ug",
+    "name": "King Ceasar University",
+    "official_name": "King Ceasar University",
+    "abbreviation": "KCU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2009,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.kcu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kampala",
+        "latitude": 0.27263,
+        "longitude": 32.62083,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "kcu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000022",
+    "slug": "kumi-university-ug",
+    "name": "Kumi University",
+    "official_name": "Kumi University",
+    "abbreviation": "KUMU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2004,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.kumiuniversity.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kumi",
+        "latitude": 1.47409,
+        "longitude": 33.86379,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "kumiuniversity.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000023",
+    "slug": "kyambogo-university-ug",
+    "name": "Kyambogo University",
+    "official_name": "Kyambogo University",
+    "abbreviation": "KYU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 2003,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.kyu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kyambogo",
+        "latitude": 0.347727,
+        "longitude": 32.63214,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "kyu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000024",
+    "slug": "livingstone-international-university-ug",
+    "name": "LivingStone International University",
+    "official_name": "LivingStone International University",
+    "abbreviation": "LIU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2005,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.livingstone.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Mbale",
+        "latitude": 1.0843,
+        "longitude": 34.17942,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "livingstone.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000025",
+    "slug": "limkokwing-university-of-creative-technology-ug",
+    "name": "Limkokwing University of Creative Technology",
+    "official_name": "Limkokwing University of Creative Technology",
+    "abbreviation": "LKU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 1991,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.limkokwing.net/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Namataba",
+        "latitude": 0.39722,
+        "longitude": 32.87167,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "limkokwing.net",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000026",
+    "slug": "lira-university-ug",
+    "name": "Lira University",
+    "official_name": "Lira University",
+    "abbreviation": "LU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 2015,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.lirauni.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Lira",
+        "latitude": 2.2512,
+        "longitude": 32.82104,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "lirauni.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000027",
+    "slug": "makerere-university-ug",
+    "name": "Makerere University",
+    "official_name": "Makerere University",
+    "abbreviation": "MAK",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 1922,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.mak.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Makerere",
+        "latitude": 0.33375,
+        "longitude": 32.56752,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "mak.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000028",
+    "slug": "makerere-university-business-school-ug",
+    "name": "Makerere University Business School",
+    "official_name": "Makerere University Business School",
+    "abbreviation": "MUBS",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 1997,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.mubs.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Nakawa",
+        "latitude": 0.32837,
+        "longitude": 32.61714,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "mubs.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000029",
+    "slug": "mountains-of-the-moon-university-ug",
+    "name": "Mountains of the Moon University",
+    "official_name": "Mountains of the Moon University",
+    "abbreviation": "MMU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2005,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.mmu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Fort Portal",
+        "latitude": 0.68749,
+        "longitude": 30.2472,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "mmu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000030",
+    "slug": "muni-university-ug",
+    "name": "Muni University",
+    "official_name": "Muni University",
+    "abbreviation": "MU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 2013,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.muni.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Arua",
+        "latitude": 2.99645,
+        "longitude": 30.9268,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "muni.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000031",
+    "slug": "mutesa-1-royal-university-ug",
+    "name": "Mutesa 1 Royal University",
+    "official_name": "Mutesa 1 Royal University",
+    "abbreviation": "MRU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2007,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.mru.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Masaka",
+        "latitude": -0.32195,
+        "longitude": 31.74309,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "mru.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000032",
+    "slug": "mbarara-university-of-science-and-technology-ug",
+    "name": "Mbarara University of Science and Technology",
+    "official_name": "Mbarara University of Science and Technology",
+    "abbreviation": "MUST",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 1989,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.must.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Mbarara",
+        "latitude": -0.61581,
+        "longitude": 30.65693,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "must.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000033",
+    "slug": "ndejje-university-ug",
+    "name": "Ndejje University",
+    "official_name": "Ndejje University",
+    "abbreviation": "NDU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 1992,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.ndejjeuniversity.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Ndejje",
+        "latitude": 0.6128,
+        "longitude": 32.47589,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ndejjeuniversity.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000034",
+    "slug": "nexus-international-university-ug",
+    "name": "Nexus International University",
+    "official_name": "Nexus International University",
+    "abbreviation": "NIU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2013,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.niu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kampala",
+        "latitude": 0.30233,
+        "longitude": 32.61068,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "niu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000035",
+    "slug": "nkumba-university-ug",
+    "name": "Nkumba University",
+    "official_name": "Nkumba University",
+    "abbreviation": "NKU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 1994,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.nkumbauniversity.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Nkumba",
+        "latitude": 0.09508,
+        "longitude": 32.50688,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "nkumbauniversity.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000036",
+    "slug": "nsaka-university-ug",
+    "name": "Nsaka University",
+    "official_name": "Nsaka University",
+    "abbreviation": "NSU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2011,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.nsakauniversity.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Jinja",
+        "latitude": 0.46575,
+        "longitude": 33.20566,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "nsakauniversity.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000037",
+    "slug": "soroti-university-ug",
+    "name": "Soroti University",
+    "official_name": "Soroti University",
+    "abbreviation": "SU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 2015,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.sun.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Soroti",
+        "latitude": 1.76577,
+        "longitude": 33.62735,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "sun.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000038",
+    "slug": "st-lawrence-university-ug",
+    "name": "St. Lawrence University",
+    "official_name": "St. Lawrence University",
+    "abbreviation": "SLAU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2007,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.slau.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Mengo",
+        "latitude": 0.30197,
+        "longitude": 32.56168,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "slau.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000039",
+    "slug": "stafford-university-uganda-ug",
+    "name": "Stafford University Uganda",
+    "official_name": "Stafford University Uganda",
+    "abbreviation": "SUU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2013,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.suu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kisugu",
+        "latitude": 0.30464,
+        "longitude": 32.60522,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "suu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000040",
+    "slug": "university-of-kisubi-ug",
+    "name": "University of Kisubi",
+    "official_name": "University of Kisubi",
+    "abbreviation": "UNIK",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2015,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.unik.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kisubi",
+        "latitude": 0.12089,
+        "longitude": 32.53176,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "unik.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000041",
+    "slug": "uganda-christian-university-ug",
+    "name": "Uganda Christian University",
+    "official_name": "Uganda Christian University",
+    "abbreviation": "UCU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 1997,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.ucu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Mukono",
+        "latitude": 0.35704,
+        "longitude": 32.74044,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ucu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000042",
+    "slug": "uganda-management-institute-ug",
+    "name": "Uganda Management Institute",
+    "official_name": "Uganda Management Institute",
+    "abbreviation": "UMI",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "public",
+    "established_year": 1969,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.umi.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kampala",
+        "latitude": 0.32115,
+        "longitude": 32.59768,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "umi.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000043",
+    "slug": "uganda-martyr-s-university-ug",
+    "name": "Uganda Martyr's University",
+    "official_name": "Uganda Martyr's University",
+    "abbreviation": "UMU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 1993,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.umu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Nkozi",
+        "latitude": 0.00023,
+        "longitude": 32.00003,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "umu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000044",
+    "slug": "uganda-pentecostal-university-ug",
+    "name": "Uganda Pentecostal University",
+    "official_name": "Uganda Pentecostal University",
+    "abbreviation": "UPU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2005,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.upu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Fort Portal",
+        "latitude": 0.63945,
+        "longitude": 30.27325,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "upu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000045",
+    "slug": "uganda-technology-and-management-university-ug",
+    "name": "Uganda Technology and Management University",
+    "official_name": "Uganda Technology and Management University",
+    "abbreviation": "UTAMU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2012,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.utamu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kampala",
+        "latitude": 0.32264,
+        "longitude": 32.62151,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "utamu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000046",
+    "slug": "university-of-sacred-heart-gulu-ug",
+    "name": "University of Sacred Heart Gulu",
+    "official_name": "University of Sacred Heart Gulu",
+    "abbreviation": "USHG",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2011,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.ush.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Gulu",
+        "latitude": 2.77045,
+        "longitude": 32.26652,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ush.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  },
+  {
+    "aua_id": "AUA-UG-000047",
+    "slug": "victoria-university-uganda-ug",
+    "name": "Victoria University Uganda",
+    "official_name": "Victoria University Uganda",
+    "abbreviation": "VU",
+    "country": "UG",
+    "institution_type": "university",
+    "ownership": "private",
+    "established_year": 2010,
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "community_submission",
+    "primary_website": "http://www.vu.ac.ug/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Kampala",
+        "latitude": 0.31385,
+        "longitude": 32.58919,
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "vu.ac.ug",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ug_baseline_dataset"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ug_nche",
+        "status": "not_verified",
+        "source_key": "ug_baseline_dataset",
+        "notes": "Pending individual reconciliation against official NCHE register."
+      }
+    ],
+    "source_keys": [
+      "ug_baseline_dataset"
+    ]
+  }
+]
