@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==8.*
+pytest-asyncio==0.23.*
+aiosqlite==0.20.*
+coverage==7.*
+ruff==0.5.*
