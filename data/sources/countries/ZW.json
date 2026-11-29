@@ -1,0 +1,32 @@
+{
+  "country": "ZW",
+  "country_name": "Zimbabwe",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "zw_zimche",
+      "name": "Zimbabwe Council for Higher Education",
+      "abbreviation": "ZIMCHE",
+      "website": "https://zimche.ac.zw/",
+      "authority_type": "national_council"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "zw_zimche_register",
+      "source_type": "regulatory_authority",
+      "source_name": "ZIMCHE Accredited Higher Education Institutions Register",
+      "source_url": "https://zimche.ac.zw/",
+      "publisher": "Zimbabwe Council for Higher Education",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National quality assurance and registration council for state and private universities in Zimbabwe."
+    }
+  ],
+  "collection_methodology": "Phase 5 (Southern Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Zimbabwe; coverage status remains source_mapped.",
+    "Source mapping complete. Separate state universities, private universities, and affiliated colleges."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "country": "LR",
+  "country_name": "Liberia",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "lr_nche",
+      "name": "National Commission on Higher Education",
+      "abbreviation": "NCHE",
+      "website": "http://www.nche.gov.lr/",
+      "authority_type": "national_council"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "lr_nche_register",
+      "source_type": "regulatory_authority",
+      "source_name": "NCHE Accredited Higher Education Institutions List",
+      "source_url": "http://www.nche.gov.lr/",
+      "publisher": "National Commission on Higher Education (Liberia)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Primary statutory commission licensing and accrediting degree-granting institutions in Liberia."
+    }
+  ],
+  "collection_methodology": "Phase 3 (West Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Liberia; coverage status remains source_mapped.",
+    "Source mapping complete. Verify official license status from current NCHE publications before ingesting institutions."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "country": "SN",
+  "country_name": "Senegal",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "sn_anaq_sup",
+      "name": "Autorite Nationale d'Assurance Qualite de l'Enseignement Superieur, de la Recherche et de l'Innovation",
+      "abbreviation": "ANAQ-Sup",
+      "website": "https://anaqsup.sn/",
+      "authority_type": "accreditation_agency"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "sn_anaq_sup_register",
+      "source_type": "regulatory_authority",
+      "source_name": "ANAQ-Sup Accredited Institutions and Programs Directory",
+      "source_url": "https://anaqsup.sn/",
+      "publisher": "ANAQ-Sup (Senegal)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National quality assurance agency publishing institutional accreditation decisions in Senegal."
+    }
+  ],
+  "collection_methodology": "Phase 3 (West Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Senegal; coverage status remains source_mapped.",
+    "Source mapping complete. Record French official names alongside commonly used acronyms."
+  ]
+}

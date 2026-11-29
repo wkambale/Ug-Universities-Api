@@ -1,0 +1,32 @@
+{
+  "country": "SZ",
+  "country_name": "Eswatini",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "sz_eshec",
+      "name": "Eswatini Higher Education Council",
+      "abbreviation": "ESHEC",
+      "website": "https://eshec.org.sz/",
+      "authority_type": "national_council"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "sz_eshec_register",
+      "source_type": "regulatory_authority",
+      "source_name": "ESHEC Registered Higher Education Institutions List",
+      "source_url": "https://eshec.org.sz/",
+      "publisher": "Eswatini Higher Education Council",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Statutory council regulating public and private higher education institutions in Eswatini."
+    }
+  ],
+  "collection_methodology": "Phase 5 (Southern Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Eswatini; coverage status remains source_mapped.",
+    "Source mapping complete. Record historical names (such as University of Swaziland) in former_names."
+  ]
+}

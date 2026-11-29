@@ -1,0 +1,32 @@
+{
+  "country": "MA",
+  "country_name": "Morocco",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "ma_aneaq",
+      "name": "Agence Nationale d'Evaluation et d'Assurance Qualite de l'Enseignement Superieur et de la Recherche Scientifique",
+      "abbreviation": "ANEAQ",
+      "website": "https://www.aneaq.ma/",
+      "authority_type": "accreditation_agency"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "ma_aneaq_register",
+      "source_type": "regulatory_authority",
+      "source_name": "ANEAQ Higher Education Quality Evaluation Directory",
+      "source_url": "https://www.aneaq.ma/",
+      "publisher": "ANEAQ (Morocco)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National agency responsible for institutional evaluation and quality assurance of higher education in Morocco."
+    }
+  ],
+  "collection_methodology": "Phase 6 (North Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Morocco; coverage status remains source_mapped.",
+    "Source mapping complete. Support French, Arabic, and English institutional naming."
+  ]
+}

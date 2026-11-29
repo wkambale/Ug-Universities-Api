@@ -1,0 +1,32 @@
+{
+  "country": "SD",
+  "country_name": "Sudan",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "sd_mohe",
+      "name": "Ministry of Higher Education and Scientific Research",
+      "abbreviation": "MOHE",
+      "website": "https://mohe.gov.sd/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "sd_mohe_register",
+      "source_type": "official_government",
+      "source_name": "MOHE Approved Public and Private Higher Education Institutions Directory",
+      "source_url": "https://mohe.gov.sd/",
+      "publisher": "Ministry of Higher Education and Scientific Research (Sudan)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National ministry overseeing public universities, private universities, and colleges in Sudan."
+    }
+  ],
+  "collection_methodology": "Phase 6 (North Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Sudan; coverage status remains source_mapped.",
+    "Source mapping complete. Verify operational status carefully during institutional ingestion."
+  ]
+}

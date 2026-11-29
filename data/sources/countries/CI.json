@@ -1,0 +1,32 @@
+{
+  "country": "CI",
+  "country_name": "Côte d'Ivoire",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "ci_mesrs",
+      "name": "Ministere de l'Enseignement Superieur et de la Recherche Scientifique",
+      "abbreviation": "MESRS",
+      "website": "https://www.enseignement.gouv.ci/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "ci_mesrs_register",
+      "source_type": "official_government",
+      "source_name": "MESRS Recognized Public and Private Higher Education Institutions",
+      "source_url": "https://www.enseignement.gouv.ci/",
+      "publisher": "MESRS (Cote d'Ivoire)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National ministry publishing approved public universities, grandes ecoles, and private higher education establishments."
+    }
+  ],
+  "collection_methodology": "Phase 3 (West Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Côte d'Ivoire; coverage status remains source_mapped.",
+    "Source mapping complete. Preserve diacritics in official names while enabling accent-insensitive search."
+  ]
+}

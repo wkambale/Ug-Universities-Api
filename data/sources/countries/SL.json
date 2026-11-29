@@ -1,0 +1,39 @@
+{
+  "country": "SL",
+  "country_name": "Sierra Leone",
+  "coverage_status": "source_mapped",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "sl_tec",
+      "name": "Tertiary Education Commission",
+      "abbreviation": "TEC",
+      "website": "https://tecsl.edu.sl/",
+      "authority_type": "national_council"
+    },
+    {
+      "authority_key": "sl_mthe",
+      "name": "Ministry of Technical and Higher Education",
+      "abbreviation": "MTHE",
+      "website": "https://www.mothe.gov.sl/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "sl_tec_register",
+      "source_type": "regulatory_authority",
+      "source_name": "TEC Registered Tertiary Institutions Register",
+      "source_url": "https://tecsl.edu.sl/",
+      "publisher": "Tertiary Education Commission (Sierra Leone)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Statutory commission overseeing registration and accreditation of tertiary institutions in Sierra Leone."
+    }
+  ],
+  "collection_methodology": "Phase 3 (West Africa) regulatory source register. National authority and official source references are documented prior to institution ingestion. Zero placeholder institutional records are created before source-backed collection.",
+  "limitations": [
+    "No institutional data pack has been ingested yet for Sierra Leone; coverage status remains source_mapped.",
+    "Source mapping complete. Distinguish universities, polytechnics, and teacher training colleges per TEC classifications."
+  ]
+}
