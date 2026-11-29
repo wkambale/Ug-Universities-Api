@@ -2,16 +2,22 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from fastapi.exceptions import HTTPException
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
 
 from app.config import settings
-from app.core.exceptions import global_exception_handler, http_exception_handler
+from app.core.exceptions import (
+    global_exception_handler,
+    http_exception_handler,
+    validation_exception_handler,
+)
 from app.core.health import router as health_router
 from app.core.logging import RequestLoggingMiddleware, configure_logging
+from app.core.security import RateLimitMiddleware, RequestSizeLimitMiddleware
 from app.database import Base, engine
 from app.stats.router import router as stats_router
 from app.universities.router import router as universities_router
@@ -82,12 +88,14 @@ app.add_middleware(
     expose_headers=["Content-Disposition", "X-Request-ID"],
     max_age=600,
 )
+app.add_middleware(RequestSizeLimitMiddleware)
+app.add_middleware(RateLimitMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(RequestLoggingMiddleware)
 
-# ── Exception handlers ──────────────────────────────────────────
 app.add_exception_handler(Exception, global_exception_handler)
-app.add_exception_handler(HTTPException, http_exception_handler)
+app.add_exception_handler(StarletteHTTPException, http_exception_handler)
+app.add_exception_handler(RequestValidationError, validation_exception_handler)
 
 # ── Routers ─────────────────────────────────────────────────────
 app.include_router(universities_router, prefix="/api/v1/universities", tags=["Universities"])
