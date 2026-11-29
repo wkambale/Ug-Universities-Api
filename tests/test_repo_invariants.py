@@ -51,7 +51,7 @@ FORBIDDEN_PROSE_WORDS = re.compile(
 
 def _iter_python_files() -> list[Path]:
     files: list[Path] = []
-    for folder in ("app", "tests", "scripts", "alembic"):
+    for folder in ("app", "tests", "scripts", "alembic", "sdks", "examples"):
         base = PROJECT_ROOT / folder
         if base.exists():
             files.extend(sorted(base.rglob("*.py")))
@@ -164,3 +164,18 @@ def test_documented_api_reference_routes_match_live_openapi_schema():
         assert method.lower() in spec_paths[route_path], (
             f"Documented method {method} on {route_path!r} missing from live OpenAPI schema"
         )
+
+
+def test_core_runtime_and_docker_isolate_sdks_and_examples():
+    """Core requirements.txt and Dockerfile exclude SDK and example dependencies."""
+    requirements = (PROJECT_ROOT / "requirements.txt").read_text(encoding="utf-8").lower()
+    dockerfile = (PROJECT_ROOT / "Dockerfile").read_text(encoding="utf-8")
+    dockerignore = (PROJECT_ROOT / ".dockerignore").read_text(encoding="utf-8")
+
+    for disallowed in ("african-universities-api", "african-universities-js", "pytest", "leaflet"):
+        assert disallowed not in requirements, f"Unexpected non-core dependency {disallowed!r}"
+
+    assert "sdks/" not in dockerfile
+    assert "examples/" not in dockerfile
+    assert "sdks/" in dockerignore
+    assert "examples/" in dockerignore

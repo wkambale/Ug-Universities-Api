@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>African Universities API: Campus map example</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <style>
+    :root {
+      --ink: #111c2d;
+      --surface: #ffffff;
+      --line: #d9e1eb;
+      --brand: #1a3d6b;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #map {
+      width: 100%;
+      height: calc(100vh - 68px);
+    }
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: var(--surface);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>African Universities API: Campus map</strong>
+    <div>
+      <label for="api-base">API URL:</label>
+      <input id="api-base" type="url" value="http://127.0.0.1:8000" />
+      <button id="load-btn" type="button">Load campuses</button>
+    </div>
+  </header>
+  <div id="map" role="region" aria-label="University campus map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      "use strict";
+      const map = L.map("map").setView([1.3733, 32.2903], 6);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "OpenStreetMap contributors",
+      }).addTo(map);
+      const markers = L.layerGroup().addTo(map);
+
+      async function loadCampuses() {
+        const base = document.getElementById("api-base").value.trim().replace(/\/+$/, "");
+        markers.clearLayers();
+        const res = await fetch(`${base}/api/v1/geo/campuses`);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const { data } = await res.json();
+        for (const campus of data) {
+          const popup = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = campus.institution_name;
+          const details = document.createElement("div");
+          details.textContent = `${campus.campus_name}, ${campus.city} (${campus.country})`;
+          popup.append(title, details);
+          L.marker([campus.latitude, campus.longitude]).addTo(markers).bindPopup(popup);
+        }
+      }
+
+      document.getElementById("load-btn").addEventListener("click", () => {
+        loadCampuses().catch((err) => console.error(err));
+      });
+    })();
+  </script>
+</body>
+</html>
