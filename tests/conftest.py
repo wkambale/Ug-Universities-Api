@@ -46,6 +46,12 @@ async def create_tables():
 
 
 @pytest.fixture
+async def db_session():
+    async with AsyncSessionLocalTest() as session:
+        yield session
+
+
+@pytest.fixture
 async def client():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
         yield ac
