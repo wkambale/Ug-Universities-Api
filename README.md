@@ -7,9 +7,23 @@
 
 Open-data higher education infrastructure providing structured, verifiable institutional, geographic, domain, and accreditation data for universities across Africa. Built with FastAPI, SQLAlchemy 2.0, Pydantic v2, Alembic, PostgreSQL, and Docker.
 
-Browse the interactive developer documentation at [wkambale.github.io/africa-universities-api](https://wkambale.github.io/africa-universities-api/) or at `/portal` when running the server locally.
+Browse the interactive public portal at [wkambale.github.io/africa-universities-api](https://wkambale.github.io/africa-universities-api/) or at `/portal` when running the server locally. Read the full developer documentation suite in [docs/index.md](docs/index.md).
 
-Currently serving Uganda's 47 accredited universities as the Phase 1 baseline dataset while expanding to continental coverage across East, West, Central, Southern, and North Africa via verified country data packs.
+Currently serving 54 African countries in the reference dataset, 40 mapped national regulatory source registers, Uganda's 47-institution baseline pack, and Phase 2 East Africa starter data packs (`KE`, `TZ`, `RW`, `BI`, `SS`, `ET`) with explicit verification states and zero fabricated records.
+
+## Developer documentation
+
+- [Documentation index](docs/index.md)
+- [Quickstart (cURL, Python, JavaScript)](docs/quickstart.md)
+- [Complete API v1 reference](docs/api-reference.md)
+- [Search, filtering, and identity resolution](docs/search-and-filtering.md)
+- [Institutional domain lookup](docs/domain-lookup.md)
+- [Accreditation authorities and statuses](docs/accreditation.md)
+- [Geographic queries and nearby search](docs/geographic-queries.md)
+- [Bulk downloads and licensing](docs/bulk-downloads.md)
+- [Data provenance and verification](docs/data-provenance.md)
+- [Legacy migration guide](docs/migration-guide.md)
+- [Country data pack onboarding](docs/country-onboarding.md)
 
 ## Features
 
