@@ -178,7 +178,7 @@ async def test_delete_university(client, admin_headers, make_university):
     assert del_res.status_code == 200
     assert del_res.json()["status"] == "success"
 
-    # Verify soft delete — default list hides inactive
+    # Verify soft delete: default list hides inactive records
     get_res = await client.get("/api/v1/universities/")
     assert get_res.json()["count"] == 0
 

@@ -1,129 +1,170 @@
-[![GitHub license](https://img.shields.io/github/license/WesleyKambale/Ug-Universities-Api)](https://github.com/WesleyKambale/Ug-Universities-Api/blob/main/LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/WesleyKambale/Ug-Universities-Api)](https://github.com/WesleyKambale/Ug-Universities-Api/issues)
-[![GitHub stars](https://img.shields.io/github/stars/WesleyKambale/Ug-Universities-Api)](https://github.com/WesleyKambale/Ug-Universities-Api/stargazers)
-[![Tests](https://github.com/wkambale/Ug-Universities-Api/actions/workflows/test.yml/badge.svg)](https://github.com/wkambale/Ug-Universities-Api/actions/workflows/test.yml)
+[![GitHub license](https://img.shields.io/github/license/wkambale/Ug-Universities-Api)](https://github.com/wkambale/Ug-Universities-Api/blob/main/LICENSE)
+[![GitHub issues](https://img.shields.io/github/issues/wkambale/Ug-Universities-Api)](https://github.com/wkambale/Ug-Universities-Api/issues)
+[![GitHub stars](https://img.shields.io/github/stars/wkambale/Ug-Universities-Api)](https://github.com/wkambale/Ug-Universities-Api/stargazers)
+[![CI](https://github.com/wkambale/Ug-Universities-Api/actions/workflows/test.yml/badge.svg)](https://github.com/wkambale/Ug-Universities-Api/actions/workflows/test.yml)
 
 # Uganda Universities API
 
-A REST API listing universities in Uganda with geographic, domain, and classification data. Built with **FastAPI**, backed by **PostgreSQL** (Cloud SQL), containerized with **Docker**, and deployed to **Google Cloud Run**.
+A REST API listing accredited universities in Uganda with geographic coordinates, domains, founding years, and institution classification data. Built with FastAPI, SQLAlchemy 2.0, Pydantic v2, Alembic, PostgreSQL, and Docker.
+
+Browse the interactive developer documentation at [wkambale.github.io/Ug-Universities-Api](https://wkambale.github.io/Ug-Universities-Api/) or at `/portal` when running the server locally.
 
 ## Features
 
-- 🏫 **47 universities** — public and private institutions across Uganda
-- 🌍 **Geo data** — latitude/longitude coordinates for map rendering
-- 🔍 **Search & filter** — by name, location, type, with full-text search
-- 📄 **Pagination** — configurable page size, ordering, and cursor links
-- 📊 **Stats** — aggregate counts by type and location
-- 📥 **Export** — download full dataset as JSON or CSV
-- 🔒 **Admin routes** — bearer token-protected write endpoints
-- 📘 **OpenAPI docs** — auto-generated Swagger UI and ReDoc
+- **47 accredited universities**: Verified public and private institutions across Uganda with abbreviations and coordinates.
+- **Geographic endpoint**: Dedicated `/api/v1/universities/geo` endpoint returning latitude and longitude points for map rendering.
+- **Safe search and filtering**: Case-insensitive filtering by type, town, or text query with escaped LIKE wildcards and allowlisted ordering fields.
+- **Offset pagination**: Configurable `page` and `page_size` bounds with filter-preserving `next` and `previous` links.
+- **Aggregate statistics**: Active counts grouped by institution type and top 10 locations.
+- **Formula-safe exports**: Download active or archived records as JSON or spreadsheet-safe CSV attachments.
+- **Authenticated admin writes**: Constant-time bearer token checks for create, full replace (`PUT`), partial update (`PATCH`), and soft-delete (`DELETE`) routes.
+- **Typed OpenAPI 3.1 contracts**: Complete Pydantic v2 request, response, and error envelopes published at `/openapi.json`, `/docs`, and `/redoc`.
 
-## Tech Stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
-| Framework | FastAPI 0.111+ (async) |
-| ORM | SQLAlchemy 2.0 (async) + Alembic |
-| Database | PostgreSQL 15 (Cloud SQL) |
+| Framework | FastAPI (async) |
+| ORM and migrations | SQLAlchemy 2.0 (async) and Alembic |
+| Database | PostgreSQL 15 (and SQLite for local unit tests) |
 | Schemas | Pydantic v2 |
-| Container | Docker (Python 3.12-slim) |
-| Deployment | Google Cloud Run (`africa-south1`) |
-| CI/CD | GitHub Actions |
+| Container | Non-root Docker image (Python 3.12-slim) |
+| CI checks | GitHub Actions (Ruff, Mypy, Bandit, pip-audit, Pytest, PostgreSQL 15, Docker) |
 
-## API Endpoints
+## API endpoints
 
-### Public (read)
-
-| Method | Route | Description |
-|---|---|---|
-| `GET` | `/api/v1/universities/` | List all (paginated, filterable) |
-| `GET` | `/api/v1/universities/{id}` | Single university by ID |
-| `GET` | `/api/v1/universities/geo` | Coordinates for map rendering |
-| `GET` | `/api/v1/universities/domains` | All registered domains |
-| `GET` | `/api/v1/universities/locations` | Distinct locations |
-| `GET` | `/api/v1/universities/types` | Valid type values |
-| `GET` | `/api/v1/universities/count` | Count by type |
-| `GET` | `/api/v1/universities/export/json` | Full dataset as JSON |
-| `GET` | `/api/v1/universities/export/csv` | Full dataset as CSV |
-| `GET` | `/api/v1/stats/` | Aggregate statistics |
-| `GET` | `/health` | Liveness check |
-| `GET` | `/ready` | Readiness check (DB) |
-
-### Admin (bearer token required)
+### Public read endpoints
 
 | Method | Route | Description |
 |---|---|---|
-| `POST` | `/api/v1/universities/` | Create university |
-| `PUT` | `/api/v1/universities/{id}` | Full update |
-| `PATCH` | `/api/v1/universities/{id}` | Partial update |
-| `DELETE` | `/api/v1/universities/{id}` | Soft-delete |
+| `GET` | `/` | API metadata and documentation links |
+| `GET` | `/portal` | Interactive developer documentation portal |
+| `GET` | `/docs` | Swagger UI interactive OpenAPI docs |
+| `GET` | `/redoc` | ReDoc OpenAPI reference |
+| `GET` | `/openapi.json` | Typed OpenAPI 3.1 schema |
+| `GET` | `/api/v1/universities/` | Paginated, filterable university list |
+| `GET` | `/api/v1/universities/{id}` | Retrieve a single university by ID |
+| `GET` | `/api/v1/universities/geo` | Active universities with coordinates |
+| `GET` | `/api/v1/universities/domains` | Sorted list of all active domains |
+| `GET` | `/api/v1/universities/locations` | Sorted list of distinct locations |
+| `GET` | `/api/v1/universities/types` | Valid university type enum values |
+| `GET` | `/api/v1/universities/count` | Active university counts by type |
+| `GET` | `/api/v1/universities/export/json` | Download dataset as JSON attachment |
+| `GET` | `/api/v1/universities/export/csv` | Download dataset as formula-safe CSV attachment |
+| `GET` | `/api/v1/stats/` | Aggregate totals and breakdowns |
+| `GET` | `/health` | Process liveness probe |
+| `GET` | `/ready` | Database readiness probe |
 
-### Query Parameters
+### Admin write endpoints
 
-```
+Admin routes require `Authorization: Bearer <ADMIN_TOKEN>`. Missing tokens return `401 Unauthorized`; invalid tokens return `403 Forbidden`.
+
+| Method | Route | Description |
+|---|---|---|
+| `POST` | `/api/v1/universities/` | Create a university (`201 Created`, `409 Conflict` on duplicate name) |
+| `PUT` | `/api/v1/universities/{id}` | Full replacement accepting `UniversityCreate` |
+| `PATCH` | `/api/v1/universities/{id}` | Partial update or reactivation (`is_active: true`) |
+| `DELETE` | `/api/v1/universities/{id}` | Soft-delete by setting `is_active` to `false` |
+
+### Query parameters
+
+```text
 ?type=public           Filter by type (public, private, military)
-?location=Kampala      Filter by location (partial match)
-?search=makerere       Search name, abbrev, location
-?is_active=true        Show active (default) or inactive
-?ordering=-established Sort field (prefix - for descending)
-?page=2&page_size=50   Pagination (default 20, max 100)
+?location=Kampala      Case-insensitive partial town match (max 100 chars)
+?search=makerere       Search across name, abbrev, and location (max 100 chars)
+?is_active=true        Show active (default) or soft-deleted records
+?ordering=-established Sort by allowlisted field (prefix - for descending)
+?page=2&page_size=20   Offset pagination (default 20, max 100)
 ```
 
-## Local Development
+Allowed `ordering` fields: `id`, `name`, `abbrev`, `location`, `type`, `established`, `created_at`, `updated_at`.
+
+### Quick client example
+
+```python
+import httpx
+
+response = httpx.get(
+    "http://127.0.0.1:8000/api/v1/universities/",
+    params={"type": "public", "ordering": "name", "page_size": 10},
+    timeout=10.0,
+)
+response.raise_for_status()
+for university in response.json()["results"]:
+    print(university["name"], university["location"])
+```
+
+## Local development
 
 ### Prerequisites
 
-- Python 3.12+
-- PostgreSQL 15+ (or use SQLite for quick testing)
+- Python 3.12 or newer
+- PostgreSQL 15 or newer (optional for unit tests, which run on in-memory SQLite by default)
 
 ### Setup
 
 ```bash
-# Clone and enter the project
 git clone https://github.com/wkambale/Ug-Universities-Api.git
 cd Ug-Universities-Api
 
-# Create virtual environment
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 
-# Install dependencies
 pip install -r requirements-dev.txt
-
-# Create .env from template
 cp .env.example .env
-# Edit .env with your local database credentials
+```
 
-# Run the API
+Update `.env` with your local `DATABASE_URL`, `ADMIN_TOKEN`, `SECRET_KEY`, and `CORS_ORIGINS`.
+
+### Database migrations and seeding
+
+Apply Alembic migrations and seed the 47 accredited universities (the seed script is idempotent and safe to run multiple times):
+
+```bash
+alembic upgrade head
+python scripts/seed.py
+```
+
+### Start the development server
+
+```bash
 uvicorn app.main:app --reload
 ```
 
-The API will be available at `http://localhost:8000`. Visit `/docs` for interactive Swagger UI.
+Open `http://127.0.0.1:8000/portal` for the developer portal or `http://127.0.0.1:8000/docs` for Swagger UI.
 
-### Run Tests
+### Quality, security, and test checks
+
+Run the same checks enforced by GitHub Actions before pushing:
 
 ```bash
-pytest tests/ -v
+ruff check .
+ruff format --check .
+mypy app/ tests/
+bandit -r app/ -ll
+pip-audit --desc
+pytest --cov=app --cov-report=term-missing --cov-fail-under=85 -v
 ```
 
-Tests use an in-memory SQLite database — no PostgreSQL required.
-
-### Lint
+To run the test suite against a local PostgreSQL instance:
 
 ```bash
-ruff check app/
+TEST_DATABASE_URL="postgresql+asyncpg://api_user:password@127.0.0.1:5432/universities_test" \
+  pytest tests/ -v
 ```
 
 ### Docker
+
+The container image runs as a non-root `app` user and binds to `${PORT:-8080}`:
 
 ```bash
 docker build -t ug-universities-api .
 docker run -p 8080:8080 --env-file .env ug-universities-api
 ```
 
-## Data
+## Dataset
 
-The source data is in `uganda-universities-domains.json`. Each entry includes:
+The canonical dataset lives in `uganda-universities-domains.json`. Each record follows this schema:
 
 ```json
 {
@@ -142,22 +183,16 @@ The source data is in `uganda-universities-domains.json`. Each entry includes:
 }
 ```
 
-### Seed the Database
+## Contributing and security
 
-```bash
-python scripts/seed.py
-```
-
-## Contributing
-
-Pull requests are welcome. Do not hesitate to fix any wrong data. But please open an issue first to discuss what you would like to change.
-
-- Check out [CONTRIBUTING.md](CONTRIBUTING.md) for information about getting involved.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, dataset update guidelines, and pull request standards.
+- Read [SECURITY.md](SECURITY.md) for vulnerability reporting and security architecture details.
+- Review [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## License
 
-[MIT License](https://github.com/WesleyKambale/Ug-Universities-Api/blob/main/LICENSE)
+Released under the [MIT License](https://github.com/wkambale/Ug-Universities-Api/blob/main/LICENSE).
 
-## Creation
+## Author
 
-Created by [Wesley Kambale](https://kambale.dev)
+Created by [Wesley Kambale](https://kambale.dev).
