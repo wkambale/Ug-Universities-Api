@@ -4,6 +4,7 @@ from sqlalchemy import asc, desc, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.catalog.compat import sync_university_to_canonical
 from app.universities.filters import UniversityFilters
 from app.universities.models import University
 from app.universities.schemas import UniversityCreate, UniversityUpdate
@@ -75,6 +76,8 @@ class UniversityRepository:
         university = University(**data.model_dump())
         self.db.add(university)
         try:
+            await self.db.flush()
+            await sync_university_to_canonical(self.db, university, actor="legacy_api")
             await self.db.commit()
         except IntegrityError:
             await self.db.rollback()
@@ -91,6 +94,8 @@ class UniversityRepository:
             setattr(university, key, value)
 
         try:
+            await self.db.flush()
+            await sync_university_to_canonical(self.db, university, actor="legacy_api")
             await self.db.commit()
         except IntegrityError:
             await self.db.rollback()
@@ -108,6 +113,8 @@ class UniversityRepository:
             setattr(university, key, value)
 
         try:
+            await self.db.flush()
+            await sync_university_to_canonical(self.db, university, actor="legacy_api")
             await self.db.commit()
         except IntegrityError:
             await self.db.rollback()
@@ -122,6 +129,8 @@ class UniversityRepository:
 
         # Soft delete
         university.is_active = False
+        await self.db.flush()
+        await sync_university_to_canonical(self.db, university, actor="legacy_api")
         await self.db.commit()
         return True
 

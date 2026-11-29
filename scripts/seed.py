@@ -19,6 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from app.catalog.compat import seed_all_countries, sync_university_to_canonical  # noqa: E402
 from app.database import AsyncSessionLocal  # noqa: E402
 from app.universities.models import University  # noqa: E402
 from app.universities.schemas import UniversityCreate  # noqa: E402
@@ -71,6 +72,7 @@ async def seed(
     updated = 0
 
     async with session_factory() as db:
+        await seed_all_countries(db)
         for entry in records:
             validated, alpha_two, alpha_three, country = _normalize_seed_entry(entry)
             result = await db.execute(select(University).where(University.name == validated.name))
@@ -78,14 +80,15 @@ async def seed(
             values = validated.model_dump()
 
             if existing is None:
-                db.add(
-                    University(
-                        **values,
-                        alpha_two_code=alpha_two,
-                        alpha_three_code=alpha_three,
-                        country=country,
-                    )
+                uni = University(
+                    **values,
+                    alpha_two_code=alpha_two,
+                    alpha_three_code=alpha_three,
+                    country=country,
                 )
+                db.add(uni)
+                await db.flush()
+                await sync_university_to_canonical(db, uni, actor="seed_script")
                 inserted += 1
             else:
                 for key, value in values.items():
@@ -93,6 +96,8 @@ async def seed(
                 existing.alpha_two_code = alpha_two
                 existing.alpha_three_code = alpha_three
                 existing.country = country
+                await db.flush()
+                await sync_university_to_canonical(db, existing, actor="seed_script")
                 updated += 1
 
         await db.commit()
