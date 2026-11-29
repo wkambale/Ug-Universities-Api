@@ -122,12 +122,17 @@ def test_docs_contain_no_stale_legacy_references():
 
 
 def test_documentation_code_blocks_are_syntactically_valid():
-    """Every fenced Python and JSON code block in README.md and CONTRIBUTING.md parses cleanly."""
+    """Every fenced Python and JSON code block across README, CONTRIBUTING, and docs/ parses cleanly."""
     fence_pattern = re.compile(r"```(python|json)\n(.*?)```", flags=re.DOTALL)
     python_blocks = 0
     json_blocks = 0
 
-    for path in (PROJECT_ROOT / "README.md", PROJECT_ROOT / "CONTRIBUTING.md"):
+    markdown_files = [
+        PROJECT_ROOT / "README.md",
+        PROJECT_ROOT / "CONTRIBUTING.md",
+        *sorted((PROJECT_ROOT / "docs").rglob("*.md")),
+    ]
+    for path in markdown_files:
         text = path.read_text(encoding="utf-8")
         for lang, body in fence_pattern.findall(text):
             if lang == "python":
@@ -137,5 +142,25 @@ def test_documentation_code_blocks_are_syntactically_valid():
                 json.loads(body)
                 json_blocks += 1
 
-    assert python_blocks >= 1, "Expected at least one Python code block in documentation"
-    assert json_blocks >= 1, "Expected at least one JSON code block in documentation"
+    assert python_blocks >= 8, "Expected Python code blocks across documentation suite"
+    assert json_blocks >= 3, "Expected JSON examples across documentation suite"
+
+
+def test_documented_api_reference_routes_match_live_openapi_schema():
+    """Every route listed in docs/api-reference.md exists with the same HTTP method in app.openapi()."""
+    from app.main import app
+
+    spec_paths = app.openapi()["paths"]
+    api_ref = (PROJECT_ROOT / "docs" / "api-reference.md").read_text(encoding="utf-8")
+    route_rows = re.findall(
+        r"^\|\s*`(GET|POST|PUT|PATCH|DELETE)`\s*\|\s*`([^`]+)`\s*\|", api_ref, flags=re.MULTILINE
+    )
+    assert len(route_rows) >= 35, "Expected full API route coverage in docs/api-reference.md"
+
+    for method, route_path in route_rows:
+        assert route_path in spec_paths, (
+            f"Documented route {route_path!r} missing from live OpenAPI schema"
+        )
+        assert method.lower() in spec_paths[route_path], (
+            f"Documented method {method} on {route_path!r} missing from live OpenAPI schema"
+        )
