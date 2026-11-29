@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
@@ -59,7 +60,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         return response
 
 
-# ── Lifespan ─────────────────────────────────────────────────────
+# Lifespan
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Auto-create tables in dev/test; use Alembic in production
@@ -69,7 +70,16 @@ async def lifespan(app: FastAPI):
     await engine.dispose()
 
 
-# ── App factory ──────────────────────────────────────────────────
+class RootResponse(BaseModel):
+    name: str
+    version: str
+    docs: str
+    redoc: str
+    universities: str
+    stats: str
+
+
+# App factory
 app = FastAPI(
     title="Uganda Universities API",
     version="2.0.0",
@@ -97,20 +107,20 @@ app.add_exception_handler(Exception, global_exception_handler)
 app.add_exception_handler(StarletteHTTPException, http_exception_handler)
 app.add_exception_handler(RequestValidationError, validation_exception_handler)
 
-# ── Routers ─────────────────────────────────────────────────────
+# Routers
 app.include_router(universities_router, prefix="/api/v1/universities", tags=["Universities"])
 app.include_router(stats_router, prefix="/api/v1/stats", tags=["Stats"])
 app.include_router(health_router, tags=["Health"])
 
 
-@app.get("/", tags=["Root"])
-async def root():
-    """API root — returns service metadata and documentation links."""
-    return {
-        "name": "Uganda Universities API",
-        "version": "2.0.0",
-        "docs": "/docs",
-        "redoc": "/redoc",
-        "universities": "/api/v1/universities/",
-        "stats": "/api/v1/stats/",
-    }
+@app.get("/", response_model=RootResponse, summary="API metadata", tags=["Root"])
+async def root() -> RootResponse:
+    """API root returning service metadata and documentation links."""
+    return RootResponse(
+        name="Uganda Universities API",
+        version="2.0.0",
+        docs="/docs",
+        redoc="/redoc",
+        universities="/api/v1/universities/",
+        stats="/api/v1/stats/",
+    )
