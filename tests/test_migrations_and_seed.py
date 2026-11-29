@@ -43,8 +43,22 @@ def test_alembic_upgrade_and_downgrade_round_trip(tmp_path: Path):
         tables = {
             row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
         }
-        assert "universities" in tables
-        assert "alembic_version" in tables
+        expected_tables = {
+            "universities",
+            "countries",
+            "sources",
+            "regulatory_authorities",
+            "institutions",
+            "campuses",
+            "domains",
+            "accreditation_records",
+            "institution_sources",
+            "institution_identifiers",
+            "institution_mergers",
+            "change_logs",
+            "alembic_version",
+        }
+        assert expected_tables.issubset(tables)
 
         indexes = {
             row[0]
@@ -67,6 +81,8 @@ def test_alembic_upgrade_and_downgrade_round_trip(tmp_path: Path):
             row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
         }
         assert "universities" not in tables_after
+        assert "institutions" not in tables_after
+        assert "countries" not in tables_after
 
 
 @pytest.mark.asyncio

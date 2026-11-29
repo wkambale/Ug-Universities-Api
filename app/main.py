@@ -12,6 +12,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
 
+from app.catalog import models as _catalog_models  # noqa: F401
 from app.config import settings
 from app.core.exceptions import (
     global_exception_handler,
