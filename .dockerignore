@@ -18,7 +18,6 @@ htmlcov
 tests/
 *.md
 create_db.sh
-index.html
 requirements-dev.txt
 github-actions-key.json
 .DS_Store
