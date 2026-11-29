@@ -28,6 +28,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy app/ tests/
+      - run: python scripts/validate_data.py
 
   security:
     runs-on: ubuntu-latest
@@ -94,6 +95,8 @@ jobs:
           alembic upgrade head
           python scripts/seed.py
           python scripts/seed.py
+          python scripts/ingest_data.py
+          python scripts/ingest_data.py
           alembic downgrade base
       - name: Run full test suite against PostgreSQL 15
         env:
