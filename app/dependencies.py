@@ -10,14 +10,18 @@ bearer_scheme = HTTPBearer()
 
 def require_admin(
     credentials: HTTPAuthorizationCredentials = Security(bearer_scheme),
-):
-    """
-    Validates the bearer token against the stored admin token.
-    Uses constant-time comparison to prevent timing attacks.
-    """
+) -> None:
+    """Validate the bearer token against ADMIN_TOKEN using constant-time comparison."""
+    expected = settings.ADMIN_TOKEN.strip()
+    provided = credentials.credentials.strip()
+    if not expected or not provided:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not authorized.",
+        )
     if not secrets.compare_digest(
-        credentials.credentials.encode("utf-8"),
-        settings.ADMIN_TOKEN.encode("utf-8"),
+        provided.encode("utf-8"),
+        expected.encode("utf-8"),
     ):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
