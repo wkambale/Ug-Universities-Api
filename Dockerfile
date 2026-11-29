@@ -17,6 +17,7 @@ COPY --chown=app:app app ./app
 COPY --chown=app:app alembic ./alembic
 COPY --chown=app:app alembic.ini ./alembic.ini
 COPY --chown=app:app scripts ./scripts
+COPY --chown=app:app data ./data
 COPY --chown=app:app uganda-universities-domains.json ./uganda-universities-domains.json
 COPY --chown=app:app index.html ./index.html
 

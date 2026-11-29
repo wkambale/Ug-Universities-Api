@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 
+from app.catalog import models as _catalog_models  # noqa: F401
 from app.database import Base, settings
 from app.universities import models as _university_models  # noqa: F401
 
