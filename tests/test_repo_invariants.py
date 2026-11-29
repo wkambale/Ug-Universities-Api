@@ -1,0 +1,110 @@
+from __future__ import annotations
+
+import ast
+import json
+import re
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DOC_FILES = (
+    PROJECT_ROOT / "README.md",
+    PROJECT_ROOT / "CONTRIBUTING.md",
+    PROJECT_ROOT / "SECURITY.md",
+    PROJECT_ROOT / "CHANGELOG.md",
+)
+HYGIENE_FILES = (*DOC_FILES, PROJECT_ROOT / "index.html")
+STALE_REFERENCES = (
+    "WesleyKambale",
+    "stuartelimu",
+    "manage.py",
+    "brew install gdal",
+    ".env.sample",
+    "uniapi.aiforuganda.org",
+)
+FORBIDDEN_PROSE_WORDS = re.compile(
+    r"\b(?:harden|hardened|hardening|production-grade)\b", flags=re.IGNORECASE
+)
+
+
+def _iter_python_files() -> list[Path]:
+    files: list[Path] = []
+    for folder in ("app", "tests", "scripts", "alembic"):
+        base = PROJECT_ROOT / folder
+        if base.exists():
+            files.extend(sorted(base.rglob("*.py")))
+    return files
+
+
+def _contains_emoji(text: str) -> str | None:
+    for ch in text:
+        code_point = ord(ch)
+        if (
+            0x1F300 <= code_point <= 0x1FAFF
+            or 0x2600 <= code_point <= 0x27BF
+            or code_point == 0xFE0F
+        ):
+            return ch
+    return None
+
+
+def test_zero_em_or_en_dashes_across_docs_portal_and_python():
+    """No em dashes or en dashes appear in documentation, portal HTML, or Python code."""
+    for path in (*HYGIENE_FILES, *_iter_python_files()):
+        text = path.read_text(encoding="utf-8")
+        assert "\u2014" not in text, f"Em dash found in {path.relative_to(PROJECT_ROOT)}"
+        assert "\u2013" not in text, f"En dash found in {path.relative_to(PROJECT_ROOT)}"
+
+
+def test_docs_and_portal_editorial_hygiene():
+    """Docs and portal contain no emojis, no forbidden phrasing, and no heading ampersands."""
+    for path in HYGIENE_FILES:
+        rel = path.relative_to(PROJECT_ROOT)
+        text = path.read_text(encoding="utf-8")
+
+        emoji = _contains_emoji(text)
+        assert emoji is None, f"Emoji {emoji!r} found in {rel}"
+
+        match = FORBIDDEN_PROSE_WORDS.search(text)
+        assert match is None, f"Forbidden phrase {match.group(0)!r} found in {rel}"
+
+        if path.suffix == ".md":
+            for lineno, line in enumerate(text.splitlines(), 1):
+                if line.startswith("#"):
+                    assert "&" not in line, f"Ampersand in heading at {rel}:{lineno}: {line}"
+        else:
+            for fragment in re.findall(
+                r"<(?:h[1-4]|nav|title)[^>]*>(.*?)</(?:h[1-4]|nav|title)>",
+                text,
+                flags=re.DOTALL,
+            ):
+                clean = re.sub(r"<[^>]+>", "", fragment)
+                assert "&" not in clean, f"Ampersand in HTML heading/nav in {rel}: {clean!r}"
+
+
+def test_docs_contain_no_stale_legacy_references():
+    """Markdown documentation contains no retired Django, GDAL, or old repo references."""
+    for path in DOC_FILES:
+        rel = path.relative_to(PROJECT_ROOT)
+        text = path.read_text(encoding="utf-8")
+        for stale in STALE_REFERENCES:
+            assert stale not in text, f"Stale reference {stale!r} found in {rel}"
+
+
+def test_documentation_code_blocks_are_syntactically_valid():
+    """Every fenced Python and JSON code block in README.md and CONTRIBUTING.md parses cleanly."""
+    fence_pattern = re.compile(r"```(python|json)\n(.*?)```", flags=re.DOTALL)
+    python_blocks = 0
+    json_blocks = 0
+
+    for path in (PROJECT_ROOT / "README.md", PROJECT_ROOT / "CONTRIBUTING.md"):
+        text = path.read_text(encoding="utf-8")
+        for lang, body in fence_pattern.findall(text):
+            if lang == "python":
+                ast.parse(body, filename=str(path))
+                python_blocks += 1
+            elif lang == "json":
+                json.loads(body)
+                json_blocks += 1
+
+    assert python_blocks >= 1, "Expected at least one Python code block in documentation"
+    assert json_blocks >= 1, "Expected at least one JSON code block in documentation"

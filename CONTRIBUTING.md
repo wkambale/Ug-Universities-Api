@@ -1,262 +1,102 @@
-# <a name="contribution-head">Contribution Overview</a>
+# Contributing to Uganda Universities API
 
-Thank you for your help in improving this project.
+Thank you for contributing to Uganda Universities API. Bug fixes, dataset corrections, tests, and documentation improvements are welcome.
 
-All contributors are welcome. This project is community-built and welcomes collaboration. Contributors are expected to adhere to our [Code of Conduct (In Progress)](#).
+## Development setup
 
-**Sections**
+### Prerequisites
 
-- <a href="#contribution">General Contribution Flow</a>
-  - <a href="#commit-signing">Signing-off on Commits (Developer Certificate of Origin)</a>
-  - <a href="#dev-setup">Development Setup</a>
-    - <a href="#fork">Fork and Clone Repository</a>
-    - <a href="#install">Setup and Installation</a>
-    - <a href="#future-contribution">Making Contributions</a>
-    - <a href="#submitting">Submitting your changes (Pull Request)</a>
+- Python 3.12 or newer
+- Git
+- Docker (optional, for testing the container build and PostgreSQL locally)
 
-# <a name="contribution">General Contribution Flow</a>
+### Fork, clone, and install
 
-## <a name="commit-signing">Signing-off on Commits (Developer Certificate of Origin)</a>
+1. Fork `https://github.com/wkambale/Ug-Universities-Api` on GitHub and clone your fork:
 
-To contribute to this project, you must agree to the Developer Certificate of
-Origin (DCO) for each commit you make. The DCO is a simple statement that you,
-as a contributor, have the legal right to make the contribution.
-
-See the [DCO](https://developercertificate.org) file for the full text of what you must agree to
-and how it works [here](https://github.com/probot/dco#how-it-works).
-To signify that you agree to the DCO for contributions, you simply add a line to each of your
-git commit messages:
-
-```
-Signed-off-by: John Doe <john.doe@example.com>
+```bash
+git clone https://github.com/your-username/Ug-Universities-Api.git
+cd Ug-Universities-Api
+git remote add upstream https://github.com/wkambale/Ug-Universities-Api.git
 ```
 
-In most cases, you can add this signoff to your commit automatically with the
-`-s` or `--signoff` flag to `git commit`. You must use your real name and a reachable email
-address (sorry, no pseudonyms or anonymous contributions). An example of signing off on a commit (sign-off will be automatically included):
+2. Create a Python 3.12 virtual environment and install development dependencies:
 
-```
-$ commit -s -m “my commit message”
-```
-
-To ensure all your commits are signed, you may (optional) choose to add this alias to your global `.gitconfig`:
-
-_~/.gitconfig_
-
-```
-[alias]
-  amend = commit -s --amend
-  cm = commit -s -m
-  commit = commit -s
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
 ```
 
-Or you may configure your IDE of your choice to automatically sign-off commits for you.
+3. Copy the environment template and adjust values for local development:
 
-## <a name="dev-setup">Development Setup</a>
-
-### <a name="fork">Fork and clone the repository</a>
-
-Fork this repository by clicking on the fork button on the top of this page. This will create a copy of this repository in your account.
-
-Now clone the forked repository to your machine. Go to your GitHub account, open the forked repository, click on the code button and then click the copy to clipboard icon.
-
-```
-git clone https://github.com/WesleyKambale/ug-universities-api.git
+```bash
+cp .env.example .env
 ```
 
-Navigate to the project directory
+4. Apply database migrations, seed the dataset, and run the server:
 
-```
-cd ug-universities-api
-```
-
-### Keeping Your Fork Up to Date
-
-While this isn't a necessary step, if you plan on doing anything more than a tiny quick fix, you'll want to make sure you keep your fork up to date by tracking the original "upstream" repo that you forked earlier.
-
-To do this, you'll need to add a remote:
-
-```
-git remote add upstream https://github.com/WesleyKambale/ug-universities-api.git
+```bash
+alembic upgrade head
+python scripts/seed.py
+uvicorn app.main:app --reload
 ```
 
-### Verify the new remote named 'upstream'
+The API listens on `http://127.0.0.1:8000` with Swagger UI at `/docs`, ReDoc at `/redoc`, and the developer portal at `/portal`.
 
-```
-git remote -v
+## Updating university records
+
+All canonical seed records live in `uganda-universities-domains.json`. When adding or correcting an institution:
+
+- Provide a unique `name` (1 to 255 characters), a non-empty `abbrev` (up to 20 characters), a `location` (1 to 100 characters), and a valid `type` (`public`, `private`, or `military`).
+- Provide verified WGS84 coordinates within Uganda bounds (`latitude` between -2.0 and 5.0, `longitude` between 29.0 and 36.0).
+- Use lowercase domain names in `domains` and valid `http://` or `https://` URLs in `web_pages`.
+- Keep `alpha_two_code` set to `"UG"`, `alpha_three_code` set to `"UGA"`, and `country` set to `"Uganda"`.
+- Run `pytest tests/test_migrations_and_seed.py -v` to confirm every record validates against `UniversityCreate` and seeds idempotently.
+
+## Verification before opening a pull request
+
+Every pull request must pass all local and CI checks:
+
+```bash
+ruff check .
+ruff format --check .
+mypy app/ tests/
+bandit -r app/ -ll
+pip-audit --desc
+pytest --cov=app --cov-report=term-missing --cov-fail-under=85 -v
 ```
 
-You will get something like:
+## Editorial and UI standards
 
-```
-origin	https://github.com/your-user-name/ug-universities-api.git (fetch)
-origin	https://github.com/your-user-name/ug-universities-api.git (push)
-upstream	https://github.com/stuartelimu/ug-universities-api.git (fetch)
-upstream	https://github.com/stuartelimu/ug-universities-api.git (push)
-```
+Keep documentation, pull request descriptions, comments, and portal markup consistent with project standards:
 
-Whenever you want to update your fork with the latest upstream changes, you'll need to first fetch the upstream repo's branches and latest commits to bring them into your repository:
+- Use sentence case for headings, labels, and buttons.
+- Do not use em dashes, en dashes, or emoji characters anywhere in repository files.
+- Write `and` instead of `&` in headings, navigation, and prose.
+- Keep all code blocks syntactically valid (automated tests parse Python and JSON snippets in documentation).
+- Follow WCAG 2.2 AA accessibility and semantic CSS design tokens when updating `index.html`.
 
-```
+## Pull request workflow
+
+1. Sync your local `main` branch with `upstream/main`:
+
+```bash
 git fetch upstream
+git checkout main
+git merge --ff-only upstream/main
 ```
 
-If there are no unique commits on the local master/main branch, git will simply perform a fast-forward.
+2. Create a focused branch for one issue or change:
 
-However, if you have been making changes on master (in the vast majority of cases you probably shouldn't be - see the next section, you may have to deal with conflicts. When doing so, be careful to respect the changes made upstream.
-
-Now, your local master branch is up-to-date with everything modified upstream.
-
-### <a name="install">Setup and installation</a>
-
-Ensure GDAL Library is installed:
-
-For Windows users, please refer [here](https://pypi.org/project/GDAL/#windows).
-
-For Ubuntu:
-
-```
-sudo apt-get install gdal-bin
+```bash
+git checkout -b fix/short-description
 ```
 
-For MacOS (via HomeBrew):
+3. Commit your changes cleanly with a Developer Certificate of Origin sign-off (`-s`):
 
-```
-brew install gdal
-```
-
-Next in the project directory, create a virtual environment using the following command:
-
-```
-python3 -m venv env
+```bash
+git commit -s -m "Clear imperative summary of change"
 ```
 
-Once you’ve created a virtual environment, you may activate it:
-
-On Windows, run:
-
-```
-env\Scripts\activate.bat
-```
-
-On Linux or MacOS, run:
-
-```
-source env/bin/activate
-```
-
-You can install the project requirements from the `requirements.txt` file using the following command
-
-```
-python -m pip install -r requirements.txt
-```
-
-Create a `.env` file, copy all the contents from `.env.sample` file and paste them in the `.env` file you just created.
-
-Make migrations to sync and create a database:
-
-```
-python manage.py migrate
-```
-
-Run the web app using this command:
-
-```
-python manage.py runserver
-```
-
-On your browser, navigate to:
-
-```
-http://127.0.0.1:8000/
-```
-
-To deactivate a virtual environment insider (env), type:
-
-```
-deactivate
-```
-
-### <a name="future-contribution">Making contributions</a>
-
-Create a new branch where your change(s) will reside, run:
-
-```
-git checkout -b new-branch
-```
-
-Example: The `new-branch` here could be something like:
-
-```
-git checkout -b issue/your-username/#001
-```
-
-, where 001 is the issue number.
-
-Make the necessary changes, commit and then push to remote server.
-
-For example:
-
-If you fixed a typo in `README.md` file, run: `git status` to see the files that have been changed
-
-Add these changes to your branch
-
-```
-git add README.md
-```
-
-Now commit these changes to your branch with a meaningful message, run:
-
-```
-git commit -m "fix typo in README.md file"
-```
-
-Push these changes to github
-
-```
-git push origin new-branch
-```
-
-### <a name="submitting"> Submitting your changes (Pull Request) </a>
-
-Before submitting your pull request, you might want to do a few things to clean up your branch and make it as simple as possible for the original repo's maintainer to test, accept, and merge your work.
-
-In the time that you've been working on your changes, if any commits have been made to the upstream master branch, you will need to rebase your development branch so that merging it will be a simple fast-forward that won't require any conflict resolution work.
-
-### Fetch upstream master and merge with your repo's master branch
-
-```
-git fetch upstream
-git checkout master
-git merge upstream/master
-```
-
-### If there were any new commits, rebase your development branch
-
-```
-git checkout issue/jdoe/567
-git rebase master
-```
-
-Now, it may be desirable to squash some of your smaller commits down into a small number of larger more cohesive commits. You can do this with an interactive rebase:
-
-### Rebase all commits on your development branch
-
-```
-git checkout
-git rebase -i master
-```
-
-This will open up a text editor where you can specify which commits to squash.
-
-Once you've committed and pushed all of your changes to GitHub, go to the page for your fork on GitHub, select your development branch, and click the pull request button.
-
-If you need to make any adjustments to your pull request, just push the updates to GitHub. Your pull request will automatically track the changes in your development branch and update it.
-
-Submit your changes for review, If you go to your repository on GitHub, you'll see a [Compare & pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-comparing-branches-in-pull-requests) button. Click on that button.
-
-Add a brief description and submit the pull request.
-
-Soon we'll be merging all your changes into the master branch of this project. You will get push notification on github and a notification email once the changes have been merged.
-
-Thank you.
+4. Push your branch and open a pull request targeting `main` on `wkambale/Ug-Universities-Api`. Reference the linked issue (`Closes #<number>`) and include verification notes in the description.

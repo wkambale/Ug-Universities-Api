@@ -3,7 +3,7 @@ import pytest
 
 @pytest.mark.asyncio
 async def test_health(client):
-    """Liveness check — always returns 200 if container is up."""
+    """Liveness check always returns 200 while the container is up."""
     response = await client.get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
@@ -11,7 +11,7 @@ async def test_health(client):
 
 @pytest.mark.asyncio
 async def test_ready(client):
-    """Readiness check — returns 200 when DB is reachable."""
+    """Readiness check returns 200 when the database is reachable."""
     response = await client.get("/ready")
     assert response.status_code == 200
     assert response.json() == {"status": "ready"}
