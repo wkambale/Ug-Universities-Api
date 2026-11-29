@@ -1,9 +1,27 @@
+from typing import Any
+
 from sqlalchemy import asc, desc, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.universities.filters import UniversityFilters
 from app.universities.models import University
 from app.universities.schemas import UniversityCreate, UniversityUpdate
+
+_SORTABLE_COLUMNS: dict[str, Any] = {
+    "id": University.id,
+    "name": University.name,
+    "abbrev": University.abbrev,
+    "location": University.location,
+    "type": University.type,
+    "established": University.established,
+    "created_at": University.created_at,
+    "updated_at": University.updated_at,
+}
+
+
+def _escape_like(value: str) -> str:
+    """Escape SQL LIKE wildcard characters so user input matches literally."""
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
 class UniversityRepository:
@@ -13,37 +31,32 @@ class UniversityRepository:
     async def get_all(self, filters: UniversityFilters) -> tuple[list[University], int]:
         query = select(University)
 
-        # Apply filters
         if filters.is_active is not None:
             query = query.filter(University.is_active == filters.is_active)
         if filters.type:
             query = query.filter(University.type == filters.type)
         if filters.location:
-            query = query.filter(University.location.ilike(f"%{filters.location}%"))
+            loc_pattern = f"%{_escape_like(filters.location)}%"
+            query = query.filter(University.location.ilike(loc_pattern, escape="\\"))
         if filters.search:
-            search_pattern = f"%{filters.search}%"
+            search_pattern = f"%{_escape_like(filters.search)}%"
             query = query.filter(
                 or_(
-                    University.name.ilike(search_pattern),
-                    University.abbrev.ilike(search_pattern),
-                    University.location.ilike(search_pattern),
+                    University.name.ilike(search_pattern, escape="\\"),
+                    University.abbrev.ilike(search_pattern, escape="\\"),
+                    University.location.ilike(search_pattern, escape="\\"),
                 )
             )
 
-        # Total count before pagination
         count_query = select(func.count()).select_from(query.subquery())
         total_result = await self.db.execute(count_query)
         total_count = total_result.scalar() or 0
 
-        # Ordering
         if filters.ordering:
-            order_field = filters.ordering.lstrip("-")
-            if hasattr(University, order_field):
-                col = getattr(University, order_field)
-                if filters.ordering.startswith("-"):
-                    query = query.order_by(desc(col))
-                else:
-                    query = query.order_by(asc(col))
+            descending = filters.ordering.startswith("-")
+            order_field = filters.ordering[1:] if descending else filters.ordering
+            col = _SORTABLE_COLUMNS[order_field]
+            query = query.order_by(desc(col) if descending else asc(col))
         else:
             query = query.order_by(asc(University.name))
 
@@ -122,6 +135,9 @@ class UniversityRepository:
         )
         return {row[0]: row[1] for row in result.all()}
 
-    async def get_all_for_export(self) -> list[University]:
-        result = await self.db.execute(select(University).order_by(asc(University.id)))
+    async def get_all_for_export(self, *, is_active: bool | None = True) -> list[University]:
+        query = select(University)
+        if is_active is not None:
+            query = query.filter(University.is_active == is_active)
+        result = await self.db.execute(query.order_by(asc(University.id)))
         return list(result.scalars().all())
