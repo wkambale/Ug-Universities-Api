@@ -108,43 +108,43 @@ jobs:
         with:
           persist-credentials: false
       - name: Build container image
-        run: docker build -t ug-universities-api:ci .
+        run: docker build -t africa-universities-api:ci .
       - name: Verify non-root user, PostgreSQL readiness, and HTTP endpoints
         run: |
-          USER_ID=$(docker run --rm --entrypoint id ug-universities-api:ci -u)
+          USER_ID=$(docker run --rm --entrypoint id africa-universities-api:ci -u)
           if [ "$USER_ID" = "0" ]; then
             echo "Container must not run as root" >&2
             exit 1
           fi
-          docker network create ug-ci-net
-          docker run -d --name ug-pg-smoke --network ug-ci-net \
+          docker network create aua-ci-net
+          docker run -d --name aua-pg-smoke --network aua-ci-net \
             -e POSTGRES_USER=api_user \
             -e POSTGRES_PASSWORD=ci_smoke_password \
             -e POSTGRES_DB=universities \
             postgres:15-alpine
-          trap "docker rm -f ug-api-smoke ug-pg-smoke 2>/dev/null || true; docker network rm ug-ci-net 2>/dev/null || true" EXIT
+          trap "docker rm -f aua-api-smoke aua-pg-smoke 2>/dev/null || true; docker network rm aua-ci-net 2>/dev/null || true" EXIT
           for i in $(seq 1 30); do
-            if docker exec ug-pg-smoke pg_isready -U api_user -d universities; then
+            if docker exec aua-pg-smoke pg_isready -U api_user -d universities; then
               break
             fi
             sleep 1
           done
-          docker run -d --name ug-api-smoke --network ug-ci-net -p 18080:18080 \
+          docker run -d --name aua-api-smoke --network aua-ci-net -p 18080:18080 \
             -e PORT=18080 \
             -e UVICORN_WORKERS=1 \
             -e ENVIRONMENT=development \
-            -e DATABASE_URL="postgresql+asyncpg://api_user:ci_smoke_password@ug-pg-smoke:5432/universities" \
+            -e DATABASE_URL="postgresql+asyncpg://api_user:ci_smoke_password@aua-pg-smoke:5432/universities" \
             -e ADMIN_TOKEN="smoke-test-token-value-123456" \
             -e SECRET_KEY="smoke-test-secret-value-123456" \
-            ug-universities-api:ci
+            africa-universities-api:ci
           for i in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:18080/health \
               && curl -fsS http://127.0.0.1:18080/ready \
-              && curl -fsS http://127.0.0.1:18080/portal | grep -q "Uganda Universities API" \
+              && curl -fsS http://127.0.0.1:18080/portal | grep -q "African Universities API" \
               && curl -fsS -I http://127.0.0.1:18080/health | grep -qi "x-request-id:"; then
               exit 0
             fi
             sleep 1
           done
-          docker logs ug-api-smoke
+          docker logs aua-api-smoke
           exit 1

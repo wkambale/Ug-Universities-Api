@@ -8,7 +8,7 @@ from fastapi.exceptions import RequestValidationError
 
 from app.core.responses import error_response
 
-logger = logging.getLogger("ug_universities_api.errors")
+logger = logging.getLogger("africa_universities_api.errors")
 
 
 async def global_exception_handler(request: Request, exc: Exception):

@@ -1,6 +1,6 @@
-# Contributing to Uganda Universities API
+# Contributing to African Universities API
 
-Thank you for contributing to Uganda Universities API. Bug fixes, dataset corrections, tests, and documentation improvements are welcome.
+Thank you for contributing to African Universities API. Bug fixes, dataset corrections, country data packs, tests, and documentation improvements are welcome.
 
 ## Development setup
 
@@ -12,12 +12,12 @@ Thank you for contributing to Uganda Universities API. Bug fixes, dataset correc
 
 ### Fork, clone, and install
 
-1. Fork `https://github.com/wkambale/Ug-Universities-Api` on GitHub and clone your fork:
+1. Fork `https://github.com/wkambale/africa-universities-api` on GitHub and clone your fork:
 
 ```bash
-git clone https://github.com/your-username/Ug-Universities-Api.git
-cd Ug-Universities-Api
-git remote add upstream https://github.com/wkambale/Ug-Universities-Api.git
+git clone https://github.com/your-username/africa-universities-api.git
+cd africa-universities-api
+git remote add upstream https://github.com/wkambale/africa-universities-api.git
 ```
 
 2. Create a Python 3.12 virtual environment and install development dependencies:
@@ -99,4 +99,4 @@ git checkout -b fix/short-description
 git commit -s -m "Clear imperative summary of change"
 ```
 
-4. Push your branch and open a pull request targeting `main` on `wkambale/Ug-Universities-Api`. Reference the linked issue (`Closes #<number>`) and include verification notes in the description.
+4. Push your branch and open a pull request targeting `main` on `wkambale/africa-universities-api`. Reference the linked issue (`Closes #<number>`) and include verification notes in the description.

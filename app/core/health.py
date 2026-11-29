@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.responses import ErrorResponse, error_response
 from app.database import get_db
 
-logger = logging.getLogger("ug_universities_api.health")
+logger = logging.getLogger("africa_universities_api.health")
 
 router = APIRouter()
 

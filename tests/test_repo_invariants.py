@@ -20,6 +20,10 @@ STALE_REFERENCES = (
     "brew install gdal",
     ".env.sample",
     "uniapi.aiforuganda.org",
+    "Ug-Universities-Api",
+    "ug-universities-api",
+    "ug_universities_api",
+    "Uganda Universities API",
 )
 FORBIDDEN_PROSE_WORDS = re.compile(
     r"\b(?:harden|hardened|hardening|production-grade)\b", flags=re.IGNORECASE
@@ -82,8 +86,16 @@ def test_docs_and_portal_editorial_hygiene():
 
 
 def test_docs_contain_no_stale_legacy_references():
-    """Markdown documentation contains no retired Django, GDAL, or old repo references."""
-    for path in DOC_FILES:
+    """Docs, portal, config, and app code contain no retired repository or brand names."""
+    checked_paths = (
+        *HYGIENE_FILES,
+        PROJECT_ROOT / "pyproject.toml",
+        PROJECT_ROOT / "create_db.sh",
+        PROJECT_ROOT / ".github" / "workflows" / "test.yml",
+        PROJECT_ROOT / ".github" / "workflows" / "docs.yml",
+        *sorted((PROJECT_ROOT / "app").rglob("*.py")),
+    )
+    for path in checked_paths:
         rel = path.relative_to(PROJECT_ROOT)
         text = path.read_text(encoding="utf-8")
         for stale in STALE_REFERENCES:

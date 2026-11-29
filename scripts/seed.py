@@ -1,5 +1,5 @@
 """
-Idempotent database seed script for Uganda Universities API.
+Idempotent database seed script for African Universities API (Uganda baseline dataset).
 Run after applying Alembic migrations:
     python scripts/seed.py
 """

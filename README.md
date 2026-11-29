@@ -1,13 +1,15 @@
-[![GitHub license](https://img.shields.io/github/license/wkambale/Ug-Universities-Api)](https://github.com/wkambale/Ug-Universities-Api/blob/main/LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/wkambale/Ug-Universities-Api)](https://github.com/wkambale/Ug-Universities-Api/issues)
-[![GitHub stars](https://img.shields.io/github/stars/wkambale/Ug-Universities-Api)](https://github.com/wkambale/Ug-Universities-Api/stargazers)
-[![CI](https://github.com/wkambale/Ug-Universities-Api/actions/workflows/test.yml/badge.svg)](https://github.com/wkambale/Ug-Universities-Api/actions/workflows/test.yml)
+[![GitHub license](https://img.shields.io/github/license/wkambale/africa-universities-api)](https://github.com/wkambale/africa-universities-api/blob/main/LICENSE)
+[![GitHub issues](https://img.shields.io/github/issues/wkambale/africa-universities-api)](https://github.com/wkambale/africa-universities-api/issues)
+[![GitHub stars](https://img.shields.io/github/stars/wkambale/africa-universities-api)](https://github.com/wkambale/africa-universities-api/stargazers)
+[![CI](https://github.com/wkambale/africa-universities-api/actions/workflows/test.yml/badge.svg)](https://github.com/wkambale/africa-universities-api/actions/workflows/test.yml)
 
-# Uganda Universities API
+# African Universities API
 
-A REST API listing accredited universities in Uganda with geographic coordinates, domains, founding years, and institution classification data. Built with FastAPI, SQLAlchemy 2.0, Pydantic v2, Alembic, PostgreSQL, and Docker.
+Open-data higher education infrastructure providing structured, verifiable institutional, geographic, domain, and accreditation data for universities across Africa. Built with FastAPI, SQLAlchemy 2.0, Pydantic v2, Alembic, PostgreSQL, and Docker.
 
-Browse the interactive developer documentation at [wkambale.github.io/Ug-Universities-Api](https://wkambale.github.io/Ug-Universities-Api/) or at `/portal` when running the server locally.
+Browse the interactive developer documentation at [wkambale.github.io/africa-universities-api](https://wkambale.github.io/africa-universities-api/) or at `/portal` when running the server locally.
+
+Currently serving Uganda's 47 accredited universities as the Phase 1 baseline dataset while expanding to continental coverage across East, West, Central, Southern, and North Africa via verified country data packs.
 
 ## Features
 
@@ -104,8 +106,8 @@ for university in response.json()["results"]:
 ### Setup
 
 ```bash
-git clone https://github.com/wkambale/Ug-Universities-Api.git
-cd Ug-Universities-Api
+git clone https://github.com/wkambale/africa-universities-api.git
+cd africa-universities-api
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -158,8 +160,8 @@ TEST_DATABASE_URL="postgresql+asyncpg://api_user:password@127.0.0.1:5432/univers
 The container image runs as a non-root `app` user and binds to `${PORT:-8080}`:
 
 ```bash
-docker build -t ug-universities-api .
-docker run -p 8080:8080 --env-file .env ug-universities-api
+docker build -t africa-universities-api .
+docker run -p 8080:8080 --env-file .env africa-universities-api
 ```
 
 ## Dataset
@@ -191,7 +193,7 @@ The canonical dataset lives in `uganda-universities-domains.json`. Each record f
 
 ## License
 
-Released under the [MIT License](https://github.com/wkambale/Ug-Universities-Api/blob/main/LICENSE).
+Released under the [MIT License](https://github.com/wkambale/africa-universities-api/blob/main/LICENSE).
 
 ## Author
 

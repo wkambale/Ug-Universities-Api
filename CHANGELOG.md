@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes to Uganda Universities API are documented in this file.
+All notable changes to African Universities API are documented in this file.
 
 The format follows Keep a Changelog and Semantic Versioning.
+
+## [Unreleased]
+
+### Changed
+
+- Renamed the repository, package metadata, logger namespaces, Docker image references, developer portal, and documentation to African Universities API (`wkambale/africa-universities-api`) while preserving backwards-compatible `/api/v1/universities/` routes.
 
 ## [2.0.0] - 2026-11-29
 

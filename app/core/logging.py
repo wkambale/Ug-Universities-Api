@@ -13,7 +13,7 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 _REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,128}$")
-_LOGGER = logging.getLogger("ug_universities_api.http")
+_LOGGER = logging.getLogger("africa_universities_api.http")
 
 
 class JsonLogFormatter(logging.Formatter):
@@ -37,7 +37,7 @@ class JsonLogFormatter(logging.Formatter):
 
 def configure_logging(environment: str) -> None:
     """Attach structured JSON logging in non-testing environments."""
-    app_logger = logging.getLogger("ug_universities_api")
+    app_logger = logging.getLogger("africa_universities_api")
     if app_logger.handlers:
         return
     handler = logging.StreamHandler()

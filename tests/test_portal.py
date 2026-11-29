@@ -19,7 +19,7 @@ async def test_portal_route_serves_html_with_portal_csp(client):
     assert res.status_code == 200
     assert "text/html" in res.headers.get("content-type", "")
     assert "fonts.googleapis.com" in res.headers.get("Content-Security-Policy", "")
-    assert "Uganda Universities API" in res.text
+    assert "African Universities API" in res.text
 
 
 def test_portal_design_accessibility_and_code_hygiene():
