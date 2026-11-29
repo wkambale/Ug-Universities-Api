@@ -1,0 +1,68 @@
+name: Institution submission
+description: Propose adding a verified higher-education institution to a country data pack
+title: "Add institution: "
+labels: ["data"]
+body:
+  - type: input
+    id: country_code
+    attributes:
+      label: Country code (ISO 3166-1 alpha-2)
+      description: Two-letter African country code such as UG, KE, TZ, NG, or ZA.
+      placeholder: UG
+    validations:
+      required: true
+  - type: input
+    id: institution_name
+    attributes:
+      label: Official institution name
+      placeholder: Makerere University
+    validations:
+      required: true
+  - type: dropdown
+    id: institution_type
+    attributes:
+      label: Institution type
+      options:
+        - university
+        - university_college
+        - technical_university
+        - polytechnic
+        - college_of_higher_education
+        - specialised_higher_education_institution
+        - other_recognised_higher_education_institution
+    validations:
+      required: true
+  - type: dropdown
+    id: ownership
+    attributes:
+      label: Ownership
+      options:
+        - public
+        - private
+        - religious
+        - military
+        - other
+        - unknown
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Official website URL
+      placeholder: https://example.ac.ug/
+    validations:
+      required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: Authoritative sources (required)
+      description: Provide links to the national higher-education regulator, government register, or official institutional charter with access dates.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional details
+      description: Campus cities, coordinates, abbreviations, former names, or accreditation notes.
+    validations:
+      required: false
