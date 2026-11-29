@@ -13,6 +13,11 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from app.catalog import models as _catalog_models  # noqa: F401
+from app.catalog.discovery_router import (
+    accreditation_router,
+    countries_router,
+    domains_router,
+)
 from app.catalog.institutions_router import institutions_router, resolve_router
 from app.config import settings
 from app.core.exceptions import (
@@ -132,6 +137,9 @@ app.add_exception_handler(RequestValidationError, validation_exception_handler)
 # Routers
 app.include_router(institutions_router, prefix="/api/v1/institutions", tags=["Institutions"])
 app.include_router(resolve_router, prefix="/api/v1/resolve", tags=["Resolution"])
+app.include_router(countries_router, prefix="/api/v1/countries", tags=["Countries"])
+app.include_router(domains_router, prefix="/api/v1/domains", tags=["Domains"])
+app.include_router(accreditation_router, prefix="/api/v1/accreditation", tags=["Accreditation"])
 app.include_router(universities_router, prefix="/api/v1/universities", tags=["Universities"])
 app.include_router(stats_router, prefix="/api/v1/stats", tags=["Stats"])
 app.include_router(health_router, tags=["Health"])
