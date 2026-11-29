@@ -253,3 +253,100 @@ async def test_like_wildcards_are_escaped_and_lengths_bounded(client, admin_head
 
     res_too_long = await client.get("/api/v1/universities/", params={"search": "a" * 101})
     assert res_too_long.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_pagination_links_preserve_filters_and_clamp_out_of_range_pages(
+    client, admin_headers, base_data
+):
+    """Pagination next/previous links keep active filters and handle empty or out-of-range pages."""
+    for i in range(5):
+        await client.post(
+            "/api/v1/universities/",
+            json={
+                **base_data,
+                "name": f"Kampala Tech {i}",
+                "location": "Kampala Central",
+                "type": "public",
+            },
+            headers=admin_headers,
+        )
+
+    res1 = await client.get(
+        "/api/v1/universities/",
+        params={
+            "type": "public",
+            "location": "Kampala Central",
+            "search": "Kampala",
+            "ordering": "-name",
+            "page": 1,
+            "page_size": 2,
+        },
+    )
+    assert res1.status_code == 200
+    body1 = res1.json()
+    assert body1["total_pages"] == 3
+    assert body1["previous"] is None
+    assert body1["next"] is not None
+    assert "type=public" in body1["next"]
+    assert "location=Kampala+Central" in body1["next"]
+    assert "search=Kampala" in body1["next"]
+    assert "ordering=-name" in body1["next"]
+    assert "page=2" in body1["next"]
+
+    # Following the next link directly yields page 2 with matching filter results
+    res2 = await client.get(body1["next"])
+    assert res2.status_code == 200
+    body2 = res2.json()
+    assert body2["page"] == 2
+    assert len(body2["results"]) == 2
+    assert body2["previous"] is not None
+    assert "page=1" in body2["previous"]
+    assert "type=public" in body2["previous"]
+
+    # Out-of-range page clamps previous to total_pages rather than page - 1
+    res_oob = await client.get(
+        "/api/v1/universities/",
+        params={"type": "public", "page": 10, "page_size": 2},
+    )
+    assert res_oob.status_code == 200
+    body_oob = res_oob.json()
+    assert body_oob["results"] == []
+    assert body_oob["next"] is None
+    assert body_oob["previous"] is not None
+    assert "page=3" in body_oob["previous"]
+    assert "type=public" in body_oob["previous"]
+
+    # Empty result set on page > 1 returns previous=None
+    res_empty = await client.get(
+        "/api/v1/universities/",
+        params={"type": "military", "page": 3, "page_size": 2},
+    )
+    assert res_empty.status_code == 200
+    body_empty = res_empty.json()
+    assert body_empty["total_pages"] == 0
+    assert body_empty["next"] is None
+    assert body_empty["previous"] is None
+
+    # Inactive pagination links preserve is_active=false
+    for i in range(2):
+        c = await client.post(
+            "/api/v1/universities/",
+            json={
+                **base_data,
+                "name": f"Inactive Uni {i}",
+                "location": "Jinja",
+                "type": "private",
+            },
+            headers=admin_headers,
+        )
+        await client.delete(
+            f"/api/v1/universities/{c.json()['data']['id']}",
+            headers=admin_headers,
+        )
+    res_inactive = await client.get(
+        "/api/v1/universities/",
+        params={"is_active": "false", "page": 1, "page_size": 1},
+    )
+    assert res_inactive.status_code == 200
+    assert "is_active=false" in res_inactive.json()["next"]

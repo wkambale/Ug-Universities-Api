@@ -1,6 +1,7 @@
 from typing import Any
 
 from sqlalchemy import asc, desc, func, or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.universities.filters import UniversityFilters
@@ -73,7 +74,27 @@ class UniversityRepository:
     async def create(self, data: UniversityCreate) -> University:
         university = University(**data.model_dump())
         self.db.add(university)
-        await self.db.commit()
+        try:
+            await self.db.commit()
+        except IntegrityError:
+            await self.db.rollback()
+            raise
+        await self.db.refresh(university)
+        return university
+
+    async def replace(self, university_id: int, data: UniversityCreate) -> University | None:
+        university = await self.get_by_id(university_id)
+        if not university:
+            return None
+
+        for key, value in data.model_dump().items():
+            setattr(university, key, value)
+
+        try:
+            await self.db.commit()
+        except IntegrityError:
+            await self.db.rollback()
+            raise
         await self.db.refresh(university)
         return university
 
@@ -86,7 +107,11 @@ class UniversityRepository:
         for key, value in update_data.items():
             setattr(university, key, value)
 
-        await self.db.commit()
+        try:
+            await self.db.commit()
+        except IntegrityError:
+            await self.db.rollback()
+            raise
         await self.db.refresh(university)
         return university
 
