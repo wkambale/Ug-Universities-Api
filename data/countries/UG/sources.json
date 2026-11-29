@@ -1,0 +1,22 @@
+[
+  {
+    "source_key": "ug_nche_register",
+    "source_type": "regulatory_authority",
+    "source_name": "NCHE Accredited Institutions Register",
+    "source_url": "https://unche.or.ug/",
+    "publisher": "National Council for Higher Education (Uganda)",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public government regulatory information",
+    "notes": "Primary statutory authority for university charters, provisional licenses, and institutional recognition in Uganda."
+  },
+  {
+    "source_key": "ug_baseline_dataset",
+    "source_type": "community_submission",
+    "source_name": "Uganda Universities API baseline directory (uganda-universities-domains.json)",
+    "source_url": "https://github.com/wkambale/africa-universities-api/blob/main/uganda-universities-domains.json",
+    "publisher": "African Universities API Contributors",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "CC BY 4.0",
+    "notes": "Migrated 47-institution baseline dataset. Records remain partially_verified until reconciled individually against official NCHE records."
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "country": "UG",
+  "dataset_version": "1.0.0",
+  "last_updated": "2026-11-29",
+  "coverage_status": "published",
+  "institution_count": 47,
+  "license": "CC BY 4.0",
+  "notes": "Phase 1 Uganda baseline pack migrated from uganda-universities-domains.json with permanent AUA-UG identifiers and explicit verification states."
+}

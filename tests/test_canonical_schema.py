@@ -9,28 +9,17 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.catalog import (
-    AccreditationRecord,
     AccreditationStatus,
     AuthorityType,
-    Campus,
     CampusType,
-    ChangeLog,
-    Country,
     CoverageStatus,
-    Domain,
     DomainType,
     DomainVerificationStatus,
     EvidenceLevel,
-    Institution,
-    InstitutionIdentifier,
-    InstitutionMerger,
-    InstitutionSource,
     InstitutionStatus,
     InstitutionType,
     OwnershipType,
-    RegulatoryAuthority,
     ReviewStatus,
-    Source,
     SourceType,
     VerificationStatus,
     format_aua_id,
@@ -39,6 +28,19 @@ from app.catalog import (
     normalize_search_text,
     slugify_institution,
     validate_aua_id,
+)
+from app.catalog.models import (
+    AccreditationRecord,
+    Campus,
+    ChangeLog,
+    Country,
+    Domain,
+    Institution,
+    InstitutionIdentifier,
+    InstitutionMerger,
+    InstitutionSource,
+    RegulatoryAuthority,
+    Source,
 )
 from app.database import Base
 

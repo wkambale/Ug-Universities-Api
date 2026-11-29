@@ -19,7 +19,11 @@ def _iter_doc_files() -> tuple[Path, ...]:
         PROJECT_ROOT / "DATA_POLICY.md",
         PROJECT_ROOT / ".github" / "pull_request_template.md",
     ]
-    for folder, pattern in (("docs", "*.md"), (".github/ISSUE_TEMPLATE", "*.yml")):
+    for folder, pattern in (
+        ("docs", "*.md"),
+        ("data", "README.md"),
+        (".github/ISSUE_TEMPLATE", "*.yml"),
+    ):
         directory = PROJECT_ROOT / folder
         if directory.exists():
             root_docs.extend(sorted(directory.rglob(pattern)))
