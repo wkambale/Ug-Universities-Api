@@ -6,12 +6,22 @@ import re
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DOC_FILES = (
-    PROJECT_ROOT / "README.md",
-    PROJECT_ROOT / "CONTRIBUTING.md",
-    PROJECT_ROOT / "SECURITY.md",
-    PROJECT_ROOT / "CHANGELOG.md",
-)
+
+
+def _iter_doc_files() -> tuple[Path, ...]:
+    root_docs = [
+        PROJECT_ROOT / "README.md",
+        PROJECT_ROOT / "CONTRIBUTING.md",
+        PROJECT_ROOT / "SECURITY.md",
+        PROJECT_ROOT / "CHANGELOG.md",
+    ]
+    docs_dir = PROJECT_ROOT / "docs"
+    if docs_dir.exists():
+        root_docs.extend(sorted(docs_dir.rglob("*.md")))
+    return tuple(p for p in root_docs if p.exists())
+
+
+DOC_FILES = _iter_doc_files()
 HYGIENE_FILES = (*DOC_FILES, PROJECT_ROOT / "index.html")
 STALE_REFERENCES = (
     "WesleyKambale",
