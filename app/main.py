@@ -21,6 +21,7 @@ from app.catalog.discovery_router import (
 )
 from app.catalog.institutions_router import institutions_router, resolve_router
 from app.config import settings
+from app.core.caching import ConditionalCacheMiddleware
 from app.core.exceptions import (
     global_exception_handler,
     http_exception_handler,
@@ -122,9 +123,10 @@ app.add_middleware(
     allow_origins=settings.cors_origins_list,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+    allow_headers=["Authorization", "Content-Type", "If-None-Match", "X-Request-ID"],
     expose_headers=[
         "Content-Disposition",
+        "ETag",
         "X-Request-ID",
         "X-Dataset-Version",
         "X-Generated-At",
@@ -132,6 +134,7 @@ app.add_middleware(
     ],
     max_age=600,
 )
+app.add_middleware(ConditionalCacheMiddleware)
 app.add_middleware(RequestSizeLimitMiddleware)
 app.add_middleware(RateLimitMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
