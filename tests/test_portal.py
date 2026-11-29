@@ -75,6 +75,14 @@ def test_portal_design_accessibility_and_code_hygiene():
 
     for input_id in (
         "hero-base-url",
+        "dir-search",
+        "dir-country",
+        "dir-ownership",
+        "dir-verification",
+        "dir-domain",
+        "country-subregion",
+        "country-status",
+        "download-country",
         "explorer-endpoint",
         "explorer-type",
         "explorer-ordering",
@@ -84,3 +92,21 @@ def test_portal_design_accessibility_and_code_hygiene():
     ):
         assert f'for="{input_id}"' in html, f"Missing <label for={input_id!r}>"
         assert f'id="{input_id}"' in html, f"Missing control id={input_id!r}"
+
+    # Continental directory, coverage dashboard, methodology, downloads, and governance sections
+    for section_id in (
+        'id="coverage"',
+        'id="directory"',
+        'id="countries"',
+        'id="methodology"',
+        'id="downloads"',
+        'id="governance"',
+    ):
+        assert section_id in html, f"Missing portal section {section_id}"
+
+    assert "/api/v1/stats/countries" in html
+    assert "/api/v1/stats/institutions" in html
+    assert "/api/v1/institutions/search" in html
+    assert "/api/v1/domains/lookup" in html
+    assert "/api/v1/export/json" in html
+    assert "innerHTML" not in html, "Unsafe innerHTML usage found in index.html"
