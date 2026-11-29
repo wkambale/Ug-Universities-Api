@@ -215,3 +215,41 @@ async def test_filter_is_active(client, admin_headers, base_data):
     # is_active=false shows the deleted one
     res_inactive = await client.get("/api/v1/universities/?is_active=false")
     assert res_inactive.json()["count"] == 1
+
+
+@pytest.mark.asyncio
+async def test_ordering_rejects_non_allowlisted_and_reflection_fields(client):
+    """Non-allowlisted ordering values must return 422 rather than crashing with 500."""
+    for bad_order in ("metadata", "__class__", "--name", "unknown_field", "registry"):
+        res = await client.get(f"/api/v1/universities/?ordering={bad_order}")
+        assert res.status_code == 422, (
+            f"Expected 422 for ordering={bad_order!r}, got {res.status_code}"
+        )
+
+
+@pytest.mark.asyncio
+async def test_like_wildcards_are_escaped_and_lengths_bounded(client, admin_headers, base_data):
+    """SQL LIKE wildcards match literally and overly long filters are rejected."""
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Makerere University", "location": "Kampala", "type": "public"},
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "100% Tech Uni", "location": "Gulu_West", "type": "private"},
+        headers=admin_headers,
+    )
+
+    res_percent = await client.get("/api/v1/universities/", params={"search": "%"})
+    assert res_percent.status_code == 200
+    assert res_percent.json()["count"] == 1
+    assert res_percent.json()["results"][0]["name"] == "100% Tech Uni"
+
+    res_underscore = await client.get("/api/v1/universities/", params={"location": "_"})
+    assert res_underscore.status_code == 200
+    assert res_underscore.json()["count"] == 1
+    assert res_underscore.json()["results"][0]["location"] == "Gulu_West"
+
+    res_too_long = await client.get("/api/v1/universities/", params={"search": "a" * 101})
+    assert res_too_long.status_code == 422

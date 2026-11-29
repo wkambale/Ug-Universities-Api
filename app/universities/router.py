@@ -1,8 +1,9 @@
 import csv
 import io
 import logging
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Query, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -23,10 +24,24 @@ logger = logging.getLogger("uvicorn.error")
 
 router = APIRouter()
 
+_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r", "\n")
+
+
+def _sanitize_csv_cell(value: object) -> object:
+    """Neutralize leading spreadsheet formula characters in exported string cells."""
+    if not isinstance(value, str) or not value:
+        return value
+    if value.startswith(_CSV_FORMULA_PREFIXES) or value.lstrip(" \t\r\n").startswith(
+        ("=", "+", "-", "@")
+    ):
+        return f"'{value}"
+    return value
+
 
 @router.get("/", response_model=None, summary="List universities", tags=["Universities"])
 async def list_universities(
-    filters: UniversityFilters = Depends(), db: AsyncSession = Depends(get_db)
+    filters: Annotated[UniversityFilters, Query()],
+    db: AsyncSession = Depends(get_db),
 ):
     """List all universities with pagination and filtering."""
     repo = UniversityRepository(db)
@@ -94,19 +109,27 @@ async def count_universities(db: AsyncSession = Depends(get_db)):
 
 
 @router.get("/export/json", summary="Export all as JSON", tags=["Universities"])
-async def export_json(db: AsyncSession = Depends(get_db)):
-    """Download the full dataset as a JSON file."""
+async def export_json(
+    is_active: bool | None = Query(default=True),
+    db: AsyncSession = Depends(get_db),
+):
+    """Download the university dataset as a JSON attachment."""
     repo = UniversityRepository(db)
-    universities = await repo.get_all_for_export()
+    universities = await repo.get_all_for_export(is_active=is_active)
     results = [UniversityOut.model_validate(u).model_dump(mode="json") for u in universities]
-    return success_response(results)
+    response = success_response(results)
+    response.headers["Content-Disposition"] = "attachment; filename=uganda_universities.json"
+    return response
 
 
 @router.get("/export/csv", summary="Export all as CSV", tags=["Universities"])
-async def export_csv(db: AsyncSession = Depends(get_db)):
-    """Download the full dataset as a CSV file."""
+async def export_csv(
+    is_active: bool | None = Query(default=True),
+    db: AsyncSession = Depends(get_db),
+):
+    """Download the university dataset as a formula-safe CSV attachment."""
     repo = UniversityRepository(db)
-    universities = await repo.get_all_for_export()
+    universities = await repo.get_all_for_export(is_active=is_active)
 
     output = io.StringIO()
     writer = csv.DictWriter(
@@ -134,15 +157,15 @@ async def export_csv(db: AsyncSession = Depends(get_db)):
     writer.writeheader()
     for u in universities:
         data = UniversityOut.model_validate(u).model_dump(mode="json")
-        # Flatten list fields for CSV (semicolon separated)
         data["domains"] = ";".join(data["domains"])
         data["web_pages"] = ";".join(data["web_pages"])
-        writer.writerow(data)
+        safe_row = {key: _sanitize_csv_cell(val) for key, val in data.items()}
+        writer.writerow(safe_row)
 
     output.seek(0)
     return StreamingResponse(
         iter([output.getvalue()]),
-        media_type="text/csv",
+        media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": "attachment; filename=uganda_universities.csv"},
     )
 
