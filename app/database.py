@@ -5,16 +5,23 @@ from sqlalchemy.orm import DeclarativeBase
 
 from app.config import settings
 
-engine_args: dict[str, Any] = {"echo": False}
-if not settings.DATABASE_URL.startswith("sqlite"):
-    engine_args.update(
-        {
-            "pool_size": 5,
-            "max_overflow": 10,
-        }
-    )
 
-engine = create_async_engine(settings.DATABASE_URL, **engine_args)
+def build_engine_args(database_url: str) -> dict[str, Any]:
+    """Build SQLAlchemy async engine arguments appropriate for the target backend."""
+    args: dict[str, Any] = {"echo": False}
+    if not database_url.startswith("sqlite"):
+        args.update(
+            {
+                "pool_size": 5,
+                "max_overflow": 10,
+                "pool_pre_ping": True,
+                "pool_recycle": 1800,
+            }
+        )
+    return args
+
+
+engine = create_async_engine(settings.DATABASE_URL, **build_engine_args(settings.DATABASE_URL))
 AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 
