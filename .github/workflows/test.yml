@@ -140,6 +140,7 @@ jobs:
           for i in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:18080/health \
               && curl -fsS http://127.0.0.1:18080/ready \
+              && curl -fsS http://127.0.0.1:18080/portal | grep -q "Uganda Universities API" \
               && curl -fsS -I http://127.0.0.1:18080/health | grep -qi "x-request-id:"; then
               exit 0
             fi
