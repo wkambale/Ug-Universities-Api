@@ -3324,10 +3324,14 @@ print(stats)</code></pre>
           params.set("verification_status", dirVerificationSelect.value);
         }
 
+        const hasExtraFilter = Boolean(dirOwnershipSelect.value || dirVerificationSelect.value);
         let url = `${base}/api/v1/institutions?${params.toString()}`;
-        if (q) {
+        if (q && !hasExtraFilter) {
           params.set("q", q);
           url = `${base}/api/v1/institutions/search?${params.toString()}`;
+        } else if (q) {
+          params.set("search", q);
+          url = `${base}/api/v1/institutions?${params.toString()}`;
         }
 
         dirStatus.textContent = "Searching institutions...";
