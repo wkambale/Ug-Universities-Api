@@ -1,0 +1,26 @@
+name: Data correction
+description: Report a factual, domain, coordinate, or accreditation correction for an existing record
+title: "Correct record: "
+labels: ["data", "bug"]
+body:
+  - type: input
+    id: identifier
+    attributes:
+      label: Institution identifier or name
+      description: Provide the AUA ID (for example AUA-UG-000001) or current name.
+    validations:
+      required: true
+  - type: textarea
+    id: current_vs_expected
+    attributes:
+      label: Current value vs expected value
+      description: List the exact fields that need correction (name, domain, coordinates, campus, accreditation status, or merger).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting source evidence (required)
+      description: Link the official regulator publication, government notice, or institutional webpage supporting this correction.
+    validations:
+      required: true

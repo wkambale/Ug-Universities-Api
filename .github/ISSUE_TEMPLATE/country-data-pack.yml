@@ -1,0 +1,26 @@
+name: Country data pack
+description: Coordinate sourcing and onboarding a new African country dataset
+title: "Country data pack: "
+labels: ["data", "documentation"]
+body:
+  - type: input
+    id: country
+    attributes:
+      label: Country name and ISO alpha-2 code
+      placeholder: Kenya (KE)
+    validations:
+      required: true
+  - type: textarea
+    id: regulators
+    attributes:
+      label: National regulatory authorities
+      description: List the national higher-education council, accreditation body, or ministry and official URLs.
+    validations:
+      required: true
+  - type: textarea
+    id: methodology
+    attributes:
+      label: Collection methodology and known limitations
+      description: Explain how records will be sourced, licensing considerations, and any known register gaps.
+    validations:
+      required: true

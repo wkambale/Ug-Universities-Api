@@ -188,6 +188,7 @@ The canonical dataset lives in `uganda-universities-domains.json`. Each record f
 ## Contributing and security
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, dataset update guidelines, and pull request standards.
+- Read [GOVERNANCE.md](GOVERNANCE.md), [DATA_POLICY.md](DATA_POLICY.md), and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for data licensing, review rules, and community standards.
 - Read [SECURITY.md](SECURITY.md) for vulnerability reporting and security architecture details.
 - Review [CHANGELOG.md](CHANGELOG.md) for release history.
 

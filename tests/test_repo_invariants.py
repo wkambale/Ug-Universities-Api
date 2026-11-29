@@ -14,10 +14,15 @@ def _iter_doc_files() -> tuple[Path, ...]:
         PROJECT_ROOT / "CONTRIBUTING.md",
         PROJECT_ROOT / "SECURITY.md",
         PROJECT_ROOT / "CHANGELOG.md",
+        PROJECT_ROOT / "GOVERNANCE.md",
+        PROJECT_ROOT / "CODE_OF_CONDUCT.md",
+        PROJECT_ROOT / "DATA_POLICY.md",
+        PROJECT_ROOT / ".github" / "pull_request_template.md",
     ]
-    docs_dir = PROJECT_ROOT / "docs"
-    if docs_dir.exists():
-        root_docs.extend(sorted(docs_dir.rglob("*.md")))
+    for folder, pattern in (("docs", "*.md"), (".github/ISSUE_TEMPLATE", "*.yml")):
+        directory = PROJECT_ROOT / folder
+        if directory.exists():
+            root_docs.extend(sorted(directory.rglob(pattern)))
     return tuple(p for p in root_docs if p.exists())
 
 

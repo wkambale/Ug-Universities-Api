@@ -1,0 +1,488 @@
+[
+  {
+    "name": "Algeria",
+    "official_name": "People's Democratic Republic of Algeria",
+    "alpha2": "DZ",
+    "alpha3": "DZA",
+    "numeric_code": "012",
+    "region": "Africa",
+    "subregion": "Northern Africa"
+  },
+  {
+    "name": "Angola",
+    "official_name": "Republic of Angola",
+    "alpha2": "AO",
+    "alpha3": "AGO",
+    "numeric_code": "024",
+    "region": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "name": "Benin",
+    "official_name": "Republic of Benin",
+    "alpha2": "BJ",
+    "alpha3": "BEN",
+    "numeric_code": "204",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Botswana",
+    "official_name": "Republic of Botswana",
+    "alpha2": "BW",
+    "alpha3": "BWA",
+    "numeric_code": "072",
+    "region": "Africa",
+    "subregion": "Southern Africa"
+  },
+  {
+    "name": "Burkina Faso",
+    "official_name": "Burkina Faso",
+    "alpha2": "BF",
+    "alpha3": "BFA",
+    "numeric_code": "854",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Burundi",
+    "official_name": "Republic of Burundi",
+    "alpha2": "BI",
+    "alpha3": "BDI",
+    "numeric_code": "108",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Cabo Verde",
+    "official_name": "Republic of Cabo Verde",
+    "alpha2": "CV",
+    "alpha3": "CPV",
+    "numeric_code": "132",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Cameroon",
+    "official_name": "Republic of Cameroon",
+    "alpha2": "CM",
+    "alpha3": "CMR",
+    "numeric_code": "120",
+    "region": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "name": "Central African Republic",
+    "official_name": "Central African Republic",
+    "alpha2": "CF",
+    "alpha3": "CAF",
+    "numeric_code": "140",
+    "region": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "name": "Chad",
+    "official_name": "Republic of Chad",
+    "alpha2": "TD",
+    "alpha3": "TCD",
+    "numeric_code": "148",
+    "region": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "name": "Comoros",
+    "official_name": "Union of the Comoros",
+    "alpha2": "KM",
+    "alpha3": "COM",
+    "numeric_code": "174",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Côte d'Ivoire",
+    "official_name": "Republic of Côte d'Ivoire",
+    "alpha2": "CI",
+    "alpha3": "CIV",
+    "numeric_code": "384",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Democratic Republic of the Congo",
+    "official_name": "Democratic Republic of the Congo",
+    "alpha2": "CD",
+    "alpha3": "COD",
+    "numeric_code": "180",
+    "region": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "name": "Djibouti",
+    "official_name": "Republic of Djibouti",
+    "alpha2": "DJ",
+    "alpha3": "DJI",
+    "numeric_code": "262",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Egypt",
+    "official_name": "Arab Republic of Egypt",
+    "alpha2": "EG",
+    "alpha3": "EGY",
+    "numeric_code": "818",
+    "region": "Africa",
+    "subregion": "Northern Africa"
+  },
+  {
+    "name": "Equatorial Guinea",
+    "official_name": "Republic of Equatorial Guinea",
+    "alpha2": "GQ",
+    "alpha3": "GNQ",
+    "numeric_code": "226",
+    "region": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "name": "Eritrea",
+    "official_name": "State of Eritrea",
+    "alpha2": "ER",
+    "alpha3": "ERI",
+    "numeric_code": "232",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Eswatini",
+    "official_name": "Kingdom of Eswatini",
+    "alpha2": "SZ",
+    "alpha3": "SWZ",
+    "numeric_code": "748",
+    "region": "Africa",
+    "subregion": "Southern Africa"
+  },
+  {
+    "name": "Ethiopia",
+    "official_name": "Federal Democratic Republic of Ethiopia",
+    "alpha2": "ET",
+    "alpha3": "ETH",
+    "numeric_code": "231",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Gabon",
+    "official_name": "Gabonese Republic",
+    "alpha2": "GA",
+    "alpha3": "GAB",
+    "numeric_code": "266",
+    "region": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "name": "Gambia",
+    "official_name": "Republic of The Gambia",
+    "alpha2": "GM",
+    "alpha3": "GMB",
+    "numeric_code": "270",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Ghana",
+    "official_name": "Republic of Ghana",
+    "alpha2": "GH",
+    "alpha3": "GHA",
+    "numeric_code": "288",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Guinea",
+    "official_name": "Republic of Guinea",
+    "alpha2": "GN",
+    "alpha3": "GIN",
+    "numeric_code": "324",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Guinea-Bissau",
+    "official_name": "Republic of Guinea-Bissau",
+    "alpha2": "GW",
+    "alpha3": "GNB",
+    "numeric_code": "624",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Kenya",
+    "official_name": "Republic of Kenya",
+    "alpha2": "KE",
+    "alpha3": "KEN",
+    "numeric_code": "404",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Lesotho",
+    "official_name": "Kingdom of Lesotho",
+    "alpha2": "LS",
+    "alpha3": "LSO",
+    "numeric_code": "426",
+    "region": "Africa",
+    "subregion": "Southern Africa"
+  },
+  {
+    "name": "Liberia",
+    "official_name": "Republic of Liberia",
+    "alpha2": "LR",
+    "alpha3": "LBR",
+    "numeric_code": "430",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Libya",
+    "official_name": "State of Libya",
+    "alpha2": "LY",
+    "alpha3": "LBY",
+    "numeric_code": "434",
+    "region": "Africa",
+    "subregion": "Northern Africa"
+  },
+  {
+    "name": "Madagascar",
+    "official_name": "Republic of Madagascar",
+    "alpha2": "MG",
+    "alpha3": "MDG",
+    "numeric_code": "450",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Malawi",
+    "official_name": "Republic of Malawi",
+    "alpha2": "MW",
+    "alpha3": "MWI",
+    "numeric_code": "454",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Mali",
+    "official_name": "Republic of Mali",
+    "alpha2": "ML",
+    "alpha3": "MLI",
+    "numeric_code": "466",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Mauritania",
+    "official_name": "Islamic Republic of Mauritania",
+    "alpha2": "MR",
+    "alpha3": "MRT",
+    "numeric_code": "478",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Mauritius",
+    "official_name": "Republic of Mauritius",
+    "alpha2": "MU",
+    "alpha3": "MUS",
+    "numeric_code": "480",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Morocco",
+    "official_name": "Kingdom of Morocco",
+    "alpha2": "MA",
+    "alpha3": "MAR",
+    "numeric_code": "504",
+    "region": "Africa",
+    "subregion": "Northern Africa"
+  },
+  {
+    "name": "Mozambique",
+    "official_name": "Republic of Mozambique",
+    "alpha2": "MZ",
+    "alpha3": "MOZ",
+    "numeric_code": "508",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Namibia",
+    "official_name": "Republic of Namibia",
+    "alpha2": "NA",
+    "alpha3": "NAM",
+    "numeric_code": "516",
+    "region": "Africa",
+    "subregion": "Southern Africa"
+  },
+  {
+    "name": "Niger",
+    "official_name": "Republic of the Niger",
+    "alpha2": "NE",
+    "alpha3": "NER",
+    "numeric_code": "562",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Nigeria",
+    "official_name": "Federal Republic of Nigeria",
+    "alpha2": "NG",
+    "alpha3": "NGA",
+    "numeric_code": "566",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Republic of the Congo",
+    "official_name": "Republic of the Congo",
+    "alpha2": "CG",
+    "alpha3": "COG",
+    "numeric_code": "178",
+    "region": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "name": "Rwanda",
+    "official_name": "Republic of Rwanda",
+    "alpha2": "RW",
+    "alpha3": "RWA",
+    "numeric_code": "646",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "São Tomé and Príncipe",
+    "official_name": "Democratic Republic of São Tomé and Príncipe",
+    "alpha2": "ST",
+    "alpha3": "STP",
+    "numeric_code": "678",
+    "region": "Africa",
+    "subregion": "Middle Africa"
+  },
+  {
+    "name": "Senegal",
+    "official_name": "Republic of Senegal",
+    "alpha2": "SN",
+    "alpha3": "SEN",
+    "numeric_code": "686",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Seychelles",
+    "official_name": "Republic of Seychelles",
+    "alpha2": "SC",
+    "alpha3": "SYC",
+    "numeric_code": "690",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Sierra Leone",
+    "official_name": "Republic of Sierra Leone",
+    "alpha2": "SL",
+    "alpha3": "SLE",
+    "numeric_code": "694",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Somalia",
+    "official_name": "Federal Republic of Somalia",
+    "alpha2": "SO",
+    "alpha3": "SOM",
+    "numeric_code": "706",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "South Africa",
+    "official_name": "Republic of South Africa",
+    "alpha2": "ZA",
+    "alpha3": "ZAF",
+    "numeric_code": "710",
+    "region": "Africa",
+    "subregion": "Southern Africa"
+  },
+  {
+    "name": "South Sudan",
+    "official_name": "Republic of South Sudan",
+    "alpha2": "SS",
+    "alpha3": "SSD",
+    "numeric_code": "728",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Sudan",
+    "official_name": "Republic of the Sudan",
+    "alpha2": "SD",
+    "alpha3": "SDN",
+    "numeric_code": "729",
+    "region": "Africa",
+    "subregion": "Northern Africa"
+  },
+  {
+    "name": "Tanzania",
+    "official_name": "United Republic of Tanzania",
+    "alpha2": "TZ",
+    "alpha3": "TZA",
+    "numeric_code": "834",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Togo",
+    "official_name": "Togolese Republic",
+    "alpha2": "TG",
+    "alpha3": "TGO",
+    "numeric_code": "768",
+    "region": "Africa",
+    "subregion": "Western Africa"
+  },
+  {
+    "name": "Tunisia",
+    "official_name": "Republic of Tunisia",
+    "alpha2": "TN",
+    "alpha3": "TUN",
+    "numeric_code": "788",
+    "region": "Africa",
+    "subregion": "Northern Africa"
+  },
+  {
+    "name": "Uganda",
+    "official_name": "Republic of Uganda",
+    "alpha2": "UG",
+    "alpha3": "UGA",
+    "numeric_code": "800",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Zambia",
+    "official_name": "Republic of Zambia",
+    "alpha2": "ZM",
+    "alpha3": "ZMB",
+    "numeric_code": "894",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  },
+  {
+    "name": "Zimbabwe",
+    "official_name": "Republic of Zimbabwe",
+    "alpha2": "ZW",
+    "alpha3": "ZWE",
+    "numeric_code": "716",
+    "region": "Africa",
+    "subregion": "Eastern Africa"
+  }
+]
