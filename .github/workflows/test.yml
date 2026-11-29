@@ -85,6 +85,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
+      - name: Verify Alembic migrations and idempotent seeding on PostgreSQL 15
+        env:
+          DATABASE_URL: postgresql+asyncpg://api_user:ci_test_password@127.0.0.1:5432/universities_test
+          ADMIN_TOKEN: ci-admin-token-value-123456
+          SECRET_KEY: ci-secret-key-value-123456
+        run: |
+          alembic upgrade head
+          python scripts/seed.py
+          python scripts/seed.py
+          alembic downgrade base
       - name: Run full test suite against PostgreSQL 15
         env:
           TEST_DATABASE_URL: postgresql+asyncpg://api_user:ci_test_password@127.0.0.1:5432/universities_test

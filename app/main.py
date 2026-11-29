@@ -63,9 +63,10 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 # Lifespan
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Auto-create tables in dev/test; use Alembic in production
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    # Auto-create tables in non-production environments; use Alembic migrations in production
+    if settings.ENVIRONMENT != "production":
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
     yield
     await engine.dispose()
 
