@@ -1,0 +1,146 @@
+[
+  {
+    "aua_id": "AUA-SS-000001",
+    "slug": "university-of-juba-ss",
+    "name": "University of Juba",
+    "official_name": "University of Juba",
+    "abbreviation": "UoJ",
+    "country": "SS",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://uoj.edu.ss/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Juba",
+        "region": "Central Equatoria",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "uoj.edu.ss",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ss_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ss_nche",
+        "status": "not_verified",
+        "source_key": "ss_mohest_register",
+        "notes": "Pending individual reconciliation against official MoHEST and NCHE institutional lists."
+      }
+    ],
+    "source_keys": [
+      "ss_mohest_register",
+      "ss_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-SS-000002",
+    "slug": "university-of-bahr-el-ghazal-ss",
+    "name": "University of Bahr el Ghazal",
+    "official_name": "University of Bahr el Ghazal",
+    "abbreviation": "UBG",
+    "country": "SS",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://ubg.edu.ss/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Wau",
+        "region": "Western Bahr el Ghazal",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ubg.edu.ss",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ss_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ss_nche",
+        "status": "not_verified",
+        "source_key": "ss_mohest_register",
+        "notes": "Pending individual reconciliation against official MoHEST and NCHE institutional lists."
+      }
+    ],
+    "source_keys": [
+      "ss_mohest_register",
+      "ss_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-SS-000003",
+    "slug": "upper-nile-university-ss",
+    "name": "Upper Nile University",
+    "official_name": "Upper Nile University",
+    "abbreviation": "UNU",
+    "country": "SS",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://unu.edu.ss/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Malakal",
+        "region": "Upper Nile",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "unu.edu.ss",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ss_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ss_nche",
+        "status": "not_verified",
+        "source_key": "ss_mohest_register",
+        "notes": "Pending individual reconciliation against official MoHEST and NCHE institutional lists."
+      }
+    ],
+    "source_keys": [
+      "ss_mohest_register",
+      "ss_official_websites"
+    ]
+  }
+]

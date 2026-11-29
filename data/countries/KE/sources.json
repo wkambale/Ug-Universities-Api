@@ -1,0 +1,22 @@
+[
+  {
+    "source_key": "ke_cue_register",
+    "source_type": "regulatory_authority",
+    "source_name": "CUE Status of Universities in Kenya Register",
+    "source_url": "https://www.cue.or.ke/",
+    "publisher": "Commission for University Education (Kenya)",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public government regulatory information",
+    "notes": "Authoritative regulator for university charters, constituent colleges, and Letters of Interim Authority in Kenya."
+  },
+  {
+    "source_key": "ke_official_websites",
+    "source_type": "official_institution",
+    "source_name": "Official Kenyan University Institutional Websites",
+    "source_url": "https://www.cue.or.ke/",
+    "publisher": "Listed Kenyan Universities",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public institutional identification information",
+    "notes": "Primary website domains and campus cities cross-checked from official institutional portals."
+  }
+]

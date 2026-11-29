@@ -1,0 +1,40 @@
+{
+  "country": "KE",
+  "country_name": "Kenya",
+  "coverage_status": "partial",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "ke_cue",
+      "name": "Commission for University Education",
+      "abbreviation": "CUE",
+      "website": "https://www.cue.or.ke/",
+      "authority_type": "national_council"
+    },
+    {
+      "authority_key": "ke_moe",
+      "name": "Ministry of Education",
+      "abbreviation": "MoE",
+      "website": "https://www.education.go.ke/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "ke_cue_register",
+      "source_type": "regulatory_authority",
+      "source_name": "CUE Status of Universities in Kenya Register",
+      "source_url": "https://www.cue.or.ke/",
+      "publisher": "Commission for University Education (Kenya)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "Primary statutory authority publishing chartered public universities, chartered private universities, constituent colleges, and Letters of Interim Authority in Kenya."
+    }
+  ],
+  "collection_methodology": "Verified starter pack covering major Kenyan chartered universities with official institutional domains and CUE authority linkage. Full reconciliation of all CUE-listed public and private chartered universities, constituent colleges, and Letters of Interim Authority is tracked iteratively.",
+  "limitations": [
+    "This starter pack covers 6 flagship universities only; remaining CUE-chartered universities, constituent university colleges, and Letters of Interim Authority institutions are not yet ingested.",
+    "Accreditation statuses remain not_verified until individual CUE charter dates and program lists are reconciled.",
+    "Campus coordinates and branch campuses are omitted until verified against official campus addresses."
+  ]
+}

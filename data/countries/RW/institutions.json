@@ -1,0 +1,206 @@
+[
+  {
+    "aua_id": "AUA-RW-000001",
+    "slug": "university-of-rwanda-rw",
+    "name": "University of Rwanda",
+    "official_name": "University of Rwanda",
+    "abbreviation": "UR",
+    "country": "RW",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://ur.ac.rw/",
+    "official_languages": [
+      "en",
+      "fr",
+      "rw"
+    ],
+    "campuses": [
+      {
+        "name": "Gikondo Campus",
+        "campus_type": "main",
+        "city": "Kigali",
+        "region": "Kigali",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ur.ac.rw",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "rw_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "rw_hec",
+        "status": "not_verified",
+        "source_key": "rw_hec_register",
+        "notes": "Pending individual reconciliation against the HEC accredited institutions register."
+      }
+    ],
+    "source_keys": [
+      "rw_hec_register",
+      "rw_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-RW-000002",
+    "slug": "rwanda-polytechnic-rw",
+    "name": "Rwanda Polytechnic",
+    "official_name": "Rwanda Polytechnic",
+    "abbreviation": "RP",
+    "country": "RW",
+    "institution_type": "polytechnic",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://rp.ac.rw/",
+    "official_languages": [
+      "en",
+      "fr",
+      "rw"
+    ],
+    "campuses": [
+      {
+        "name": "Headquarters Campus",
+        "campus_type": "main",
+        "city": "Kigali",
+        "region": "Kigali",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "rp.ac.rw",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "rw_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "rw_hec",
+        "status": "not_verified",
+        "source_key": "rw_hec_register",
+        "notes": "Pending individual reconciliation against the HEC accredited institutions register."
+      }
+    ],
+    "source_keys": [
+      "rw_hec_register",
+      "rw_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-RW-000003",
+    "slug": "kigali-independent-university-rw",
+    "name": "Kigali Independent University",
+    "official_name": "Kigali Independent University",
+    "abbreviation": "ULK",
+    "country": "RW",
+    "institution_type": "university",
+    "ownership": "private",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://ulk.ac.rw/",
+    "alternative_names": [
+      "Universite Libre de Kigali"
+    ],
+    "official_languages": [
+      "en",
+      "fr"
+    ],
+    "campuses": [
+      {
+        "name": "Kigali Main Campus",
+        "campus_type": "main",
+        "city": "Kigali",
+        "region": "Kigali",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ulk.ac.rw",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "rw_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "rw_hec",
+        "status": "not_verified",
+        "source_key": "rw_hec_register",
+        "notes": "Pending individual reconciliation against the HEC accredited institutions register."
+      }
+    ],
+    "source_keys": [
+      "rw_hec_register",
+      "rw_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-RW-000004",
+    "slug": "ines-ruhengeri-rw",
+    "name": "INES-Ruhengeri",
+    "official_name": "Institut d'Enseignement Superieur de Ruhengeri",
+    "abbreviation": "INES",
+    "country": "RW",
+    "institution_type": "college_of_higher_education",
+    "ownership": "private",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://ines.ac.rw/",
+    "alternative_names": [
+      "Institute of Applied Sciences"
+    ],
+    "official_languages": [
+      "en",
+      "fr"
+    ],
+    "campuses": [
+      {
+        "name": "Musanze Main Campus",
+        "campus_type": "main",
+        "city": "Musanze",
+        "region": "Northern Province",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ines.ac.rw",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "rw_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "rw_hec",
+        "status": "not_verified",
+        "source_key": "rw_hec_register",
+        "notes": "Pending individual reconciliation against the HEC accredited institutions register."
+      }
+    ],
+    "source_keys": [
+      "rw_hec_register",
+      "rw_official_websites"
+    ]
+  }
+]

@@ -1,0 +1,249 @@
+[
+  {
+    "aua_id": "AUA-ET-000001",
+    "slug": "addis-ababa-university-et",
+    "name": "Addis Ababa University",
+    "official_name": "Addis Ababa University",
+    "abbreviation": "AAU",
+    "country": "ET",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://aau.edu.et/",
+    "official_languages": [
+      "am",
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Sidist Kilo Main Campus",
+        "campus_type": "main",
+        "city": "Addis Ababa",
+        "region": "Addis Ababa",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "aau.edu.et",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "et_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "et_eta",
+        "status": "not_verified",
+        "source_key": "et_eta_register",
+        "notes": "Pending individual reconciliation against ETA and Ministry of Education institutional records."
+      }
+    ],
+    "source_keys": [
+      "et_eta_register",
+      "et_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-ET-000002",
+    "slug": "jimma-university-et",
+    "name": "Jimma University",
+    "official_name": "Jimma University",
+    "abbreviation": "JU",
+    "country": "ET",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://ju.edu.et/",
+    "official_languages": [
+      "am",
+      "en",
+      "om"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Jimma",
+        "region": "Oromia",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ju.edu.et",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "et_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "et_eta",
+        "status": "not_verified",
+        "source_key": "et_eta_register",
+        "notes": "Pending individual reconciliation against ETA and Ministry of Education institutional records."
+      }
+    ],
+    "source_keys": [
+      "et_eta_register",
+      "et_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-ET-000003",
+    "slug": "hawassa-university-et",
+    "name": "Hawassa University",
+    "official_name": "Hawassa University",
+    "abbreviation": "HU",
+    "country": "ET",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.hu.edu.et/",
+    "official_languages": [
+      "am",
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Hawassa",
+        "region": "Sidama",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "hu.edu.et",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "et_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "et_eta",
+        "status": "not_verified",
+        "source_key": "et_eta_register",
+        "notes": "Pending individual reconciliation against ETA and Ministry of Education institutional records."
+      }
+    ],
+    "source_keys": [
+      "et_eta_register",
+      "et_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-ET-000004",
+    "slug": "bahir-dar-university-et",
+    "name": "Bahir Dar University",
+    "official_name": "Bahir Dar University",
+    "abbreviation": "BDU",
+    "country": "ET",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.bdu.edu.et/",
+    "official_languages": [
+      "am",
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Peda Main Campus",
+        "campus_type": "main",
+        "city": "Bahir Dar",
+        "region": "Amhara",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "bdu.edu.et",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "et_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "et_eta",
+        "status": "not_verified",
+        "source_key": "et_eta_register",
+        "notes": "Pending individual reconciliation against ETA and Ministry of Education institutional records."
+      }
+    ],
+    "source_keys": [
+      "et_eta_register",
+      "et_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-ET-000005",
+    "slug": "mekelle-university-et",
+    "name": "Mekelle University",
+    "official_name": "Mekelle University",
+    "abbreviation": "MU",
+    "country": "ET",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.mu.edu.et/",
+    "official_languages": [
+      "am",
+      "en",
+      "ti"
+    ],
+    "campuses": [
+      {
+        "name": "Endayesus Main Campus",
+        "campus_type": "main",
+        "city": "Mekelle",
+        "region": "Tigray",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "mu.edu.et",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "et_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "et_eta",
+        "status": "not_verified",
+        "source_key": "et_eta_register",
+        "notes": "Pending individual reconciliation against ETA and Ministry of Education institutional records."
+      }
+    ],
+    "source_keys": [
+      "et_eta_register",
+      "et_official_websites"
+    ]
+  }
+]

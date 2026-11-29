@@ -1,0 +1,295 @@
+[
+  {
+    "aua_id": "AUA-KE-000001",
+    "slug": "university-of-nairobi-ke",
+    "name": "University of Nairobi",
+    "official_name": "University of Nairobi",
+    "abbreviation": "UoN",
+    "country": "KE",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.uonbi.ac.ke/",
+    "official_languages": [
+      "en",
+      "sw"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Nairobi",
+        "region": "Nairobi",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "uonbi.ac.ke",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ke_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ke_cue",
+        "status": "not_verified",
+        "source_key": "ke_cue_register",
+        "notes": "Pending individual reconciliation of statutory charter date against the CUE register."
+      }
+    ],
+    "source_keys": [
+      "ke_cue_register",
+      "ke_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-KE-000002",
+    "slug": "kenyatta-university-ke",
+    "name": "Kenyatta University",
+    "official_name": "Kenyatta University",
+    "abbreviation": "KU",
+    "country": "KE",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.ku.ac.ke/",
+    "official_languages": [
+      "en",
+      "sw"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Nairobi",
+        "region": "Nairobi",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ku.ac.ke",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ke_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ke_cue",
+        "status": "not_verified",
+        "source_key": "ke_cue_register",
+        "notes": "Pending individual reconciliation of statutory charter date against the CUE register."
+      }
+    ],
+    "source_keys": [
+      "ke_cue_register",
+      "ke_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-KE-000003",
+    "slug": "moi-university-ke",
+    "name": "Moi University",
+    "official_name": "Moi University",
+    "abbreviation": "MU",
+    "country": "KE",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.mu.ac.ke/",
+    "official_languages": [
+      "en",
+      "sw"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Eldoret",
+        "region": "Uasin Gishu",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "mu.ac.ke",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ke_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ke_cue",
+        "status": "not_verified",
+        "source_key": "ke_cue_register",
+        "notes": "Pending individual reconciliation of statutory charter date against the CUE register."
+      }
+    ],
+    "source_keys": [
+      "ke_cue_register",
+      "ke_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-KE-000004",
+    "slug": "jomo-kenyatta-university-of-agriculture-and-technology-ke",
+    "name": "Jomo Kenyatta University of Agriculture and Technology",
+    "official_name": "Jomo Kenyatta University of Agriculture and Technology",
+    "abbreviation": "JKUAT",
+    "country": "KE",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.jkuat.ac.ke/",
+    "official_languages": [
+      "en",
+      "sw"
+    ],
+    "campuses": [
+      {
+        "name": "Main Campus",
+        "campus_type": "main",
+        "city": "Juja",
+        "region": "Kiambu",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "jkuat.ac.ke",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ke_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ke_cue",
+        "status": "not_verified",
+        "source_key": "ke_cue_register",
+        "notes": "Pending individual reconciliation of statutory charter date against the CUE register."
+      }
+    ],
+    "source_keys": [
+      "ke_cue_register",
+      "ke_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-KE-000005",
+    "slug": "egerton-university-ke",
+    "name": "Egerton University",
+    "official_name": "Egerton University",
+    "abbreviation": "EU",
+    "country": "KE",
+    "institution_type": "university",
+    "ownership": "public",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://www.egerton.ac.ke/",
+    "official_languages": [
+      "en",
+      "sw"
+    ],
+    "campuses": [
+      {
+        "name": "Njoro Main Campus",
+        "campus_type": "main",
+        "city": "Njoro",
+        "region": "Nakuru",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "egerton.ac.ke",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ke_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ke_cue",
+        "status": "not_verified",
+        "source_key": "ke_cue_register",
+        "notes": "Pending individual reconciliation of statutory charter date against the CUE register."
+      }
+    ],
+    "source_keys": [
+      "ke_cue_register",
+      "ke_official_websites"
+    ]
+  },
+  {
+    "aua_id": "AUA-KE-000006",
+    "slug": "strathmore-university-ke",
+    "name": "Strathmore University",
+    "official_name": "Strathmore University",
+    "abbreviation": "SU",
+    "country": "KE",
+    "institution_type": "university",
+    "ownership": "private",
+    "status": "active",
+    "verification_status": "partially_verified",
+    "evidence_level": "official_institution",
+    "primary_website": "https://strathmore.edu/",
+    "official_languages": [
+      "en"
+    ],
+    "campuses": [
+      {
+        "name": "Madaraka Campus",
+        "campus_type": "main",
+        "city": "Nairobi",
+        "region": "Nairobi",
+        "is_main_campus": true,
+        "status": "active"
+      }
+    ],
+    "domains": [
+      {
+        "domain": "strathmore.edu",
+        "domain_type": "primary",
+        "verification_status": "unverified",
+        "is_primary": true,
+        "source_key": "ke_official_websites"
+      }
+    ],
+    "accreditation": [
+      {
+        "authority_key": "ke_cue",
+        "status": "not_verified",
+        "source_key": "ke_cue_register",
+        "notes": "Pending individual reconciliation of private charter date against the CUE register."
+      }
+    ],
+    "source_keys": [
+      "ke_cue_register",
+      "ke_official_websites"
+    ]
+  }
+]

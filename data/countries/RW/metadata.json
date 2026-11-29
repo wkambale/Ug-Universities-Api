@@ -1,0 +1,9 @@
+{
+  "country": "RW",
+  "dataset_version": "0.1.0",
+  "last_updated": "2026-11-29",
+  "coverage_status": "partial",
+  "institution_count": 4,
+  "license": "CC BY 4.0",
+  "notes": "Phase 2 East Africa starter pack covering 4 established Rwandan higher learning institutions pending full HEC register ingestion."
+}

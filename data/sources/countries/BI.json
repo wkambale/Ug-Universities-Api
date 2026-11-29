@@ -1,0 +1,40 @@
+{
+  "country": "BI",
+  "country_name": "Burundi",
+  "coverage_status": "partial",
+  "last_reviewed": "2026-11-29",
+  "authorities": [
+    {
+      "authority_key": "bi_cnes",
+      "name": "Commission Nationale de l'Enseignement Superieur",
+      "abbreviation": "CNES",
+      "website": "http://www.cnes-burundi.bi/",
+      "authority_type": "national_council"
+    },
+    {
+      "authority_key": "bi_menrs",
+      "name": "Ministere de l'Education Nationale et de la Recherche Scientifique",
+      "abbreviation": "MENRS",
+      "website": "https://mesrs.gov.bi/",
+      "authority_type": "ministry"
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "bi_cnes_register",
+      "source_type": "regulatory_authority",
+      "source_name": "CNES Higher Education Institutions Registry",
+      "source_url": "http://www.cnes-burundi.bi/",
+      "publisher": "Commission Nationale de l'Enseignement Superieur (Burundi)",
+      "accessed_at": "2026-11-29T00:00:00Z",
+      "license": "Public government regulatory information",
+      "notes": "National higher education commission responsible for institutional evaluation and recognition in Burundi alongside MENRS."
+    }
+  ],
+  "collection_methodology": "Verified starter pack covering established public and private universities in Burundi with official institutional domains and CNES authority linkage. Complete national coverage requires reconciliation with official MENRS and CNES bulletins.",
+  "limitations": [
+    "This starter pack covers 3 universities only; additional public institutes and private universities recognized by CNES and MENRS are not yet ingested.",
+    "Accreditation statuses remain not_verified until individual ministerial decrees and CNES recognition lists are reconciled.",
+    "Campus coordinates are omitted until verified against official campus locations."
+  ]
+}

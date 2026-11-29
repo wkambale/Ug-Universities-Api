@@ -1,0 +1,22 @@
+[
+  {
+    "source_key": "ss_mohest_register",
+    "source_type": "official_government",
+    "source_name": "MoHEST Public and Private Higher Education Institutions Directory",
+    "source_url": "https://www.mohest.gov.ss/",
+    "publisher": "Ministry of Higher Education, Science and Technology (South Sudan)",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public government regulatory information",
+    "notes": "National ministry and National Council for Higher Education overseeing recognized public and private universities in South Sudan."
+  },
+  {
+    "source_key": "ss_official_websites",
+    "source_type": "official_institution",
+    "source_name": "Official South Sudanese University Websites",
+    "source_url": "https://www.mohest.gov.ss/",
+    "publisher": "Listed South Sudanese Universities",
+    "accessed_at": "2026-11-29T00:00:00Z",
+    "license": "Public institutional identification information",
+    "notes": "Primary website domains and campus cities cross-checked from public institutional sources."
+  }
+]
