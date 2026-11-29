@@ -23,7 +23,7 @@ async def test_root(client):
     response = await client.get("/")
     assert response.status_code == 200
     data = response.json()
-    assert data["name"] == "Uganda Universities API"
+    assert data["name"] == "African Universities API"
     assert data["version"] == "2.0.0"
     assert data["docs"] == "/docs"
     assert data["redoc"] == "/redoc"
@@ -44,7 +44,7 @@ async def test_openapi_schema(client):
     response = await client.get("/openapi.json")
     assert response.status_code == 200
     schema = response.json()
-    assert schema["info"]["title"] == "Uganda Universities API"
+    assert schema["info"]["title"] == "African Universities API"
     assert schema["info"]["version"] == "2.0.0"
 
 

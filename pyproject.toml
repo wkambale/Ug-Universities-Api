@@ -1,7 +1,7 @@
 [project]
-name = "ug-universities-api"
+name = "africa-universities-api"
 version = "2.0.0"
-description = "Typed FastAPI service providing directory, geographic, domain, and classification data for universities in Uganda"
+description = "Open-data FastAPI service providing verified institutional, geographic, domain, and accreditation data for universities across Africa"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"

@@ -32,7 +32,7 @@ def test_json_log_formatter_emits_cloud_logging_fields():
     """JsonLogFormatter outputs structured JSON with severity and HTTP telemetry fields."""
     formatter = JsonLogFormatter()
     record = logging.LogRecord(
-        name="ug_universities_api.http",
+        name="africa_universities_api.http",
         level=logging.INFO,
         pathname=__file__,
         lineno=1,

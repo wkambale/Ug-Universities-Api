@@ -100,9 +100,9 @@ class RootResponse(BaseModel):
 
 # App factory
 app = FastAPI(
-    title="Uganda Universities API",
+    title="African Universities API",
     version="2.0.0",
-    description="A REST API listing universities in Uganda with geo, domain, and type data.",
+    description="Open-data REST API providing verified institutional, geographic, domain, and accreditation data for universities across Africa.",
     lifespan=lifespan,
     docs_url="/docs",
     redoc_url="/redoc",
@@ -136,7 +136,7 @@ app.include_router(health_router, tags=["Health"])
 async def root() -> RootResponse:
     """API root returning service metadata and documentation links."""
     return RootResponse(
-        name="Uganda Universities API",
+        name="African Universities API",
         version="2.0.0",
         docs="/docs",
         redoc="/redoc",

@@ -15,7 +15,7 @@ Do not open a public GitHub issue for suspected security vulnerabilities.
 
 Instead, report vulnerabilities privately through GitHub Security Advisories for this repository:
 
-- Visit `https://github.com/wkambale/Ug-Universities-Api/security/advisories/new`.
+- Visit `https://github.com/wkambale/africa-universities-api/security/advisories/new`.
 - Include a clear description of the issue, affected files or endpoints, reproduction steps, and potential impact.
 
 You can expect an initial acknowledgement within 72 hours and coordinated disclosure once a fix is verified and released.
