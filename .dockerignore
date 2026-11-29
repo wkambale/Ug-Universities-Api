@@ -16,6 +16,8 @@ htmlcov
 *.sqlite3
 *.log
 tests/
+sdks/
+examples/
 *.md
 create_db.sh
 requirements-dev.txt

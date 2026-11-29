@@ -44,5 +44,8 @@ htmlcov/
 *~
 .DS_Store
 
+# Node SDK artifacts
+node_modules/
+
 # Docker local overrides
 docker-compose.override.yml
