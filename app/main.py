@@ -1,9 +1,11 @@
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -18,6 +20,7 @@ from app.core.exceptions import (
 )
 from app.core.health import router as health_router
 from app.core.logging import RequestLoggingMiddleware, configure_logging
+from app.core.responses import ErrorResponse, error_response
 from app.core.security import RateLimitMiddleware, RequestSizeLimitMiddleware
 from app.database import Base, engine
 from app.stats.router import router as stats_router
@@ -26,6 +29,7 @@ from app.universities.router import router as universities_router
 configure_logging(settings.ENVIRONMENT)
 logger = logging.getLogger("uvicorn.error")
 
+PORTAL_PATH = Path(__file__).resolve().parent.parent / "index.html"
 
 _DOCS_PATHS = frozenset({"/docs", "/redoc", "/docs/oauth2-redirect"})
 _API_CSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
@@ -35,6 +39,15 @@ _DOCS_CSP = (
     "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; "
     "img-src 'self' data: https://fastapi.tiangolo.com https://cdn.jsdelivr.net; "
     "font-src 'self' https://fonts.gstatic.com; "
+    "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+)
+_PORTAL_CSP = (
+    "default-src 'self'; "
+    "script-src 'self' 'unsafe-inline'; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src 'self' https://fonts.gstatic.com; "
+    "img-src 'self' data:; "
+    "connect-src 'self' http: https:; "
     "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 )
 _WRITE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
@@ -49,9 +62,13 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=()"
-        response.headers["Content-Security-Policy"] = (
-            _DOCS_CSP if request.url.path in _DOCS_PATHS else _API_CSP
-        )
+        if request.url.path in _DOCS_PATHS:
+            csp = _DOCS_CSP
+        elif request.url.path == "/portal":
+            csp = _PORTAL_CSP
+        else:
+            csp = _API_CSP
+        response.headers["Content-Security-Policy"] = csp
         if request.method in _WRITE_METHODS:
             response.headers["Cache-Control"] = "no-store"
             response.headers["Pragma"] = "no-cache"
@@ -76,6 +93,7 @@ class RootResponse(BaseModel):
     version: str
     docs: str
     redoc: str
+    portal: str
     universities: str
     stats: str
 
@@ -122,6 +140,24 @@ async def root() -> RootResponse:
         version="2.0.0",
         docs="/docs",
         redoc="/redoc",
+        portal="/portal",
         universities="/api/v1/universities/",
         stats="/api/v1/stats/",
     )
+
+
+@app.get(
+    "/portal",
+    response_class=FileResponse,
+    responses={
+        200: {"content": {"text/html": {"schema": {"type": "string"}}}},
+        404: {"model": ErrorResponse, "description": "Developer portal not found"},
+    },
+    summary="Developer documentation portal",
+    tags=["Root"],
+)
+async def developer_portal() -> Response:
+    """Serve the interactive developer documentation portal."""
+    if not PORTAL_PATH.is_file():
+        return error_response(message="Developer portal not found.", code=404)
+    return FileResponse(PORTAL_PATH, media_type="text/html; charset=utf-8")

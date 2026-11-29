@@ -1,0 +1,2850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uganda Universities API: Developer documentation</title>
+  <meta
+    name="description"
+    content="Open REST API providing structured data on 47 accredited universities in Uganda, including domains, campus coordinates, institution types, and founding years."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Primary brand scale */
+      --brand-50: #f0f4f9;
+      --brand-100: #dce6f2;
+      --brand-200: #bdd0e7;
+      --brand-300: #91b2d8;
+      --brand-400: #5c8bc2;
+      --brand-500: #3567a4;
+      --brand-600: #234f87;
+      --brand-700: #1a3d6b;
+      --brand-800: #122c50;
+      --brand-900: #0c1f3a;
+      --brand-950: #071428;
+
+      /* Secondary accent scale */
+      --accent-50: #fef9ec;
+      --accent-100: #fceec7;
+      --accent-200: #f8da8b;
+      --accent-300: #f2bf4f;
+      --accent-400: #e7a427;
+      --accent-500: #d18613;
+      --accent-600: #ad660d;
+      --accent-700: #874b0d;
+      --accent-800: #6e3c10;
+
+      /* Neutral ink tokens (brand-tinted charcoal, no pure black) */
+      --ink: #111c2d;
+      --ink-muted: #3f4e63;
+      --ink-soft: #56657a;
+      --ink-inverse: #ffffff;
+      --ink-inverse-muted: rgba(255, 255, 255, 0.85);
+      --ink-inverse-soft: rgba(255, 255, 255, 0.68);
+
+      /* Surface and border tokens */
+      --surface-white: #ffffff;
+      --surface-sand: #f7f5f0;
+      --surface-mist: #f0f4f9;
+      --surface-code: #0c1f3a;
+      --surface-code-bar: #122c50;
+      --line: #d9e1eb;
+      --line-strong: #b9c7d9;
+      --line-inverse: rgba(255, 255, 255, 0.14);
+
+      /* Semantic method and status tokens */
+      --method-get-bg: #dce6f2;
+      --method-get-fg: #122c50;
+      --method-post-bg: #e3f3eb;
+      --method-post-fg: #135339;
+      --method-put-bg: #ede8f7;
+      --method-put-fg: #44267a;
+      --method-patch-bg: #fceec7;
+      --method-patch-fg: #6e3c10;
+      --method-delete-bg: #fbe6e5;
+      --method-delete-fg: #8c1d18;
+
+      --status-ok-bg: #e3f3eb;
+      --status-ok-fg: #135339;
+      --status-warn-bg: #fceec7;
+      --status-warn-fg: #6e3c10;
+      --status-err-bg: #fbe6e5;
+      --status-err-fg: #8c1d18;
+
+      /* Typography */
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Geometry and elevation */
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 1px 2px rgba(7, 20, 40, 0.05), 0 6px 20px rgba(7, 20, 40, 0.04);
+      --shadow-float: 0 10px 28px rgba(7, 20, 40, 0.18);
+      --focus-ring: 0 0 0 3px rgba(231, 164, 39, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-feature-settings: "cv11", "ss01";
+      color: var(--ink);
+      background: var(--surface-white);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    code, pre, kbd {
+      font-family: var(--font-mono);
+    }
+
+    a {
+      color: var(--brand-700);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--brand-900);
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-500);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 200;
+      background: var(--brand-800);
+      color: var(--ink-inverse);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        padding: 0 48px;
+      }
+    }
+
+    .section {
+      padding: 64px 0;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 88px 0;
+      }
+    }
+
+    .section-white { background: var(--surface-white); }
+    .section-sand { background: var(--surface-sand); }
+    .section-mist { background: var(--surface-mist); }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-700);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent-500);
+      flex-shrink: 0;
+    }
+
+    .eyebrow-inverse {
+      color: var(--accent-300);
+    }
+
+    .eyebrow-inverse::before {
+      background: var(--accent-400);
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 3vw, 36px);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 65ch;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 20px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--brand-800);
+      color: var(--accent-300);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark-inverse {
+      background: var(--brand-700);
+      border: 1px solid var(--line-inverse);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .desktop-nav a {
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .desktop-nav a:hover {
+      background: var(--brand-50);
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 1024px) {
+      .header-actions {
+        display: flex;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--brand-700);
+      color: var(--ink-inverse);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-800);
+      color: var(--ink-inverse);
+    }
+
+    .btn-accent {
+      background: var(--accent-400);
+      color: var(--brand-950);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-300);
+      color: var(--brand-950);
+    }
+
+    .btn-outline-inverse {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--ink-inverse);
+    }
+
+    .btn-outline-inverse:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ink-inverse);
+    }
+
+    .btn-outline {
+      background: var(--surface-white);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--brand-50);
+      border-color: var(--brand-400);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-white);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    @media (min-width: 1024px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile navigation drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(7, 20, 40, 0.56);
+      display: none;
+    }
+
+    .mobile-drawer-backdrop.open {
+      display: block;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 150;
+      background: var(--surface-white);
+      border-left: 1px solid var(--line);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateX(100%);
+      transition: transform 0.2s ease;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--brand-50);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--brand-800);
+      color: var(--ink-inverse);
+      padding: 64px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 84px 0 92px;
+      }
+    }
+
+    .hero-rings {
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 340px;
+      height: 340px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+      }
+    }
+
+    .hero h1 {
+      color: var(--ink-inverse);
+      font-size: clamp(36px, 4.6vw, 54px);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      color: var(--ink-inverse-muted);
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 54ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .base-url-box {
+      background: var(--brand-900);
+      border: 1px solid var(--line-inverse);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      max-width: 560px;
+    }
+
+    .base-url-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-300);
+      margin-bottom: 8px;
+    }
+
+    .base-url-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .base-url-input {
+      flex: 1 1 240px;
+      min-width: 0;
+      min-height: 40px;
+      background: var(--brand-950);
+      border: 1px solid var(--line-inverse);
+      border-radius: var(--radius-sm);
+      color: var(--ink-inverse);
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .base-url-copy {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--brand-700);
+      color: var(--ink-inverse);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .base-url-copy:hover {
+      background: var(--brand-600);
+    }
+
+    .base-url-copy.copied {
+      background: var(--accent-400);
+      border-color: var(--accent-400);
+      color: var(--brand-950);
+    }
+
+    .base-url-hint {
+      font-size: 12px;
+      color: var(--ink-inverse-soft);
+      margin-top: 8px;
+    }
+
+    .hero-panel {
+      background: var(--brand-900);
+      border: 1px solid var(--line-inverse);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-float);
+    }
+
+    .hero-panel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--brand-950);
+      border-bottom: 1px solid var(--line-inverse);
+      font-size: 12px;
+      color: var(--ink-inverse-soft);
+      gap: 12px;
+    }
+
+    .hero-panel-path {
+      font-family: var(--font-mono);
+      color: var(--accent-300);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hero-panel pre {
+      padding: 18px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-inverse-muted);
+    }
+
+    .chevron-strip {
+      display: block;
+      width: 100%;
+      height: 18px;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .chevron-strip svg {
+      display: block;
+      width: 100%;
+      height: 18px;
+    }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent-500);
+    }
+
+    .card-corner-rings {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 112px;
+      height: 112px;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--brand-50);
+      color: var(--brand-700);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 16px;
+    }
+
+    .stat-desc {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Overview cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 768px) {
+      .cards-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .feature-card {
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .feature-card-head {
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .feature-card-body {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Scoped tabbed code cards */
+    .code-card {
+      background: var(--surface-code);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--brand-700);
+      box-shadow: var(--shadow-card);
+    }
+
+    .code-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface-code-bar);
+      border-bottom: 1px solid var(--line-inverse);
+      flex-wrap: wrap;
+    }
+
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-inverse-soft);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink-inverse);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-400);
+      color: var(--brand-950);
+    }
+
+    .copy-code-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: var(--ink-inverse);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-code-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .copy-code-btn.copied {
+      background: var(--accent-400);
+      border-color: var(--accent-400);
+      color: var(--brand-950);
+    }
+
+    .code-panel {
+      padding: 20px;
+      overflow-x: auto;
+      color: var(--ink-inverse-muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .code-panel[hidden] {
+      display: none;
+    }
+
+    /* Two-column guide blocks */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .cards-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-card {
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .info-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .info-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .info-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent-500);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--brand-50);
+      color: var(--brand-800);
+      padding: 2px 6px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--brand-100);
+    }
+
+    /* Endpoints accordion */
+    .endpoint-group-title {
+      font-size: 18px;
+      margin: 32px 0 14px;
+      color: var(--ink);
+    }
+
+    .endpoint-group-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .endpoint-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .endpoint-card {
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .endpoint-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .endpoint-trigger:hover {
+      background: var(--brand-50);
+    }
+
+    .endpoint-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .method-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 62px;
+      padding: 4px 8px;
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .method-get { background: var(--method-get-bg); color: var(--method-get-fg); }
+    .method-post { background: var(--method-post-bg); color: var(--method-post-fg); }
+    .method-put { background: var(--method-put-bg); color: var(--method-put-fg); }
+    .method-patch { background: var(--method-patch-bg); color: var(--method-patch-fg); }
+    .method-delete { background: var(--method-delete-bg); color: var(--method-delete-fg); }
+
+    .endpoint-path {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .endpoint-summary {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .endpoint-trigger-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .auth-note {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: var(--radius-xs);
+      background: var(--accent-100);
+      color: var(--accent-800);
+    }
+
+    .chevron-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--ink-soft);
+      transition: transform 0.15s ease;
+    }
+
+    .endpoint-trigger[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .endpoint-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .endpoint-body[hidden] {
+      display: none;
+    }
+
+    .endpoint-desc {
+      padding-top: 16px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 72ch;
+      margin-bottom: 14px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface-white);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--brand-50);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-muted);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .status-code-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+    }
+
+    .code-2xx { background: var(--status-ok-bg); color: var(--status-ok-fg); }
+    .code-4xx { background: var(--status-warn-bg); color: var(--status-warn-fg); }
+    .code-5xx { background: var(--status-err-bg); color: var(--status-err-fg); }
+
+    /* Interactive Explorer */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .explorer-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+      }
+    }
+
+    .explorer-form-card {
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-white);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .form-control-mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .form-row-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .explorer-url-preview {
+      margin: 16px 0;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--brand-50);
+      border: 1px solid var(--brand-100);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--brand-800);
+      word-break: break-all;
+    }
+
+    .explorer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .explorer-output {
+      background: var(--surface-code);
+      border: 1px solid var(--brand-700);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .explorer-output-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface-code-bar);
+      border-bottom: 1px solid var(--line-inverse);
+      flex-wrap: wrap;
+    }
+
+    .explorer-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-inverse-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .explorer-pre {
+      padding: 20px;
+      min-height: 360px;
+      max-height: 540px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-inverse-muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--brand-900);
+      color: var(--ink-inverse-muted);
+    }
+
+    .footer-inner {
+      padding: 56px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    .footer-desc {
+      margin: 14px 0 20px;
+      font-size: 14px;
+      color: var(--ink-inverse-soft);
+      max-width: 38ch;
+    }
+
+    .footer-icon-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-icon-link {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-inverse);
+      background: var(--brand-800);
+      color: var(--ink-inverse);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-icon-link:hover {
+      background: var(--brand-700);
+      color: var(--accent-300);
+    }
+
+    .footer-heading {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-inverse);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .footer-links a {
+      color: var(--ink-inverse-soft);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-300);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--line-inverse);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-inverse-soft);
+    }
+
+    .footer-bottom a {
+      color: var(--ink-inverse-soft);
+    }
+
+    .footer-bottom a:hover {
+      color: var(--accent-300);
+    }
+
+    /* Scroll to top button (icon-only, 44x44, 8px radius) */
+    .scroll-top-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: var(--brand-800);
+      color: var(--ink-inverse);
+      box-shadow: var(--shadow-float);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease, background-color 0.15s ease;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      background: var(--brand-700);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <span>Uganda Universities API</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#endpoints">Endpoints</a>
+        <a href="#schema">Schema</a>
+        <a href="#explorer">Explorer</a>
+        <a href="#examples">Examples</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline btn-sm" href="https://github.com/wkambale/Ug-Universities-Api" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="#explorer">Try explorer</a>
+      </div>
+
+      <button
+        id="mobile-menu-open"
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span style="font-weight: 600; font-size: 15px;">Navigation</span>
+      <button id="mobile-menu-close" class="menu-toggle" type="button" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <a href="#overview">Overview</a>
+    <a href="#quickstart">Quickstart</a>
+    <a href="#endpoints">Endpoints</a>
+    <a href="#schema">Schema</a>
+    <a href="#explorer">Explorer</a>
+    <a href="#examples">Examples</a>
+    <a href="https://github.com/wkambale/Ug-Universities-Api" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+  </aside>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <svg class="hero-rings" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+        <circle cx="170" cy="150" r="118" stroke="var(--accent-400)" stroke-opacity="0.34" stroke-width="1.5"></circle>
+        <circle cx="152" cy="168" r="88" stroke="var(--ink-inverse)" stroke-opacity="0.22" stroke-width="1.5"></circle>
+        <circle cx="184" cy="136" r="56" stroke="var(--brand-300)" stroke-opacity="0.3" stroke-width="1.5"></circle>
+      </svg>
+
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow eyebrow-inverse">Open REST API v2.0</p>
+          <h1>Uganda Universities API</h1>
+          <p class="hero-lead">
+            Query 47 accredited Ugandan universities through a typed FastAPI service with campus coordinates, official domains, institution categories, and formula-safe JSON and CSV exports.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#explorer">Open live explorer</a>
+            <a class="btn btn-outline-inverse" href="#quickstart">Read quickstart</a>
+          </div>
+
+          <div class="base-url-box">
+            <label class="base-url-label" for="hero-base-url">Active API base URL</label>
+            <div class="base-url-row">
+              <input
+                id="hero-base-url"
+                class="base-url-input"
+                type="url"
+                value="http://127.0.0.1:8000"
+                spellcheck="false"
+                autocomplete="off"
+              />
+              <button id="copy-base-btn" class="base-url-copy" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-base-label">Copy URL</span>
+              </button>
+            </div>
+            <p class="base-url-hint">
+              Automatically uses this host when served from the API, or enter your local or deployed server URL to update every snippet and explorer request.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-panel-bar">
+            <span class="hero-panel-path">GET /api/v1/universities/?type=public&amp;page_size=2</span>
+            <span class="tabular">200 OK</span>
+          </div>
+          <pre><code>{
+  "status": "success",
+  "count": 10,
+  "page": 1,
+  "page_size": 2,
+  "total_pages": 5,
+  "next": "/api/v1/universities/?page=2&amp;page_size=2&amp;type=public",
+  "previous": null,
+  "results": [
+    {
+      "id": 8,
+      "name": "Busitema University",
+      "abbrev": "BU",
+      "location": "Busitema",
+      "type": "public",
+      "domains": ["busitema.ac.ug"],
+      "latitude": 0.54551,
+      "longitude": 34.02007,
+      "country": "Uganda"
+    }
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="chevron-strip" aria-hidden="true">
+      <svg preserveAspectRatio="none" viewBox="0 0 1200 18" fill="none">
+        <defs>
+          <pattern id="chevron-hero" width="36" height="18" patternUnits="userSpaceOnUse">
+            <path d="M0 18L18 0L36 18" stroke="var(--accent-500)" stroke-width="2" fill="none"></path>
+            <path d="M9 18L18 9L27 18" stroke="var(--brand-700)" stroke-width="2" fill="none"></path>
+          </pattern>
+        </defs>
+        <rect width="1200" height="18" fill="var(--brand-800)"></rect>
+        <rect width="1200" height="18" fill="url(#chevron-hero)"></rect>
+      </svg>
+    </div>
+
+    <section id="overview" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Dataset coverage</p>
+          <h2>Structured higher education data for Uganda</h2>
+          <p>
+            Every record in the seed dataset is validated for institution type, geographic bounds, domain structure, and abbreviation completeness.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <svg class="card-corner-rings" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="80" cy="40" r="44" stroke="var(--brand-200)" stroke-width="1.2"></circle>
+              <circle cx="74" cy="46" r="28" stroke="var(--accent-300)" stroke-width="1.2"></circle>
+            </svg>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l7-4 7 4v14"></path>
+                <path d="M9 21v-6h6v6"></path>
+              </svg>
+            </div>
+            <p class="stat-label">Accredited institutions</p>
+            <p class="stat-value" data-count-target="47">47</p>
+            <p class="stat-desc">Every institution ships with verified coordinates, location, domain list, and abbreviation.</p>
+          </article>
+
+          <article class="stat-card">
+            <svg class="card-corner-rings" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="80" cy="40" r="44" stroke="var(--brand-200)" stroke-width="1.2"></circle>
+              <circle cx="74" cy="46" r="28" stroke="var(--accent-300)" stroke-width="1.2"></circle>
+            </svg>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                <path d="M2 17l10 5 10-5"></path>
+                <path d="M2 12l10 5 10-5"></path>
+              </svg>
+            </div>
+            <p class="stat-label">Public universities</p>
+            <p class="stat-value" data-count-target="10">10</p>
+            <p class="stat-desc">National government universities spanning Kampala, Mbarara, Gulu, Busitema, Lira, and Kabale.</p>
+          </article>
+
+          <article class="stat-card">
+            <svg class="card-corner-rings" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="80" cy="40" r="44" stroke="var(--brand-200)" stroke-width="1.2"></circle>
+              <circle cx="74" cy="46" r="28" stroke="var(--accent-300)" stroke-width="1.2"></circle>
+            </svg>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <p class="stat-label">Private universities</p>
+            <p class="stat-value" data-count-target="37">37</p>
+            <p class="stat-desc">Chartered and licensed private institutions searchable by name, abbreviation, or town.</p>
+          </article>
+
+          <article class="stat-card">
+            <svg class="card-corner-rings" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="80" cy="40" r="44" stroke="var(--brand-200)" stroke-width="1.2"></circle>
+              <circle cx="74" cy="46" r="28" stroke="var(--accent-300)" stroke-width="1.2"></circle>
+            </svg>
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <p class="stat-label">REST API routes</p>
+            <p class="stat-value" data-count-target="15">15</p>
+            <p class="stat-desc">Typed OpenAPI 3.1 endpoints for filtering, map pins, analytics, CSV or JSON downloads, and CRUD.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section section-sand">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Quickstart</p>
+          <h2>Start querying in under a minute</h2>
+          <p>
+            All read routes are public and return predictable JSON envelopes. Switch languages below to copy a ready-to-run client call.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="feature-card">
+            <div class="feature-card-head">
+              <div class="stat-icon" style="margin-bottom: 0;" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="feature-card-body">
+              <h3>Safe search and sorting</h3>
+              <p>Filter by type, town, or text query with escaped wildcard matching and allowlisted ordering fields.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-head">
+              <div class="stat-icon" style="margin-bottom: 0;" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div class="feature-card-body">
+              <h3>Typed OpenAPI contracts</h3>
+              <p>Every endpoint exposes explicit Pydantic v2 request, response, and error models in OpenAPI JSON.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-head">
+              <div class="stat-icon" style="margin-bottom: 0;" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="feature-card-body">
+              <h3>Formula-safe exports</h3>
+              <p>Download active or archived records as JSON or spreadsheet-safe CSV with attachment headers.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="code-card" data-tab-group="quickstart-tabs">
+          <div class="code-toolbar">
+            <div class="tablist" role="tablist" aria-label="Quickstart code languages">
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                id="qs-tab-curl"
+                aria-selected="true"
+                aria-controls="qs-panel-curl"
+                data-tab-target="qs-panel-curl"
+              >cURL</button>
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                id="qs-tab-python"
+                aria-selected="false"
+                aria-controls="qs-panel-python"
+                data-tab-target="qs-panel-python"
+              >Python</button>
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                id="qs-tab-js"
+                aria-selected="false"
+                aria-controls="qs-panel-js"
+                data-tab-target="qs-panel-js"
+              >JavaScript</button>
+            </div>
+            <button class="copy-code-btn" type="button" data-copy-group="quickstart-tabs">
+              <span>Copy snippet</span>
+            </button>
+          </div>
+
+          <pre class="code-panel" id="qs-panel-curl" role="tabpanel" aria-labelledby="qs-tab-curl"><code data-base-template="curl -sS &quot;__BASE__/api/v1/universities/?type=public&amp;ordering=name&amp;page_size=10&quot;">curl -sS "http://127.0.0.1:8000/api/v1/universities/?type=public&amp;ordering=name&amp;page_size=10"</code></pre>
+
+          <pre class="code-panel" id="qs-panel-python" role="tabpanel" aria-labelledby="qs-tab-python" hidden><code data-base-template="import httpx
+
+response = httpx.get(
+    &quot;__BASE__/api/v1/universities/&quot;,
+    params={&quot;type&quot;: &quot;public&quot;, &quot;ordering&quot;: &quot;name&quot;, &quot;page_size&quot;: 10},
+    timeout=10.0,
+)
+response.raise_for_status()
+payload = response.json()
+for uni in payload[&quot;results&quot;]:
+    print(f&quot;{uni['name']} ({uni['location']})&quot;)">import httpx
+
+response = httpx.get(
+    "http://127.0.0.1:8000/api/v1/universities/",
+    params={"type": "public", "ordering": "name", "page_size": 10},
+    timeout=10.0,
+)
+response.raise_for_status()
+payload = response.json()
+for uni in payload["results"]:
+    print(f"{uni['name']} ({uni['location']})")</code></pre>
+
+          <pre class="code-panel" id="qs-panel-js" role="tabpanel" aria-labelledby="qs-tab-js" hidden><code data-base-template="const params = new URLSearchParams({
+  type: &quot;public&quot;,
+  ordering: &quot;name&quot;,
+  page_size: &quot;10&quot;,
+});
+const res = await fetch(`__BASE__/api/v1/universities/?${params.toString()}`);
+if (!res.ok) {
+  throw new Error(`Request failed with status ${res.status}`);
+}
+const { results, count } = await res.json();
+console.log(`Loaded ${results.length} of ${count} public universities`);">const params = new URLSearchParams({
+  type: "public",
+  ordering: "name",
+  page_size: "10",
+});
+const res = await fetch(`http://127.0.0.1:8000/api/v1/universities/?${params.toString()}`);
+if (!res.ok) {
+  throw new Error(`Request failed with status ${res.status}`);
+}
+const { results, count } = await res.json();
+console.log(`Loaded ${results.length} of ${count} public universities`);</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Operational guarantees</p>
+          <h2>Authentication, pagination, and request limits</h2>
+          <p>
+            Read endpoints are open for client and server integrations. Administrative writes require a bearer token and enforce strict validation.
+          </p>
+        </div>
+
+        <div class="cards-2">
+          <article class="info-card">
+            <h3>Authentication and write rules</h3>
+            <p>Pass your configured admin token in the HTTP Authorization header for write endpoints.</p>
+            <ul class="info-list">
+              <li>Header format: <code class="inline-code">Authorization: Bearer &lt;ADMIN_TOKEN&gt;</code>.</li>
+              <li>Missing tokens return <code class="inline-code">401 Unauthorized</code>; invalid tokens return <code class="inline-code">403 Forbidden</code>.</li>
+              <li><code class="inline-code">PUT</code> performs full replacement; <code class="inline-code">PATCH</code> updates only supplied fields and supports <code class="inline-code">is_active: true</code> restoration.</li>
+              <li>Duplicate university names return <code class="inline-code">409 Conflict</code> cleanly across <code class="inline-code">POST</code>, <code class="inline-code">PUT</code>, and <code class="inline-code">PATCH</code>.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Pagination and traffic safeguards</h3>
+            <p>Responses include stable links and predictable bounds to protect database capacity.</p>
+            <ul class="info-list">
+              <li><code class="inline-code">page_size</code> defaults to <code class="inline-code">20</code> and accepts values from <code class="inline-code">1</code> to <code class="inline-code">100</code>.</li>
+              <li>Pagination <code class="inline-code">next</code> and <code class="inline-code">previous</code> links preserve active <code class="inline-code">type</code>, <code class="inline-code">location</code>, <code class="inline-code">search</code>, <code class="inline-code">ordering</code>, and <code class="inline-code">is_active</code> filters.</li>
+              <li>Request bodies above <code class="inline-code">1 MiB</code> are rejected with <code class="inline-code">413 Request Entity Too Large</code>.</li>
+              <li>Write and export routes enforce sliding-window rate limits with <code class="inline-code">429 Too Many Requests</code> and a <code class="inline-code">Retry-After</code> header.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="endpoints" class="section section-mist">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Endpoint reference</p>
+          <h2>All REST API routes</h2>
+          <p>
+            Expand any endpoint below to inspect its parameters, authentication requirement, and response contract.
+          </p>
+        </div>
+
+        <h3 class="endpoint-group-title">Public read endpoints</h3>
+        <div class="endpoint-list">
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-list">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-get">GET</span>
+                <span class="endpoint-path">/api/v1/universities/</span>
+                <span class="endpoint-summary">Paginated list with search, filters, and sorting</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-list" hidden>
+              <p class="endpoint-desc">
+                Returns active universities by default, ordered ascending by name. Pass any combination of query parameters below.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Parameter</th>
+                      <th>Type</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code class="inline-code">type</code></td>
+                      <td>string</td>
+                      <td>Filter by institution type: <code class="inline-code">public</code>, <code class="inline-code">private</code>, or <code class="inline-code">military</code>.</td>
+                    </tr>
+                    <tr>
+                      <td><code class="inline-code">location</code></td>
+                      <td>string</td>
+                      <td>Case-insensitive partial town or city match, max 100 characters.</td>
+                    </tr>
+                    <tr>
+                      <td><code class="inline-code">search</code></td>
+                      <td>string</td>
+                      <td>Case-insensitive literal search across <code class="inline-code">name</code>, <code class="inline-code">abbrev</code>, and <code class="inline-code">location</code>.</td>
+                    </tr>
+                    <tr>
+                      <td><code class="inline-code">ordering</code></td>
+                      <td>string</td>
+                      <td>Allowlisted column (<code class="inline-code">id</code>, <code class="inline-code">name</code>, <code class="inline-code">abbrev</code>, <code class="inline-code">location</code>, <code class="inline-code">type</code>, <code class="inline-code">established</code>, <code class="inline-code">created_at</code>, <code class="inline-code">updated_at</code>). Prefix with <code class="inline-code">-</code> for descending order.</td>
+                    </tr>
+                    <tr>
+                      <td><code class="inline-code">is_active</code></td>
+                      <td>boolean</td>
+                      <td>Defaults to <code class="inline-code">true</code>. Set <code class="inline-code">false</code> to view soft-deleted institutions.</td>
+                    </tr>
+                    <tr>
+                      <td><code class="inline-code">page</code>, <code class="inline-code">page_size</code></td>
+                      <td>integer</td>
+                      <td>1-indexed page number and page size between 1 and 100 (default 20).</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-detail">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-get">GET</span>
+                <span class="endpoint-path">/api/v1/universities/{id}</span>
+                <span class="endpoint-summary">Retrieve a single university by ID</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-detail" hidden>
+              <p class="endpoint-desc">
+                Returns <code class="inline-code">{"status": "success", "data": UniversityOut}</code> for a matching integer ID, or <code class="inline-code">404 Not Found</code> with the standard error envelope.
+              </p>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-geo">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-get">GET</span>
+                <span class="endpoint-path">/api/v1/universities/geo</span>
+                <span class="endpoint-summary">Active universities with coordinates for map rendering</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-geo" hidden>
+              <p class="endpoint-desc">
+                Returns <code class="inline-code">{"status": "success", "data": [...]}</code> where each item contains <code class="inline-code">id</code>, <code class="inline-code">name</code>, <code class="inline-code">abbrev</code>, <code class="inline-code">location</code>, <code class="inline-code">type</code>, <code class="inline-code">latitude</code>, and <code class="inline-code">longitude</code>.
+              </p>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-lookups">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-get">GET</span>
+                <span class="endpoint-path">/api/v1/universities/domains, /locations, /types, /count</span>
+                <span class="endpoint-summary">Distinct lookup arrays and type breakdown</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-lookups" hidden>
+              <p class="endpoint-desc">
+                Returns sorted active domain lists, distinct town locations, allowed enum values (<code class="inline-code">["public", "private", "military"]</code>), and active counts grouped by institution type.
+              </p>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-exports">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-get">GET</span>
+                <span class="endpoint-path">/api/v1/universities/export/json and /export/csv</span>
+                <span class="endpoint-summary">Download dataset attachments</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-exports" hidden>
+              <p class="endpoint-desc">
+                Exports active rows by default (pass <code class="inline-code">?is_active=false</code> for soft-deleted rows) with <code class="inline-code">Content-Disposition: attachment</code> headers. CSV cells neutralize leading spreadsheet formula characters while preserving numeric latitude and longitude values.
+              </p>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-stats-health">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-get">GET</span>
+                <span class="endpoint-path">/api/v1/stats/, /health, /ready</span>
+                <span class="endpoint-summary">Analytics overview and operational probes</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-stats-health" hidden>
+              <p class="endpoint-desc">
+                <code class="inline-code">/api/v1/stats/</code> returns total, active, by-type, and top-10 location counts. <code class="inline-code">/health</code> reports liveness (<code class="inline-code">200</code>) and <code class="inline-code">/ready</code> verifies database connectivity (<code class="inline-code">200</code> or <code class="inline-code">503</code>).
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="endpoint-group-title">Admin write endpoints</h3>
+        <div class="endpoint-list">
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-post">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-post">POST</span>
+                <span class="endpoint-path">/api/v1/universities/</span>
+                <span class="endpoint-summary">Create a new university record</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <span class="auth-note">Bearer token</span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-post" hidden>
+              <p class="endpoint-desc">
+                Accepts <code class="inline-code">UniversityCreate</code> and returns <code class="inline-code">201 Created</code> with the persisted record. Returns <code class="inline-code">409 Conflict</code> if a university with the same name already exists.
+              </p>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-put">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-put">PUT</span>
+                <span class="endpoint-path">/api/v1/universities/{id}</span>
+                <span class="endpoint-summary">Full replacement of a university record</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <span class="auth-note">Bearer token</span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-put" hidden>
+              <p class="endpoint-desc">
+                Accepts the full <code class="inline-code">UniversityCreate</code> schema and resets omitted optional fields to their defaults (<code class="inline-code">null</code> or <code class="inline-code">[]</code>).
+              </p>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-patch">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-patch">PATCH</span>
+                <span class="endpoint-path">/api/v1/universities/{id}</span>
+                <span class="endpoint-summary">Partial update or soft-delete reactivation</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <span class="auth-note">Bearer token</span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-patch" hidden>
+              <p class="endpoint-desc">
+                Updates only provided fields from <code class="inline-code">UniversityUpdate</code>. Send <code class="inline-code">{"is_active": true}</code> to restore a soft-deleted record. Explicit nulls on required columns return <code class="inline-code">422</code>.
+              </p>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-delete">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-delete">DELETE</span>
+                <span class="endpoint-path">/api/v1/universities/{id}</span>
+                <span class="endpoint-summary">Soft-delete by setting is_active to false</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <span class="auth-note">Bearer token</span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-delete" hidden>
+              <p class="endpoint-desc">
+                Marks the institution inactive without destroying historical records. Returns <code class="inline-code">{"status": "success", "message": "University soft-deleted successfully"}</code>.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schema" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Data contracts</p>
+          <h2>University object schema and error responses</h2>
+          <p>
+            Every field returned by <code class="inline-code">UniversityOut</code> matches the SQLAlchemy model and OpenAPI schema.
+          </p>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 32px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Validation and notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code class="inline-code">id</code></td><td>integer</td><td>Auto-incremented primary key.</td></tr>
+              <tr><td><code class="inline-code">name</code></td><td>string</td><td>Unique institution name, 1 to 255 characters.</td></tr>
+              <tr><td><code class="inline-code">abbrev</code></td><td>string | null</td><td>Short abbreviation, up to 20 characters.</td></tr>
+              <tr><td><code class="inline-code">location</code></td><td>string</td><td>Primary town or city, 1 to 100 characters.</td></tr>
+              <tr><td><code class="inline-code">type</code></td><td>enum</td><td>One of <code class="inline-code">public</code>, <code class="inline-code">private</code>, or <code class="inline-code">military</code>.</td></tr>
+              <tr><td><code class="inline-code">domains</code></td><td>string[]</td><td>Normalized lowercase domain names, deduplicated, up to 20 items.</td></tr>
+              <tr><td><code class="inline-code">web_pages</code></td><td>string[]</td><td>Valid <code class="inline-code">http://</code> or <code class="inline-code">https://</code> URLs, deduplicated, up to 20 items.</td></tr>
+              <tr><td><code class="inline-code">latitude</code></td><td>number | null</td><td>Finite WGS84 latitude from -90 to 90.</td></tr>
+              <tr><td><code class="inline-code">longitude</code></td><td>number | null</td><td>Finite WGS84 longitude from -180 to 180.</td></tr>
+              <tr><td><code class="inline-code">established</code></td><td>integer | null</td><td>Founding year between 1800 and 2100.</td></tr>
+              <tr><td><code class="inline-code">logo_url</code></td><td>string | null</td><td>Optional <code class="inline-code">http://</code> or <code class="inline-code">https://</code> URL, up to 500 characters.</td></tr>
+              <tr><td><code class="inline-code">alpha_two_code</code></td><td>string</td><td>ISO 3166-1 alpha-2 code, defaults to <code class="inline-code">UG</code>.</td></tr>
+              <tr><td><code class="inline-code">alpha_three_code</code></td><td>string</td><td>ISO 3166-1 alpha-3 code, defaults to <code class="inline-code">UGA</code>.</td></tr>
+              <tr><td><code class="inline-code">country</code></td><td>string</td><td>Country name, defaults to <code class="inline-code">Uganda</code>.</td></tr>
+              <tr><td><code class="inline-code">is_active</code></td><td>boolean</td><td>Active visibility flag; soft-delete sets this to <code class="inline-code">false</code>.</td></tr>
+              <tr><td><code class="inline-code">created_at</code>, <code class="inline-code">updated_at</code></td><td>datetime</td><td>ISO 8601 UTC timestamps managed by the database.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>When returned</th>
+                <th>Envelope format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="status-code-badge code-2xx">200 / 201</span></td>
+                <td>Request succeeded or resource created</td>
+                <td><code class="inline-code">{"status": "success", "data": ...}</code> or paginated list</td>
+              </tr>
+              <tr>
+                <td><span class="status-code-badge code-4xx">401 / 403</span></td>
+                <td>Missing or invalid admin bearer token</td>
+                <td><code class="inline-code">{"status": "error", "code": 401, "message": "..."}</code></td>
+              </tr>
+              <tr>
+                <td><span class="status-code-badge code-4xx">404</span></td>
+                <td>University ID or route does not exist</td>
+                <td><code class="inline-code">{"status": "error", "code": 404, "message": "..."}</code></td>
+              </tr>
+              <tr>
+                <td><span class="status-code-badge code-4xx">409</span></td>
+                <td>Duplicate university name on create or update</td>
+                <td><code class="inline-code">{"status": "error", "code": 409, "message": "..."}</code></td>
+              </tr>
+              <tr>
+                <td><span class="status-code-badge code-4xx">413 / 429</span></td>
+                <td>Request exceeds size cap or rate limit window</td>
+                <td><code class="inline-code">{"status": "error", "code": 429, "message": "..."}</code> with <code class="inline-code">Retry-After</code></td>
+              </tr>
+              <tr>
+                <td><span class="status-code-badge code-4xx">422</span></td>
+                <td>Invalid query parameter or JSON body</td>
+                <td><code class="inline-code">{"status": "error", "code": 422, "message": "Validation failed.", "details": [...]}</code></td>
+              </tr>
+              <tr>
+                <td><span class="status-code-badge code-5xx">500 / 503</span></td>
+                <td>Unexpected server failure or database outage</td>
+                <td><code class="inline-code">{"status": "error", "code": 503, "message": "Database unavailable."}</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer" class="section section-sand">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Interactive explorer</p>
+          <h2>Run live GET requests against your server</h2>
+          <p>
+            Configure any base URL, select an endpoint, and inspect status codes, headers, and formatted JSON or text output directly in the browser.
+          </p>
+        </div>
+
+        <div class="explorer-grid">
+          <form id="explorer-form" class="explorer-form-card">
+            <div class="form-field">
+              <label for="explorer-endpoint">Endpoint</label>
+              <select id="explorer-endpoint" class="form-control form-control-mono">
+                <option value="/api/v1/universities/">GET /api/v1/universities/</option>
+                <option value="/api/v1/universities/geo">GET /api/v1/universities/geo</option>
+                <option value="/api/v1/universities/domains">GET /api/v1/universities/domains</option>
+                <option value="/api/v1/universities/locations">GET /api/v1/universities/locations</option>
+                <option value="/api/v1/universities/types">GET /api/v1/universities/types</option>
+                <option value="/api/v1/universities/count">GET /api/v1/universities/count</option>
+                <option value="/api/v1/stats/">GET /api/v1/stats/</option>
+                <option value="/health">GET /health</option>
+                <option value="/ready">GET /ready</option>
+              </select>
+            </div>
+
+            <div id="explorer-list-filters">
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="explorer-type">Institution type</label>
+                  <select id="explorer-type" class="form-control">
+                    <option value="">All types</option>
+                    <option value="public">Public</option>
+                    <option value="private">Private</option>
+                    <option value="military">Military</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="explorer-ordering">Ordering</label>
+                  <select id="explorer-ordering" class="form-control form-control-mono">
+                    <option value="">name (default)</option>
+                    <option value="-name">-name</option>
+                    <option value="established">established</option>
+                    <option value="-established">-established</option>
+                    <option value="location">location</option>
+                    <option value="id">id</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="explorer-location">Location</label>
+                  <input id="explorer-location" class="form-control" type="text" placeholder="Kampala" />
+                </div>
+
+                <div class="form-field">
+                  <label for="explorer-search">Search query</label>
+                  <input id="explorer-search" class="form-control" type="text" placeholder="Makerere" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="explorer-page-size">Page size</label>
+                <input id="explorer-page-size" class="form-control tabular" type="number" min="1" max="100" value="5" />
+              </div>
+            </div>
+
+            <div class="explorer-url-preview" id="explorer-url-preview" aria-live="polite">
+              http://127.0.0.1:8000/api/v1/universities/?page_size=5
+            </div>
+
+            <div class="explorer-actions">
+              <button id="explorer-send-btn" class="btn btn-primary" type="submit">Send request</button>
+              <button id="explorer-reset-btn" class="btn btn-outline" type="button">Reset filters</button>
+            </div>
+          </form>
+
+          <div class="explorer-output">
+            <div class="explorer-output-bar">
+              <div class="explorer-meta">
+                <span id="explorer-status">Ready</span>
+                <span id="explorer-latency" class="tabular"></span>
+              </div>
+              <button id="explorer-copy-btn" class="copy-code-btn" type="button">Copy response</button>
+            </div>
+            <pre id="explorer-response" class="explorer-pre" aria-live="polite">Select an endpoint and click Send request to inspect a live response.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples" class="section section-mist">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Integration recipes</p>
+          <h2>Safe front-end and back-end patterns</h2>
+          <p>
+            Every recipe encodes query parameters cleanly, checks HTTP response status, and avoids unsafe HTML interpolation.
+          </p>
+        </div>
+
+        <div class="code-card" data-tab-group="examples-tabs">
+          <div class="code-toolbar">
+            <div class="tablist" role="tablist" aria-label="Integration example frameworks">
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                id="ex-tab-leaflet"
+                aria-selected="true"
+                aria-controls="ex-panel-leaflet"
+                data-tab-target="ex-panel-leaflet"
+              >Leaflet map</button>
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                id="ex-tab-react"
+                aria-selected="false"
+                aria-controls="ex-panel-react"
+                data-tab-target="ex-panel-react"
+              >React search</button>
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                id="ex-tab-python"
+                aria-selected="false"
+                aria-controls="ex-panel-python"
+                data-tab-target="ex-panel-python"
+              >Python async</button>
+            </div>
+            <button class="copy-code-btn" type="button" data-copy-group="examples-tabs">
+              <span>Copy snippet</span>
+            </button>
+          </div>
+
+          <pre class="code-panel" id="ex-panel-leaflet" role="tabpanel" aria-labelledby="ex-tab-leaflet"><code data-base-template="const map = L.map(&quot;map&quot;).setView([1.3733, 32.2903], 7);
+L.tileLayer(&quot;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&quot;).addTo(map);
+
+const res = await fetch(&quot;__BASE__/api/v1/universities/geo&quot;);
+if (!res.ok) {
+  throw new Error(`Geo request failed: ${res.status}`);
+}
+const { data } = await res.json();
+
+for (const uni of data) {
+  const popup = document.createElement(&quot;div&quot;);
+  const title = document.createElement(&quot;strong&quot;);
+  title.textContent = uni.name;
+  const meta = document.createElement(&quot;div&quot;);
+  meta.textContent = `${uni.location} (${uni.type})`;
+  popup.append(title, meta);
+
+  L.marker([uni.latitude, uni.longitude]).addTo(map).bindPopup(popup);
+}">const map = L.map("map").setView([1.3733, 32.2903], 7);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+const res = await fetch("http://127.0.0.1:8000/api/v1/universities/geo");
+if (!res.ok) {
+  throw new Error(`Geo request failed: ${res.status}`);
+}
+const { data } = await res.json();
+
+for (const uni of data) {
+  const popup = document.createElement("div");
+  const title = document.createElement("strong");
+  title.textContent = uni.name;
+  const meta = document.createElement("div");
+  meta.textContent = `${uni.location} (${uni.type})`;
+  popup.append(title, meta);
+
+  L.marker([uni.latitude, uni.longitude]).addTo(map).bindPopup(popup);
+}</code></pre>
+
+          <pre class="code-panel" id="ex-panel-react" role="tabpanel" aria-labelledby="ex-tab-react" hidden><code data-base-template="import { useEffect, useState } from &quot;react&quot;;
+
+export function UniversitySearch() {
+  const [query, setQuery] = useState(&quot;&quot;);
+  const [items, setItems] = useState([]);
+
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    const params = new URLSearchParams({ page_size: &quot;20&quot; });
+    if (query.trim()) {
+      params.set(&quot;search&quot;, query.trim());
+    }
+
+    fetch(`__BASE__/api/v1/universities/?${params.toString()}`, {
+      signal: controller.signal,
+    })
+      .then((res) =&gt; {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((payload) =&gt; setItems(payload.results))
+      .catch((err) =&gt; {
+        if (err.name !== &quot;AbortError&quot;) console.error(err);
+      });
+
+    return () =&gt; controller.abort();
+  }, [query]);
+
+  return (
+    &lt;div&gt;
+      &lt;input value={query} onChange={(e) =&gt; setQuery(e.target.value)} /&gt;
+      &lt;ul&gt;
+        {items.map((u) =&gt; (
+          &lt;li key={u.id}&gt;{u.name} ({u.location})&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}">import { useEffect, useState } from "react";
+
+export function UniversitySearch() {
+  const [query, setQuery] = useState("");
+  const [items, setItems] = useState([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const params = new URLSearchParams({ page_size: "20" });
+    if (query.trim()) {
+      params.set("search", query.trim());
+    }
+
+    fetch(`http://127.0.0.1:8000/api/v1/universities/?${params.toString()}`, {
+      signal: controller.signal,
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((payload) => setItems(payload.results))
+      .catch((err) => {
+        if (err.name !== "AbortError") console.error(err);
+      });
+
+    return () => controller.abort();
+  }, [query]);
+
+  return (
+    <div>
+      <input value={query} onChange={(e) => setQuery(e.target.value)} />
+      <ul>
+        {items.map((u) => (
+          <li key={u.id}>{u.name} ({u.location})</li>
+        ))}
+      </ul>
+    </div>
+  );
+}</code></pre>
+
+          <pre class="code-panel" id="ex-panel-python" role="tabpanel" aria-labelledby="ex-tab-python" hidden><code data-base-template="import asyncio
+import httpx
+
+async def fetch_stats() -&gt; dict:
+    async with httpx.AsyncClient(base_url=&quot;__BASE__&quot;, timeout=10.0) as client:
+        res = await client.get(&quot;/api/v1/stats/&quot;)
+        res.raise_for_status()
+        return res.json()[&quot;data&quot;]
+
+stats = asyncio.run(fetch_stats())
+print(stats)">import asyncio
+import httpx
+
+async def fetch_stats() -> dict:
+    async with httpx.AsyncClient(base_url="http://127.0.0.1:8000", timeout=10.0) as client:
+        res = await client.get("/api/v1/stats/")
+        res.raise_for_status()
+        return res.json()["data"]
+
+stats = asyncio.run(fetch_stats())
+print(stats)</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="chevron-strip" aria-hidden="true">
+    <svg preserveAspectRatio="none" viewBox="0 0 1200 18" fill="none">
+      <defs>
+        <pattern id="chevron-footer" width="36" height="18" patternUnits="userSpaceOnUse">
+          <path d="M0 18L18 0L36 18" stroke="var(--accent-500)" stroke-width="2" fill="none"></path>
+          <path d="M9 18L18 9L27 18" stroke="var(--brand-700)" stroke-width="2" fill="none"></path>
+        </pattern>
+      </defs>
+      <rect width="1200" height="18" fill="var(--brand-900)"></rect>
+      <rect width="1200" height="18" fill="url(#chevron-footer)"></rect>
+    </svg>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="#top" style="color: var(--ink-inverse);">
+            <span class="brand-mark brand-mark-inverse" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </span>
+            <span>Uganda Universities API</span>
+          </a>
+          <p class="footer-desc">
+            Open-source FastAPI service and verified dataset covering accredited higher education institutions in Uganda.
+          </p>
+          <div class="footer-icon-links">
+            <a
+              class="footer-icon-link"
+              href="https://github.com/wkambale/Ug-Universities-Api"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub repository"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </a>
+            <a
+              class="footer-icon-link"
+              href="https://github.com/wkambale/Ug-Universities-Api/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Issue tracker"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-heading">Documentation</p>
+          <ul class="footer-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#quickstart">Quickstart</a></li>
+            <li><a href="#endpoints">Endpoints</a></li>
+            <li><a href="#schema">Schema</a></li>
+            <li><a href="#explorer">Explorer</a></li>
+            <li><a href="#examples">Examples</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Resources</p>
+          <ul class="footer-links">
+            <li><a id="footer-docs-link" href="/docs">Swagger UI</a></li>
+            <li><a id="footer-redoc-link" href="/redoc">ReDoc reference</a></li>
+            <li><a id="footer-openapi-link" href="/openapi.json">OpenAPI JSON</a></li>
+            <li><a href="https://github.com/wkambale/Ug-Universities-Api/blob/main/uganda-universities-domains.json" target="_blank" rel="noopener noreferrer">Seed dataset JSON</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span><span id="footer-year"></span> Uganda Universities API. Released under the MIT license.</span>
+        <a href="https://github.com/wkambale/Ug-Universities-Api/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Go to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const heroBaseInput = document.getElementById("hero-base-url");
+      const copyBaseBtn = document.getElementById("copy-base-btn");
+      const copyBaseLabel = document.getElementById("copy-base-label");
+
+      function detectDefaultBaseUrl() {
+        const protocol = window.location.protocol;
+        const host = window.location.hostname;
+        if ((protocol === "http:" || protocol === "https:") && host && !host.endsWith(".github.io")) {
+          return window.location.origin;
+        }
+        return "http://127.0.0.1:8000";
+      }
+
+      function getCleanBaseUrl() {
+        const raw = (heroBaseInput.value || "").trim().replace(/\/+$/, "");
+        return raw || "http://127.0.0.1:8000";
+      }
+
+      function syncBaseUrlReferences() {
+        const base = getCleanBaseUrl();
+        document.querySelectorAll("code[data-base-template]").forEach((codeEl) => {
+          const tpl = codeEl.getAttribute("data-base-template") || "";
+          codeEl.textContent = tpl.replaceAll("__BASE__", base);
+        });
+        document.getElementById("footer-docs-link").setAttribute("href", `${base}/docs`);
+        document.getElementById("footer-redoc-link").setAttribute("href", `${base}/redoc`);
+        document.getElementById("footer-openapi-link").setAttribute("href", `${base}/openapi.json`);
+        updateExplorerPreview();
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "absolute";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        document.body.removeChild(area);
+      }
+
+      function showCopyFeedback(buttonEl, labelEl, idleText) {
+        buttonEl.classList.add("copied");
+        labelEl.textContent = "Copied";
+        window.setTimeout(() => {
+          buttonEl.classList.remove("copied");
+          labelEl.textContent = idleText;
+        }, 1800);
+      }
+
+      // Initialize default base URL
+      heroBaseInput.value = detectDefaultBaseUrl();
+      heroBaseInput.addEventListener("input", syncBaseUrlReferences);
+
+      copyBaseBtn.addEventListener("click", async () => {
+        try {
+          await copyText(getCleanBaseUrl());
+          showCopyFeedback(copyBaseBtn, copyBaseLabel, "Copy URL");
+        } catch (_err) {
+          copyBaseLabel.textContent = "Copy failed";
+        }
+      });
+
+      // Scoped tab switching per code-card container
+      function switchTab(groupEl, targetId) {
+        const tabs = groupEl.querySelectorAll('[role="tab"]');
+        const panels = groupEl.querySelectorAll('[role="tabpanel"]');
+        tabs.forEach((tab) => {
+          const isSelected = tab.getAttribute("data-tab-target") === targetId;
+          tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+          tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== targetId;
+        });
+      }
+
+      document.querySelectorAll("[data-tab-group]").forEach((groupEl) => {
+        const tabs = Array.from(groupEl.querySelectorAll('[role="tab"]'));
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => {
+            switchTab(groupEl, tab.getAttribute("data-tab-target"));
+          });
+          tab.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+              event.preventDefault();
+              const nextIndex =
+                event.key === "ArrowRight"
+                  ? (index + 1) % tabs.length
+                  : (index - 1 + tabs.length) % tabs.length;
+              tabs[nextIndex].focus();
+              switchTab(groupEl, tabs[nextIndex].getAttribute("data-tab-target"));
+            }
+          });
+        });
+
+        const copyBtn = groupEl.querySelector("[data-copy-group]");
+        if (copyBtn) {
+          const labelSpan = copyBtn.querySelector("span") || copyBtn;
+          copyBtn.addEventListener("click", async () => {
+            const visiblePanel = groupEl.querySelector('[role="tabpanel"]:not([hidden])');
+            const codeText = visiblePanel ? visiblePanel.textContent || "" : "";
+            try {
+              await copyText(codeText.trim());
+              showCopyFeedback(copyBtn, labelSpan, "Copy snippet");
+            } catch (_err) {
+              labelSpan.textContent = "Copy failed";
+            }
+          });
+        }
+      });
+
+      // Accessible endpoint accordions
+      document.querySelectorAll(".endpoint-trigger").forEach((button) => {
+        button.addEventListener("click", () => {
+          const expanded = button.getAttribute("aria-expanded") === "true";
+          const panelId = button.getAttribute("aria-controls");
+          const panel = panelId ? document.getElementById(panelId) : null;
+          button.setAttribute("aria-expanded", expanded ? "false" : "true");
+          if (panel) {
+            panel.hidden = expanded;
+          }
+        });
+      });
+
+      // Interactive Explorer
+      const explorerForm = document.getElementById("explorer-form");
+      const endpointSelect = document.getElementById("explorer-endpoint");
+      const listFilters = document.getElementById("explorer-list-filters");
+      const typeSelect = document.getElementById("explorer-type");
+      const orderingSelect = document.getElementById("explorer-ordering");
+      const locationInput = document.getElementById("explorer-location");
+      const searchInput = document.getElementById("explorer-search");
+      const pageSizeInput = document.getElementById("explorer-page-size");
+      const urlPreview = document.getElementById("explorer-url-preview");
+      const statusEl = document.getElementById("explorer-status");
+      const latencyEl = document.getElementById("explorer-latency");
+      const responseEl = document.getElementById("explorer-response");
+      const sendBtn = document.getElementById("explorer-send-btn");
+      const resetBtn = document.getElementById("explorer-reset-btn");
+      const copyResponseBtn = document.getElementById("explorer-copy-btn");
+
+      function buildExplorerUrl() {
+        const base = getCleanBaseUrl();
+        const path = endpointSelect.value;
+        if (path !== "/api/v1/universities/") {
+          return `${base}${path}`;
+        }
+        const params = new URLSearchParams();
+        if (typeSelect.value) params.set("type", typeSelect.value);
+        if (orderingSelect.value) params.set("ordering", orderingSelect.value);
+        if (locationInput.value.trim()) params.set("location", locationInput.value.trim());
+        if (searchInput.value.trim()) params.set("search", searchInput.value.trim());
+        if (pageSizeInput.value) params.set("page_size", pageSizeInput.value);
+        const query = params.toString();
+        return query ? `${base}${path}?${query}` : `${base}${path}`;
+      }
+
+      function updateExplorerPreview() {
+        const isListRoute = endpointSelect.value === "/api/v1/universities/";
+        listFilters.hidden = !isListRoute;
+        urlPreview.textContent = buildExplorerUrl();
+      }
+
+      [endpointSelect, typeSelect, orderingSelect, locationInput, searchInput, pageSizeInput].forEach(
+        (el) => {
+          el.addEventListener("input", updateExplorerPreview);
+          el.addEventListener("change", updateExplorerPreview);
+        }
+      );
+
+      resetBtn.addEventListener("click", () => {
+        endpointSelect.value = "/api/v1/universities/";
+        typeSelect.value = "";
+        orderingSelect.value = "";
+        locationInput.value = "";
+        searchInput.value = "";
+        pageSizeInput.value = "5";
+        updateExplorerPreview();
+      });
+
+      explorerForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const url = buildExplorerUrl();
+        sendBtn.disabled = true;
+        statusEl.textContent = "Requesting...";
+        latencyEl.textContent = "";
+        responseEl.textContent = "Loading response...";
+
+        const startedAt = performance.now();
+        try {
+          const res = await fetch(url, {
+            headers: { Accept: "application/json, text/plain;q=0.9, */*;q=0.8" },
+          });
+          const elapsed = Math.round(performance.now() - startedAt);
+          const rawText = await res.text();
+          const contentType = res.headers.get("content-type") || "";
+
+          statusEl.textContent = `HTTP ${res.status} ${res.statusText}`.trim();
+          latencyEl.textContent = `${elapsed} ms`;
+
+          if (contentType.includes("application/json")) {
+            try {
+              const parsed = JSON.parse(rawText);
+              responseEl.textContent = JSON.stringify(parsed, null, 2);
+            } catch (_parseErr) {
+              responseEl.textContent = rawText;
+            }
+          } else {
+            responseEl.textContent = rawText || "(Empty response body)";
+          }
+        } catch (err) {
+          const elapsed = Math.round(performance.now() - startedAt);
+          statusEl.textContent = "Network error";
+          latencyEl.textContent = `${elapsed} ms`;
+          responseEl.textContent =
+            `Could not reach ${url}.\n` +
+            "Verify that the FastAPI server is running at the configured base URL and allows CORS from this origin.\n\n" +
+            `Details: ${err instanceof Error ? err.message : String(err)}`;
+        } finally {
+          sendBtn.disabled = false;
+        }
+      });
+
+      copyResponseBtn.addEventListener("click", async () => {
+        try {
+          await copyText(responseEl.textContent || "");
+          showCopyFeedback(copyResponseBtn, copyResponseBtn, "Copy response");
+        } catch (_err) {
+          copyResponseBtn.textContent = "Copy failed";
+        }
+      });
+
+      // Mobile drawer with Escape handling
+      const mobileOpenBtn = document.getElementById("mobile-menu-open");
+      const mobileCloseBtn = document.getElementById("mobile-menu-close");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      const mobileBackdrop = document.getElementById("mobile-drawer-backdrop");
+
+      function setMobileMenu(open) {
+        mobileDrawer.classList.toggle("open", open);
+        mobileBackdrop.classList.toggle("open", open);
+        mobileOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        mobileDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+        if (open) {
+          mobileCloseBtn.focus();
+        } else {
+          mobileOpenBtn.focus();
+        }
+      }
+
+      mobileOpenBtn.addEventListener("click", () => setMobileMenu(true));
+      mobileCloseBtn.addEventListener("click", () => setMobileMenu(false));
+      mobileBackdrop.addEventListener("click", () => setMobileMenu(false));
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMobileMenu(false));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileDrawer.classList.contains("open")) {
+          setMobileMenu(false);
+        }
+      });
+
+      // Rapid count-up animation for stat cards
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        const statNodes = document.querySelectorAll("[data-count-target]");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const node = entry.target;
+              const target = Number(node.getAttribute("data-count-target")) || 0;
+              const duration = 900;
+              const start = performance.now();
+              observer.unobserve(node);
+
+              function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 4);
+                node.textContent = String(Math.round(eased * target));
+                if (progress < 1) {
+                  requestAnimationFrame(tick);
+                } else {
+                  node.textContent = String(target);
+                }
+              }
+
+              requestAnimationFrame(tick);
+            });
+          },
+          { threshold: 0.2 }
+        );
+        statNodes.forEach((node) => observer.observe(node));
+      }
+
+      // Icon-only scroll-to-top button
+      const scrollTopBtn = document.getElementById("scroll-top-btn");
+      function toggleScrollTop() {
+        scrollTopBtn.classList.toggle("visible", window.scrollY > 420);
+      }
+      window.addEventListener("scroll", toggleScrollTop, { passive: true });
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: prefersReducedMotion ? "instant" : "smooth",
+        });
+      });
+
+      // Dynamic copyright year
+      document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+
+      syncBaseUrlReferences();
+      toggleScrollTop();
+    })();
+  </script>
+</body>
+</html>
