@@ -13,6 +13,7 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from app.catalog import models as _catalog_models  # noqa: F401
+from app.catalog.analytics_router import changes_router, export_router, geo_router
 from app.catalog.discovery_router import (
     accreditation_router,
     countries_router,
@@ -122,7 +123,13 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
-    expose_headers=["Content-Disposition", "X-Request-ID"],
+    expose_headers=[
+        "Content-Disposition",
+        "X-Request-ID",
+        "X-Dataset-Version",
+        "X-Generated-At",
+        "X-Data-Attribution",
+    ],
     max_age=600,
 )
 app.add_middleware(RequestSizeLimitMiddleware)
@@ -140,6 +147,9 @@ app.include_router(resolve_router, prefix="/api/v1/resolve", tags=["Resolution"]
 app.include_router(countries_router, prefix="/api/v1/countries", tags=["Countries"])
 app.include_router(domains_router, prefix="/api/v1/domains", tags=["Domains"])
 app.include_router(accreditation_router, prefix="/api/v1/accreditation", tags=["Accreditation"])
+app.include_router(geo_router, prefix="/api/v1/geo", tags=["Geo"])
+app.include_router(changes_router, prefix="/api/v1/changes", tags=["Changes"])
+app.include_router(export_router, prefix="/api/v1/export", tags=["Exports"])
 app.include_router(universities_router, prefix="/api/v1/universities", tags=["Universities"])
 app.include_router(stats_router, prefix="/api/v1/stats", tags=["Stats"])
 app.include_router(health_router, tags=["Health"])
