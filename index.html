@@ -6,7 +6,7 @@
   <title>African Universities API: Developer documentation</title>
   <meta
     name="description"
-    content="Open-data REST API providing verified institutional, geographic, domain, and accreditation data for universities across Africa, starting with Uganda's 47 accredited institutions."
+    content="Open-data REST API and public directory providing source-backed institutional, geographic, domain, and accreditation data for higher education across Africa."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1364,6 +1364,232 @@
       background: var(--brand-700);
     }
 
+    /* Coverage dashboard, directory, country explorer, and downloads */
+    .coverage-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      border-radius: var(--radius-md);
+      background: var(--brand-50);
+      border: 1px solid var(--brand-200);
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .coverage-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .coverage-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .coverage-metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .metric-tile {
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-tile-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .metric-tile-value {
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-tile-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .filter-card {
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .filter-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .filter-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .filter-grid-4 {
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      }
+    }
+
+    .filter-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    @media (min-width: 768px) {
+      .filter-grid-3 {
+        grid-template-columns: 1fr 1fr auto;
+      }
+    }
+
+    .directory-status {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .directory-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .directory-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .inst-card {
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inst-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inst-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--brand-700);
+    }
+
+    .inst-name {
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .inst-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .tag-ok { background: var(--status-ok-bg); color: var(--status-ok-fg); }
+    .tag-warn { background: var(--status-warn-bg); color: var(--status-warn-fg); }
+    .tag-info { background: var(--method-get-bg); color: var(--method-get-fg); }
+    .tag-neutral { background: var(--surface-mist); color: var(--ink-soft); }
+
+    .domain-lookup-box {
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .domain-lookup-result {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--brand-50);
+      border: 1px solid var(--brand-200);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .country-detail-panel {
+      margin-top: 20px;
+      background: var(--surface-white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         transition-duration: 0.01ms !important;
@@ -1388,17 +1614,18 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#overview">Overview</a>
-        <a href="#quickstart">Quickstart</a>
+        <a href="#directory">Directory</a>
+        <a href="#countries">Countries</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#downloads">Downloads</a>
         <a href="#endpoints">Endpoints</a>
-        <a href="#schema">Schema</a>
         <a href="#explorer">Explorer</a>
-        <a href="#examples">Examples</a>
       </nav>
 
       <div class="header-actions">
         <a class="btn btn-outline btn-sm" href="https://github.com/wkambale/africa-universities-api" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn btn-primary btn-sm" href="#explorer">Try explorer</a>
+        <a class="btn btn-primary btn-sm" href="#directory">Search directory</a>
       </div>
 
       <button
@@ -1429,12 +1656,14 @@
         </svg>
       </button>
     </div>
-    <a href="#overview">Overview</a>
-    <a href="#quickstart">Quickstart</a>
+    <a href="#directory">Directory</a>
+    <a href="#countries">Countries</a>
+    <a href="#coverage">Coverage</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#downloads">Downloads</a>
     <a href="#endpoints">Endpoints</a>
-    <a href="#schema">Schema</a>
     <a href="#explorer">Explorer</a>
-    <a href="#examples">Examples</a>
+    <a href="#governance">Governance</a>
     <a href="https://github.com/wkambale/africa-universities-api" target="_blank" rel="noopener noreferrer">GitHub repository</a>
   </aside>
 
@@ -1448,15 +1677,15 @@
 
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow eyebrow-inverse">Open REST API v2.0</p>
+          <p class="eyebrow eyebrow-inverse">Open REST API v1</p>
           <h1>African Universities API</h1>
           <p class="hero-lead">
-            Open-data higher education infrastructure for Africa. Currently serving 47 verified Ugandan universities in Phase 1 with campus coordinates, official domains, institution categories, and formula-safe JSON and CSV exports.
+            Source-backed higher education data infrastructure for Africa. Query permanent AUA institutional identifiers, campuses, domain lookups, national regulatory authorities, transparent coverage metrics, and versioned JSON or CSV exports across all 54 African countries.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-accent" href="#explorer">Open live explorer</a>
-            <a class="btn btn-outline-inverse" href="#quickstart">Read quickstart</a>
+            <a class="btn btn-accent" href="#directory">Search directory</a>
+            <a class="btn btn-outline-inverse" href="#explorer">Open live explorer</a>
           </div>
 
           <div class="base-url-box">
@@ -1479,37 +1708,32 @@
               </button>
             </div>
             <p class="base-url-hint">
-              Automatically uses this host when served from the API, or enter your local or deployed server URL to update every snippet and explorer request.
+              Automatically uses this host when served from the API, or enter your local or deployed server URL to refresh the directory, coverage metrics, downloads, and explorer.
             </p>
           </div>
         </div>
 
         <div class="hero-panel">
           <div class="hero-panel-bar">
-            <span class="hero-panel-path">GET /api/v1/universities/?type=public&amp;page_size=2</span>
+            <span class="hero-panel-path">GET /api/v1/institutions/search?q=makerere</span>
             <span class="tabular">200 OK</span>
           </div>
           <pre><code>{
   "status": "success",
-  "count": 10,
-  "page": 1,
-  "page_size": 2,
-  "total_pages": 5,
-  "next": "/api/v1/universities/?page=2&amp;page_size=2&amp;type=public",
-  "previous": null,
-  "results": [
+  "data": [
     {
-      "id": 8,
-      "name": "Busitema University",
-      "abbrev": "BU",
-      "location": "Busitema",
-      "type": "public",
-      "domains": ["busitema.ac.ug"],
-      "latitude": 0.54551,
-      "longitude": 34.02007,
-      "country": "Uganda"
+      "id": "AUA-UG-000028",
+      "slug": "makerere-university-ug",
+      "name": "Makerere University",
+      "abbreviation": "MAK",
+      "country": { "code": "UG", "name": "Uganda" },
+      "institution_type": "university",
+      "ownership": "public",
+      "verification_status": "partially_verified",
+      "domains": [{ "domain": "mak.ac.ug", "is_primary": true }]
     }
-  ]
+  ],
+  "meta": { "api_version": "v1", "dataset_version": "1.0.0" }
 }</code></pre>
         </div>
       </div>
@@ -1528,82 +1752,311 @@
       </svg>
     </div>
 
-    <section id="overview" class="section section-white">
+    <section id="coverage" class="section section-white">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Dataset coverage</p>
-          <h2>Phase 1 live dataset: Uganda baseline</h2>
+          <p class="eyebrow">Live data coverage</p>
+          <h2>Transparent continental coverage dashboard</h2>
           <p>
-            Every published institution is verified before release. Uganda's 47 universities form Phase 1 while continental expansion progresses through country data packs.
+            Every figure below is computed directly from live database queries via <code class="inline-code">/api/v1/stats/countries</code> and <code class="inline-code">/api/v1/stats/institutions</code>. Incomplete countries are explicitly flagged and no coverage numbers are invented.
           </p>
         </div>
 
-        <div class="stats-grid">
-          <article class="stat-card">
-            <svg class="card-corner-rings" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-              <circle cx="80" cy="40" r="44" stroke="var(--brand-200)" stroke-width="1.2"></circle>
-              <circle cx="74" cy="46" r="28" stroke="var(--accent-300)" stroke-width="1.2"></circle>
-            </svg>
-            <div class="stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21h18"></path>
-                <path d="M5 21V7l7-4 7 4v14"></path>
-                <path d="M9 21v-6h6v6"></path>
-              </svg>
-            </div>
-            <p class="stat-label">Accredited institutions</p>
-            <p class="stat-value" data-count-target="47">47</p>
-            <p class="stat-desc">Every institution ships with verified coordinates, location, domain list, and abbreviation.</p>
+        <div class="coverage-banner" role="status" aria-live="polite">
+          <span id="coverage-status-text">Connect to a running API server to load live coverage metrics.</span>
+          <button id="coverage-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh metrics</button>
+        </div>
+
+        <div class="coverage-metrics-grid">
+          <article class="metric-tile">
+            <span class="metric-tile-label">African countries in scope</span>
+            <span class="metric-tile-value" id="metric-countries-scope">--</span>
+            <span class="metric-tile-note">Reference dataset tracks all 54 African UN member states.</span>
           </article>
 
-          <article class="stat-card">
-            <svg class="card-corner-rings" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-              <circle cx="80" cy="40" r="44" stroke="var(--brand-200)" stroke-width="1.2"></circle>
-              <circle cx="74" cy="46" r="28" stroke="var(--accent-300)" stroke-width="1.2"></circle>
-            </svg>
-            <div class="stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                <path d="M2 17l10 5 10-5"></path>
-                <path d="M2 12l10 5 10-5"></path>
-              </svg>
-            </div>
-            <p class="stat-label">Public universities</p>
-            <p class="stat-value" data-count-target="10">10</p>
-            <p class="stat-desc">National government universities spanning Kampala, Mbarara, Gulu, Busitema, Lira, and Kabale.</p>
+          <article class="metric-tile">
+            <span class="metric-tile-label">Countries with published or partial data</span>
+            <span class="metric-tile-value" id="metric-countries-published">--</span>
+            <span class="metric-tile-note" id="metric-coverage-breakdown">Breakdown by published, partial, source mapped, and not started.</span>
           </article>
 
-          <article class="stat-card">
-            <svg class="card-corner-rings" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-              <circle cx="80" cy="40" r="44" stroke="var(--brand-200)" stroke-width="1.2"></circle>
-              <circle cx="74" cy="46" r="28" stroke="var(--accent-300)" stroke-width="1.2"></circle>
-            </svg>
-            <div class="stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <p class="stat-label">Private universities</p>
-            <p class="stat-value" data-count-target="37">37</p>
-            <p class="stat-desc">Chartered and licensed private institutions searchable by name, abbreviation, or town.</p>
+          <article class="metric-tile">
+            <span class="metric-tile-label">Total institutions</span>
+            <span class="metric-tile-value" id="metric-total-inst">--</span>
+            <span class="metric-tile-note" id="metric-campuses-note">Active institutional records across ingested country packs.</span>
           </article>
 
-          <article class="stat-card">
-            <svg class="card-corner-rings" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-              <circle cx="80" cy="40" r="44" stroke="var(--brand-200)" stroke-width="1.2"></circle>
-              <circle cx="74" cy="46" r="28" stroke="var(--accent-300)" stroke-width="1.2"></circle>
-            </svg>
-            <div class="stat-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
+          <article class="metric-tile">
+            <span class="metric-tile-label">Verified institutions</span>
+            <span class="metric-tile-value" id="metric-verified-inst">--</span>
+            <span class="metric-tile-note">Reconciled individually against official regulatory publications.</span>
+          </article>
+
+          <article class="metric-tile">
+            <span class="metric-tile-label">Partially verified institutions</span>
+            <span class="metric-tile-value" id="metric-partial-inst">--</span>
+            <span class="metric-tile-note">Source-backed records awaiting individual accreditation verification.</span>
+          </article>
+
+          <article class="metric-tile">
+            <span class="metric-tile-label">Unverified institutions</span>
+            <span class="metric-tile-value" id="metric-unverified-inst">--</span>
+            <span class="metric-tile-note">Records queued for primary regulatory source validation.</span>
+          </article>
+
+          <article class="metric-tile">
+            <span class="metric-tile-label">Verified official domains</span>
+            <span class="metric-tile-value" id="metric-verified-domains">--</span>
+            <span class="metric-tile-note">Domains with documented institutional ownership evidence.</span>
+          </article>
+
+          <article class="metric-tile">
+            <span class="metric-tile-label">Records awaiting review</span>
+            <span class="metric-tile-value" id="metric-pending-review">--</span>
+            <span class="metric-tile-note">Pending change-log entries requiring human editorial review.</span>
+          </article>
+
+          <article class="metric-tile">
+            <span class="metric-tile-label">Last dataset update</span>
+            <span class="metric-tile-value" id="metric-last-updated" style="font-size: 20px;">--</span>
+            <span class="metric-tile-note">Latest UTC timestamp recorded on canonical institutional records.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="directory" class="section section-sand">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Institution directory</p>
+          <h2>Search African higher education institutions</h2>
+          <p>
+            Browse and filter institutions without writing code. Search supports institution names, abbreviations, cities, official domains, alternative names, former names, and accent-insensitive matching.
+          </p>
+        </div>
+
+        <form id="directory-form" class="filter-card">
+          <div class="filter-grid-4">
+            <div class="form-field">
+              <label for="dir-search">Search name, abbreviation, city, or domain</label>
+              <input id="dir-search" class="form-control" type="text" placeholder="Makerere, Nairobi, uonbi.ac.ke" />
             </div>
-            <p class="stat-label">REST API routes</p>
-            <p class="stat-value" data-count-target="15">15</p>
-            <p class="stat-desc">Typed OpenAPI 3.1 endpoints for filtering, map pins, analytics, CSV or JSON downloads, and CRUD.</p>
+
+            <div class="form-field">
+              <label for="dir-country">Country</label>
+              <select id="dir-country" class="form-control">
+                <option value="">All countries</option>
+                <option value="UG">Uganda (UG)</option>
+                <option value="KE">Kenya (KE)</option>
+                <option value="TZ">Tanzania (TZ)</option>
+                <option value="RW">Rwanda (RW)</option>
+                <option value="BI">Burundi (BI)</option>
+                <option value="SS">South Sudan (SS)</option>
+                <option value="ET">Ethiopia (ET)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="dir-ownership">Ownership</label>
+              <select id="dir-ownership" class="form-control">
+                <option value="">All ownership types</option>
+                <option value="public">Public</option>
+                <option value="private">Private</option>
+                <option value="religious">Religious</option>
+                <option value="military">Military</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="dir-verification">Verification status</label>
+              <select id="dir-verification" class="form-control">
+                <option value="">All verification states</option>
+                <option value="verified">Verified</option>
+                <option value="partially_verified">Partially verified</option>
+                <option value="unverified">Unverified</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="explorer-actions">
+            <button id="dir-search-btn" class="btn btn-primary" type="submit">Search directory</button>
+            <button id="dir-reset-btn" class="btn btn-outline" type="button">Reset filters</button>
+          </div>
+        </form>
+
+        <p id="dir-status" class="directory-status" aria-live="polite">
+          Enter a query or click Search directory to query live records from your configured API base URL.
+        </p>
+
+        <div id="dir-results" class="directory-grid" aria-live="polite"></div>
+
+        <form id="domain-lookup-form" class="domain-lookup-box">
+          <h3 style="font-size: 18px; margin-bottom: 8px;">Institutional email domain lookup</h3>
+          <p style="font-size: 14px; color: var(--ink-muted); margin-bottom: 14px;">
+            Check whether a domain or institutional email address maps to a recorded university domain via <code class="inline-code">/api/v1/domains/lookup</code>. Domain lookup never verifies individual student or staff affiliation.
+          </p>
+          <div class="filter-grid-3">
+            <div class="form-field" style="margin-bottom: 0;">
+              <label for="dir-domain">Domain or subdomain</label>
+              <input id="dir-domain" class="form-control form-control-mono" type="text" placeholder="mak.ac.ug or students.uonbi.ac.ke" />
+            </div>
+            <div style="display: flex; gap: 10px; align-items: end;">
+              <button id="domain-lookup-btn" class="btn btn-primary" type="submit">Lookup domain</button>
+            </div>
+          </div>
+          <div id="domain-lookup-result" class="domain-lookup-result" hidden aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="countries" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Country explorer</p>
+          <h2>All 54 African countries and regulatory coverage</h2>
+          <p>
+            Inspect live country coverage states across African subregions. Select any country with mapped authorities to inspect its national higher education councils, or filter the institution directory.
+          </p>
+        </div>
+
+        <div class="filter-card">
+          <div class="filter-grid-3">
+            <div class="form-field" style="margin-bottom: 0;">
+              <label for="country-subregion">Subregion</label>
+              <select id="country-subregion" class="form-control">
+                <option value="">All African subregions</option>
+                <option value="Eastern Africa">Eastern Africa</option>
+                <option value="Western Africa">Western Africa</option>
+                <option value="Central Africa">Central Africa</option>
+                <option value="Southern Africa">Southern Africa</option>
+                <option value="Northern Africa">Northern Africa</option>
+              </select>
+            </div>
+
+            <div class="form-field" style="margin-bottom: 0;">
+              <label for="country-status">Coverage status</label>
+              <select id="country-status" class="form-control">
+                <option value="">All coverage states</option>
+                <option value="published">Published</option>
+                <option value="partial">Partial</option>
+                <option value="source_mapped">Source mapped</option>
+                <option value="not_started">Not started</option>
+              </select>
+            </div>
+
+            <div>
+              <button id="country-refresh-btn" class="btn btn-outline" type="button">Load countries</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="country-explorer-status" class="directory-status" aria-live="polite">
+          Click Load countries or connect to a running API server to browse all 54 African states.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Country</th>
+                <th>Code</th>
+                <th>Subregion</th>
+                <th>Coverage</th>
+                <th>Institutions</th>
+                <th>Verified</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="country-table-body">
+              <tr>
+                <td colspan="7">Waiting for live response from <code class="inline-code">/api/v1/countries</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="country-detail-panel" class="country-detail-panel" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="methodology" class="section section-mist">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Data verification methodology</p>
+          <h2>Evidence hierarchy and honest verification labels</h2>
+          <p>
+            Every record tracks explicit provenance and verification state. Passing automated schema checks never implies regulatory accreditation or domain ownership.
+          </p>
+        </div>
+
+        <div class="cards-2">
+          <article class="info-card">
+            <h3>Verification states and provenance</h3>
+            <p>Institutional records progress through explicit evidence levels documented in <code class="inline-code">DATA_POLICY.md</code>:</p>
+            <ul class="info-list">
+              <li><strong>Verified</strong>: Confirmed against an official national regulator or statutory charter with cited source URL and retrieval timestamp.</li>
+              <li><strong>Partially verified</strong>: Source-backed baseline or institutional record awaiting individual accreditation charter reconciliation.</li>
+              <li><strong>Unverified</strong>: Initial record requiring independent primary source review before promotion.</li>
+              <li><strong>No fabricated data</strong>: Coordinates, founding years, and charter dates are omitted rather than guessed when unavailable.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Domain and accreditation integrity</h3>
+            <p>Technical checks are separated strictly from institutional ownership and legal status:</p>
+            <ul class="info-list">
+              <li>Academic extensions such as <code class="inline-code">.ac.ug</code>, <code class="inline-code">.ac.ke</code>, or <code class="inline-code">.edu.et</code> never automatically mark a domain as verified.</li>
+              <li>Domain lookup returns an explicit <code class="inline-code">unmatched</code> response for unknown domains rather than labelling them fraudulent.</li>
+              <li>Accreditation endpoints preserve national terminology (<code class="inline-code">accredited</code>, <code class="inline-code">provisionally_accredited</code>, <code class="inline-code">registered</code>, <code class="inline-code">not_verified</code>) linked to national councils.</li>
+              <li>Accreditation changes, closures, mergers, and disputed domains require human review before approval.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Open datasets</p>
+          <h2>Bulk dataset downloads and licensing</h2>
+          <p>
+            Download reproducible JSON or spreadsheet-safe CSV snapshots directly from the API. All bulk exports emit <code class="inline-code">X-Dataset-Version</code>, <code class="inline-code">X-Generated-At</code>, and <code class="inline-code">X-Data-Attribution</code> headers.
+          </p>
+        </div>
+
+        <div class="cards-2">
+          <article class="info-card">
+            <h3>Full continental exports</h3>
+            <p>Download all active institutional records with country metadata, domains, campuses, and verification state.</p>
+            <div class="download-actions">
+              <a id="download-json-link" class="btn btn-primary btn-sm" href="/api/v1/export/json">Download full JSON</a>
+              <a id="download-csv-link" class="btn btn-outline btn-sm" href="/api/v1/export/csv">Download full CSV</a>
+            </div>
+            <p style="margin-top: 14px; font-size: 13px;">
+              Code is licensed under <strong>MIT</strong>. Original compiled dataset tables are published under <strong>CC BY 4.0</strong> subject to source terms in <code class="inline-code">DATA_POLICY.md</code>.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Country-specific snapshot</h3>
+            <p>Select an ISO alpha-2 country code to export a single country dataset in JSON or CSV format.</p>
+            <div class="form-field" style="margin-bottom: 12px;">
+              <label for="download-country">Country code</label>
+              <select id="download-country" class="form-control">
+                <option value="UG">Uganda (UG)</option>
+                <option value="KE">Kenya (KE)</option>
+                <option value="TZ">Tanzania (TZ)</option>
+                <option value="RW">Rwanda (RW)</option>
+                <option value="BI">Burundi (BI)</option>
+                <option value="SS">South Sudan (SS)</option>
+                <option value="ET">Ethiopia (ET)</option>
+              </select>
+            </div>
+            <div class="download-actions">
+              <a id="download-country-json-link" class="btn btn-primary btn-sm" href="/api/v1/export/countries/UG?format=json">Country JSON</a>
+              <a id="download-country-csv-link" class="btn btn-outline btn-sm" href="/api/v1/export/countries/UG?format=csv">Country CSV</a>
+            </div>
           </article>
         </div>
       </div>
@@ -1798,7 +2251,70 @@ console.log(`Loaded ${results.length} of ${count} public universities`);</code><
           </p>
         </div>
 
-        <h3 class="endpoint-group-title">Public read endpoints</h3>
+        <h3 class="endpoint-group-title">Canonical continental endpoints</h3>
+        <div class="endpoint-list">
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-inst-list">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-get">GET</span>
+                <span class="endpoint-path">/api/v1/institutions and /api/v1/institutions/search</span>
+                <span class="endpoint-summary">Filterable continental catalog and accent-insensitive search</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-inst-list" hidden>
+              <p class="endpoint-desc">
+                Supports <code class="inline-code">country</code>, <code class="inline-code">institution_type</code>, <code class="inline-code">ownership</code>, <code class="inline-code">accreditation_status</code>, <code class="inline-code">verification_status</code>, <code class="inline-code">city</code>, <code class="inline-code">region</code>, <code class="inline-code">is_active</code>, <code class="inline-code">has_verified_domain</code>, sorting, and sub-resources (<code class="inline-code">/campuses</code>, <code class="inline-code">/domains</code>, <code class="inline-code">/accreditation</code>, <code class="inline-code">/sources</code>) plus <code class="inline-code">/api/v1/resolve/{identifier}</code>.
+              </p>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-countries-domains">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-get">GET</span>
+                <span class="endpoint-path">/api/v1/countries, /api/v1/domains/lookup, /api/v1/accreditation/*</span>
+                <span class="endpoint-summary">Country coverage, domain intelligence, and accreditation councils</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-countries-domains" hidden>
+              <p class="endpoint-desc">
+                Query all 54 African countries and regulatory authorities, look up exact or parent institutional domains with non-affiliation disclaimers, and search national accreditation records and status definitions.
+              </p>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-geo-changes-export">
+              <span class="endpoint-trigger-left">
+                <span class="method-tag method-get">GET</span>
+                <span class="endpoint-path">/api/v1/geo/nearby, /api/v1/changes, /api/v1/export/*, /api/v1/stats/*</span>
+                <span class="endpoint-summary">Radius search, public change feed, versioned exports, and live stats</span>
+              </span>
+              <span class="endpoint-trigger-right">
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="endpoint-body" id="ep-geo-changes-export" hidden>
+              <p class="endpoint-desc">
+                Find campuses within a radius via Haversine distance, inspect public institutional changes since a timestamp, export versioned JSON or CSV files, and fetch live continental coverage analytics.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="endpoint-group-title">Legacy compatibility endpoints</h3>
         <div class="endpoint-list">
           <article class="endpoint-card">
             <button class="endpoint-trigger" type="button" aria-expanded="false" aria-controls="ep-list">
@@ -2159,13 +2675,21 @@ console.log(`Loaded ${results.length} of ${count} public universities`);</code><
             <div class="form-field">
               <label for="explorer-endpoint">Endpoint</label>
               <select id="explorer-endpoint" class="form-control form-control-mono">
-                <option value="/api/v1/universities/">GET /api/v1/universities/</option>
-                <option value="/api/v1/universities/geo">GET /api/v1/universities/geo</option>
-                <option value="/api/v1/universities/domains">GET /api/v1/universities/domains</option>
-                <option value="/api/v1/universities/locations">GET /api/v1/universities/locations</option>
-                <option value="/api/v1/universities/types">GET /api/v1/universities/types</option>
-                <option value="/api/v1/universities/count">GET /api/v1/universities/count</option>
-                <option value="/api/v1/stats/">GET /api/v1/stats/</option>
+                <option value="/api/v1/institutions">GET /api/v1/institutions</option>
+                <option value="/api/v1/institutions/search?q=makerere">GET /api/v1/institutions/search?q=makerere</option>
+                <option value="/api/v1/countries">GET /api/v1/countries</option>
+                <option value="/api/v1/domains/lookup?domain=mak.ac.ug">GET /api/v1/domains/lookup?domain=mak.ac.ug</option>
+                <option value="/api/v1/accreditation/authorities">GET /api/v1/accreditation/authorities</option>
+                <option value="/api/v1/stats/countries">GET /api/v1/stats/countries</option>
+                <option value="/api/v1/stats/institutions">GET /api/v1/stats/institutions</option>
+                <option value="/api/v1/changes">GET /api/v1/changes</option>
+                <option value="/api/v1/universities/">GET /api/v1/universities/ (legacy)</option>
+                <option value="/api/v1/universities/geo">GET /api/v1/universities/geo (legacy)</option>
+                <option value="/api/v1/universities/domains">GET /api/v1/universities/domains (legacy)</option>
+                <option value="/api/v1/universities/locations">GET /api/v1/universities/locations (legacy)</option>
+                <option value="/api/v1/universities/types">GET /api/v1/universities/types (legacy)</option>
+                <option value="/api/v1/universities/count">GET /api/v1/universities/count (legacy)</option>
+                <option value="/api/v1/stats/">GET /api/v1/stats/ (legacy)</option>
                 <option value="/health">GET /health</option>
                 <option value="/ready">GET /ready</option>
               </select>
@@ -2424,6 +2948,41 @@ print(stats)</code></pre>
         </div>
       </div>
     </section>
+    <section id="governance" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Community and governance</p>
+          <h2>Contribute data, review changes, and follow project policy</h2>
+          <p>
+            Continental coverage depends on transparent source review, country maintainers, and clear dispute-resolution procedures.
+          </p>
+        </div>
+
+        <div class="cards-2">
+          <article class="info-card">
+            <h3>Submit or correct institutional records</h3>
+            <p>Use the structured GitHub templates to propose new institutions, domain corrections, or complete country data packs:</p>
+            <ul class="info-list">
+              <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing guide</a></li>
+              <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/docs/country-onboarding.md" target="_blank" rel="noopener noreferrer">Country data pack onboarding guide</a></li>
+              <li><a href="https://github.com/wkambale/africa-universities-api/issues/new/choose" target="_blank" rel="noopener noreferrer">Institution submission and correction templates</a></li>
+              <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/docs/migration-guide.md" target="_blank" rel="noopener noreferrer">Legacy v1 to canonical migration guide</a></li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Governance, data rights, and security</h3>
+            <p>All contributors and maintainers operate under documented open-data and responsible-disclosure policies:</p>
+            <ul class="info-list">
+              <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/GOVERNANCE.md" target="_blank" rel="noopener noreferrer">Project governance and country maintainer roles</a></li>
+              <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/DATA_POLICY.md" target="_blank" rel="noopener noreferrer">Data policy, provenance tiers, and CC BY 4.0 licensing</a></li>
+              <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of conduct</a></li>
+              <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security and vulnerability disclosure policy</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div class="chevron-strip" aria-hidden="true">
@@ -2484,24 +3043,27 @@ print(stats)</code></pre>
         </div>
 
         <div>
-          <p class="footer-heading">Documentation</p>
+          <p class="footer-heading">Portal sections</p>
           <ul class="footer-links">
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#quickstart">Quickstart</a></li>
-            <li><a href="#endpoints">Endpoints</a></li>
-            <li><a href="#schema">Schema</a></li>
-            <li><a href="#explorer">Explorer</a></li>
-            <li><a href="#examples">Examples</a></li>
+            <li><a href="#directory">Institution directory</a></li>
+            <li><a href="#countries">Country explorer</a></li>
+            <li><a href="#coverage">Coverage dashboard</a></li>
+            <li><a href="#methodology">Verification methodology</a></li>
+            <li><a href="#downloads">Dataset downloads</a></li>
+            <li><a href="#endpoints">API reference</a></li>
+            <li><a href="#explorer">Interactive explorer</a></li>
           </ul>
         </div>
 
         <div>
-          <p class="footer-heading">Resources</p>
+          <p class="footer-heading">Resources and governance</p>
           <ul class="footer-links">
             <li><a id="footer-docs-link" href="/docs">Swagger UI</a></li>
             <li><a id="footer-redoc-link" href="/redoc">ReDoc reference</a></li>
             <li><a id="footer-openapi-link" href="/openapi.json">OpenAPI JSON</a></li>
-            <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/uganda-universities-domains.json" target="_blank" rel="noopener noreferrer">Seed dataset JSON</a></li>
+            <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/DATA_POLICY.md" target="_blank" rel="noopener noreferrer">Data policy</a></li>
+            <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/GOVERNANCE.md" target="_blank" rel="noopener noreferrer">Governance</a></li>
+            <li><a href="https://github.com/wkambale/africa-universities-api/blob/main/data/countries.json" target="_blank" rel="noopener noreferrer">African countries reference JSON</a></li>
           </ul>
         </div>
       </div>
@@ -2552,8 +3114,475 @@ print(stats)</code></pre>
         document.getElementById("footer-docs-link").setAttribute("href", `${base}/docs`);
         document.getElementById("footer-redoc-link").setAttribute("href", `${base}/redoc`);
         document.getElementById("footer-openapi-link").setAttribute("href", `${base}/openapi.json`);
+        updateDownloadLinks();
         updateExplorerPreview();
       }
+
+      function isSafeHttpUrl(raw) {
+        if (!raw || typeof raw !== "string") return false;
+        try {
+          const parsed = new URL(raw);
+          return parsed.protocol === "http:" || parsed.protocol === "https:";
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      function formatStatusLabel(value) {
+        return String(value || "unknown").replaceAll("_", " ");
+      }
+
+      function coverageTagClass(status) {
+        if (status === "published" || status === "verified") return "status-tag tag-ok";
+        if (status === "partial" || status === "partially_verified") return "status-tag tag-warn";
+        if (status === "source_mapped") return "status-tag tag-info";
+        return "status-tag tag-neutral";
+      }
+
+      // Dataset downloads synced to active base URL
+      const downloadCountrySelect = document.getElementById("download-country");
+      function updateDownloadLinks() {
+        const base = getCleanBaseUrl();
+        const code = encodeURIComponent(downloadCountrySelect.value || "UG");
+        document.getElementById("download-json-link").setAttribute("href", `${base}/api/v1/export/json`);
+        document.getElementById("download-csv-link").setAttribute("href", `${base}/api/v1/export/csv`);
+        document
+          .getElementById("download-country-json-link")
+          .setAttribute("href", `${base}/api/v1/export/countries/${code}?format=json`);
+        document
+          .getElementById("download-country-csv-link")
+          .setAttribute("href", `${base}/api/v1/export/countries/${code}?format=csv`);
+      }
+      downloadCountrySelect.addEventListener("change", updateDownloadLinks);
+
+      // Live coverage dashboard
+      const coverageStatusText = document.getElementById("coverage-status-text");
+      const coverageRefreshBtn = document.getElementById("coverage-refresh-btn");
+
+      function resetCoverageTiles() {
+        [
+          "metric-countries-scope",
+          "metric-countries-published",
+          "metric-total-inst",
+          "metric-verified-inst",
+          "metric-partial-inst",
+          "metric-unverified-inst",
+          "metric-verified-domains",
+          "metric-pending-review",
+          "metric-last-updated",
+        ].forEach((id) => {
+          document.getElementById(id).textContent = "--";
+        });
+      }
+
+      async function loadCoverageMetrics() {
+        const base = getCleanBaseUrl();
+        coverageStatusText.textContent = `Loading live coverage metrics from ${base}...`;
+        coverageRefreshBtn.disabled = true;
+        try {
+          const [countriesRes, instRes] = await Promise.all([
+            fetch(`${base}/api/v1/stats/countries`, { headers: { Accept: "application/json" } }),
+            fetch(`${base}/api/v1/stats/institutions`, { headers: { Accept: "application/json" } }),
+          ]);
+          if (!countriesRes.ok || !instRes.ok) {
+            throw new Error(`HTTP ${countriesRes.status} / ${instRes.status}`);
+          }
+          const cPayload = (await countriesRes.json()).data;
+          const iPayload = (await instRes.json()).data;
+          const cov = cPayload.by_coverage_status || {};
+          const ver = iPayload.by_verification_status || {};
+
+          document.getElementById("metric-countries-scope").textContent = String(
+            cPayload.countries_in_scope ?? 54
+          );
+          document.getElementById("metric-countries-published").textContent = String(
+            cPayload.countries_with_published_data ?? 0
+          );
+          document.getElementById("metric-coverage-breakdown").textContent =
+            `Published: ${cov.published || 0}, Partial: ${cov.partial || 0}, ` +
+            `Source mapped: ${cov.source_mapped || 0}, Not started: ${cov.not_started || 0}.`;
+          document.getElementById("metric-total-inst").textContent = String(
+            iPayload.total_institutions ?? 0
+          );
+          document.getElementById("metric-campuses-note").textContent =
+            `${iPayload.active_institutions ?? 0} active institutions across ${iPayload.total_campuses ?? 0} recorded campuses.`;
+          document.getElementById("metric-verified-inst").textContent = String(ver.verified || 0);
+          document.getElementById("metric-partial-inst").textContent = String(
+            ver.partially_verified || 0
+          );
+          document.getElementById("metric-unverified-inst").textContent = String(
+            ver.unverified || 0
+          );
+          document.getElementById("metric-verified-domains").textContent = String(
+            iPayload.verified_domains ?? 0
+          );
+          document.getElementById("metric-pending-review").textContent = String(
+            iPayload.records_awaiting_review ?? 0
+          );
+          document.getElementById("metric-last-updated").textContent = iPayload.last_updated
+            ? String(iPayload.last_updated).slice(0, 10)
+            : "None";
+
+          coverageStatusText.textContent = `Live coverage metrics synced from ${base}.`;
+        } catch (_err) {
+          resetCoverageTiles();
+          coverageStatusText.textContent =
+            `API server unreachable at ${base}. Run the API locally or enter a live API base URL above, then click Refresh metrics.`;
+        } finally {
+          coverageRefreshBtn.disabled = false;
+        }
+      }
+      coverageRefreshBtn.addEventListener("click", loadCoverageMetrics);
+
+      // Searchable institution directory
+      const dirForm = document.getElementById("directory-form");
+      const dirSearchInput = document.getElementById("dir-search");
+      const dirCountrySelect = document.getElementById("dir-country");
+      const dirOwnershipSelect = document.getElementById("dir-ownership");
+      const dirVerificationSelect = document.getElementById("dir-verification");
+      const dirResetBtn = document.getElementById("dir-reset-btn");
+      const dirStatus = document.getElementById("dir-status");
+      const dirResults = document.getElementById("dir-results");
+
+      function renderInstitutionCards(items) {
+        dirResults.replaceChildren();
+        items.forEach((inst) => {
+          const card = document.createElement("article");
+          card.className = "inst-card";
+
+          const top = document.createElement("div");
+          top.className = "inst-card-top";
+          const idEl = document.createElement("span");
+          idEl.className = "inst-id";
+          idEl.textContent = inst.id || "";
+          const verTag = document.createElement("span");
+          verTag.className = coverageTagClass(inst.verification_status);
+          verTag.textContent = formatStatusLabel(inst.verification_status);
+          top.append(idEl, verTag);
+
+          const title = document.createElement("h3");
+          title.className = "inst-name";
+          title.textContent = inst.abbreviation
+            ? `${inst.name} (${inst.abbreviation})`
+            : inst.name || "Unnamed institution";
+
+          const meta = document.createElement("div");
+          meta.className = "inst-meta";
+          const countryLine = document.createElement("span");
+          const countryName = inst.country && inst.country.name ? inst.country.name : "";
+          const countryCode = inst.country && inst.country.code ? inst.country.code : "";
+          const primaryCampus =
+            Array.isArray(inst.campuses) && inst.campuses.length > 0 ? inst.campuses[0] : null;
+          const cityPart = primaryCampus && primaryCampus.city ? `${primaryCampus.city}, ` : "";
+          countryLine.textContent = `${cityPart}${countryName}${countryCode ? ` (${countryCode})` : ""}`;
+          meta.append(countryLine);
+
+          const primaryDomain =
+            Array.isArray(inst.domains) && inst.domains.length > 0 ? inst.domains[0].domain : null;
+          if (primaryDomain) {
+            const domLine = document.createElement("span");
+            const domCode = document.createElement("code");
+            domCode.className = "inline-code";
+            domCode.textContent = primaryDomain;
+            domLine.append(domCode);
+            meta.append(domLine);
+          }
+
+          if (isSafeHttpUrl(inst.primary_website)) {
+            const linkLine = document.createElement("span");
+            const siteLink = document.createElement("a");
+            siteLink.href = inst.primary_website;
+            siteLink.target = "_blank";
+            siteLink.rel = "noopener noreferrer";
+            siteLink.textContent = "Official website";
+            linkLine.append(siteLink);
+            meta.append(linkLine);
+          }
+
+          const tags = document.createElement("div");
+          tags.className = "tag-row";
+          const typeTag = document.createElement("span");
+          typeTag.className = "status-tag tag-neutral";
+          typeTag.textContent = formatStatusLabel(inst.institution_type);
+          const ownTag = document.createElement("span");
+          ownTag.className = "status-tag tag-info";
+          ownTag.textContent = formatStatusLabel(inst.ownership);
+          tags.append(typeTag, ownTag);
+
+          card.append(top, title, meta, tags);
+          dirResults.append(card);
+        });
+      }
+
+      async function loadDirectory() {
+        const base = getCleanBaseUrl();
+        const q = dirSearchInput.value.trim();
+        const params = new URLSearchParams({ page_size: "12" });
+        if (dirCountrySelect.value) params.set("country", dirCountrySelect.value);
+        if (dirOwnershipSelect.value) params.set("ownership", dirOwnershipSelect.value);
+        if (dirVerificationSelect.value) {
+          params.set("verification_status", dirVerificationSelect.value);
+        }
+
+        const hasExtraFilter = Boolean(dirOwnershipSelect.value || dirVerificationSelect.value);
+        let url = `${base}/api/v1/institutions?${params.toString()}`;
+        if (q && !hasExtraFilter) {
+          params.set("q", q);
+          url = `${base}/api/v1/institutions/search?${params.toString()}`;
+        } else if (q) {
+          params.set("search", q);
+          url = `${base}/api/v1/institutions?${params.toString()}`;
+        }
+
+        dirStatus.textContent = "Searching institutions...";
+        try {
+          const res = await fetch(url, { headers: { Accept: "application/json" } });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const payload = await res.json();
+          const items = Array.isArray(payload.data) ? payload.data : [];
+          const total =
+            payload.pagination && typeof payload.pagination.total === "number"
+              ? payload.pagination.total
+              : items.length;
+          renderInstitutionCards(items);
+          if (items.length === 0) {
+            dirStatus.textContent = "No matching institutions found for the active filters.";
+          } else {
+            dirStatus.textContent = `Showing ${items.length} of ${total} matching institutions.`;
+          }
+        } catch (_err) {
+          dirResults.replaceChildren();
+          dirStatus.textContent =
+            `Could not reach ${base}. Start the FastAPI server or enter a reachable API base URL above to search institutions.`;
+        }
+      }
+
+      dirForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        loadDirectory();
+      });
+      dirResetBtn.addEventListener("click", () => {
+        dirSearchInput.value = "";
+        dirCountrySelect.value = "";
+        dirOwnershipSelect.value = "";
+        dirVerificationSelect.value = "";
+        loadDirectory();
+      });
+
+      // Institutional domain lookup
+      const domainLookupForm = document.getElementById("domain-lookup-form");
+      const dirDomainInput = document.getElementById("dir-domain");
+      const domainLookupResult = document.getElementById("domain-lookup-result");
+
+      domainLookupForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const rawDomain = dirDomainInput.value.trim();
+        if (!rawDomain) {
+          domainLookupResult.hidden = false;
+          domainLookupResult.textContent = "Enter a domain name such as mak.ac.ug or uonbi.ac.ke.";
+          return;
+        }
+        const base = getCleanBaseUrl();
+        const params = new URLSearchParams({ domain: rawDomain });
+        domainLookupResult.hidden = false;
+        domainLookupResult.textContent = `Looking up ${rawDomain}...`;
+        try {
+          const res = await fetch(`${base}/api/v1/domains/lookup?${params.toString()}`, {
+            headers: { Accept: "application/json" },
+          });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+          const lookup = (await res.json()).data;
+          domainLookupResult.replaceChildren();
+
+          const summary = document.createElement("p");
+          summary.style.fontWeight = "600";
+          if (lookup.matched && lookup.institution) {
+            const inst = lookup.institution;
+            summary.textContent =
+              `Match (${formatStatusLabel(lookup.match_type)}): ${inst.name} [${inst.id}] ` +
+              `in ${inst.country.name} (${inst.country.code}). Domain verification: ${formatStatusLabel(lookup.verification_status)}.`;
+          } else {
+            summary.textContent =
+              `Unmatched domain (${lookup.query_domain}): no institutional record matched. ` +
+              "An unmatched domain is not evidence of fraud.";
+          }
+
+          const disclaimer = document.createElement("p");
+          disclaimer.style.fontSize = "13px";
+          disclaimer.style.color = "var(--ink-muted)";
+          disclaimer.style.marginTop = "6px";
+          disclaimer.textContent = lookup.disclaimer || "";
+          domainLookupResult.append(summary, disclaimer);
+        } catch (_err) {
+          domainLookupResult.textContent =
+            `Could not reach ${base}/api/v1/domains/lookup. Verify that the API server is running.`;
+        }
+      });
+
+      // Interactive country explorer
+      const countrySubregionSelect = document.getElementById("country-subregion");
+      const countryStatusSelect = document.getElementById("country-status");
+      const countryRefreshBtn = document.getElementById("country-refresh-btn");
+      const countryExplorerStatus = document.getElementById("country-explorer-status");
+      const countryTableBody = document.getElementById("country-table-body");
+      const countryDetailPanel = document.getElementById("country-detail-panel");
+
+      async function inspectCountryDetail(code) {
+        const base = getCleanBaseUrl();
+        countryDetailPanel.hidden = false;
+        countryDetailPanel.textContent = `Loading regulatory authorities for ${code}...`;
+        try {
+          const res = await fetch(`${base}/api/v1/countries/${encodeURIComponent(code)}`, {
+            headers: { Accept: "application/json" },
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const detail = (await res.json()).data;
+          countryDetailPanel.replaceChildren();
+
+          const heading = document.createElement("h3");
+          heading.style.fontSize = "18px";
+          heading.style.marginBottom = "8px";
+          heading.textContent = `${detail.name} (${detail.code}) regulatory authorities`;
+
+          const info = document.createElement("p");
+          info.style.fontSize = "14px";
+          info.style.color = "var(--ink-muted)";
+          info.style.marginBottom = "12px";
+          info.textContent =
+            `Coverage status: ${formatStatusLabel(detail.coverage_status)}. ` +
+            `Active institutions: ${detail.institution_count}.`;
+
+          countryDetailPanel.append(heading, info);
+          const authorities = Array.isArray(detail.authorities) ? detail.authorities : [];
+          if (authorities.length === 0) {
+            const none = document.createElement("p");
+            none.style.fontSize = "14px";
+            none.textContent =
+              "No regulatory authority has been mapped yet for this country. Contributions are welcome via the Country Data Pack guide.";
+            countryDetailPanel.append(none);
+          } else {
+            const list = document.createElement("ul");
+            list.className = "info-list";
+            authorities.forEach((auth) => {
+              const li = document.createElement("li");
+              const label = auth.abbreviation ? `${auth.name} (${auth.abbreviation})` : auth.name;
+              li.append(document.createTextNode(`${label} `));
+              if (isSafeHttpUrl(auth.website)) {
+                const a = document.createElement("a");
+                a.href = auth.website;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.textContent = auth.website;
+                li.append(a);
+              }
+              list.append(li);
+            });
+            countryDetailPanel.append(list);
+          }
+        } catch (_err) {
+          countryDetailPanel.textContent = `Could not load country details for ${code}.`;
+        }
+      }
+
+      async function loadCountries() {
+        const base = getCleanBaseUrl();
+        const params = new URLSearchParams();
+        if (countrySubregionSelect.value) params.set("subregion", countrySubregionSelect.value);
+        if (countryStatusSelect.value) params.set("coverage_status", countryStatusSelect.value);
+        const query = params.toString();
+        const url = query ? `${base}/api/v1/countries?${query}` : `${base}/api/v1/countries`;
+
+        countryExplorerStatus.textContent = "Loading African countries...";
+        try {
+          const res = await fetch(url, { headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const countries = (await res.json()).data || [];
+          countryTableBody.replaceChildren();
+          countryExplorerStatus.textContent = `Showing ${countries.length} African countries.`;
+
+          if (countries.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 7;
+            td.textContent = "No countries match the selected filters.";
+            tr.append(td);
+            countryTableBody.append(tr);
+            return;
+          }
+
+          countries.forEach((c) => {
+            const tr = document.createElement("tr");
+
+            const tdName = document.createElement("td");
+            tdName.textContent = c.name;
+            const tdCode = document.createElement("td");
+            const codeEl = document.createElement("code");
+            codeEl.className = "inline-code";
+            codeEl.textContent = c.code;
+            tdCode.append(codeEl);
+
+            const tdSub = document.createElement("td");
+            tdSub.textContent = c.subregion;
+
+            const tdCov = document.createElement("td");
+            const badge = document.createElement("span");
+            badge.className = coverageTagClass(c.coverage_status);
+            badge.textContent = formatStatusLabel(c.coverage_status);
+            tdCov.append(badge);
+
+            const tdInst = document.createElement("td");
+            tdInst.className = "tabular";
+            tdInst.textContent = String(c.institution_count ?? 0);
+
+            const tdVer = document.createElement("td");
+            tdVer.className = "tabular";
+            tdVer.textContent = String(c.verified_institution_count ?? 0);
+
+            const tdAct = document.createElement("td");
+            const authBtn = document.createElement("button");
+            authBtn.type = "button";
+            authBtn.className = "btn btn-outline btn-sm";
+            authBtn.textContent = "Authorities";
+            authBtn.addEventListener("click", () => inspectCountryDetail(c.code));
+            tdAct.append(authBtn);
+
+            if ((c.institution_count || 0) > 0) {
+              const filterBtn = document.createElement("button");
+              filterBtn.type = "button";
+              filterBtn.className = "btn btn-outline btn-sm";
+              filterBtn.style.marginLeft = "6px";
+              filterBtn.textContent = "Browse";
+              filterBtn.addEventListener("click", () => {
+                dirCountrySelect.value = c.code;
+                loadDirectory();
+                document.getElementById("directory").scrollIntoView();
+              });
+              tdAct.append(filterBtn);
+            }
+
+            tr.append(tdName, tdCode, tdSub, tdCov, tdInst, tdVer, tdAct);
+            countryTableBody.append(tr);
+          });
+        } catch (_err) {
+          countryTableBody.replaceChildren();
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 7;
+          td.textContent =
+            `API server unreachable at ${base}. Start the API server or configure a live base URL above, then click Load countries.`;
+          tr.append(td);
+          countryTableBody.append(tr);
+          countryExplorerStatus.textContent = `Could not load countries from ${base}.`;
+        }
+      }
+
+      countrySubregionSelect.addEventListener("change", loadCountries);
+      countryStatusSelect.addEventListener("change", loadCountries);
+      countryRefreshBtn.addEventListener("click", loadCountries);
 
       async function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2844,6 +3873,9 @@ print(stats)</code></pre>
 
       syncBaseUrlReferences();
       toggleScrollTop();
+      loadCoverageMetrics();
+      loadDirectory();
+      loadCountries();
     })();
   </script>
 </body>
