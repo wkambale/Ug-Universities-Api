@@ -13,6 +13,7 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from app.catalog import models as _catalog_models  # noqa: F401
+from app.catalog.institutions_router import institutions_router, resolve_router
 from app.config import settings
 from app.core.exceptions import (
     global_exception_handler,
@@ -95,6 +96,7 @@ class RootResponse(BaseModel):
     docs: str
     redoc: str
     portal: str
+    institutions: str
     universities: str
     stats: str
 
@@ -128,6 +130,8 @@ app.add_exception_handler(StarletteHTTPException, http_exception_handler)
 app.add_exception_handler(RequestValidationError, validation_exception_handler)
 
 # Routers
+app.include_router(institutions_router, prefix="/api/v1/institutions", tags=["Institutions"])
+app.include_router(resolve_router, prefix="/api/v1/resolve", tags=["Resolution"])
 app.include_router(universities_router, prefix="/api/v1/universities", tags=["Universities"])
 app.include_router(stats_router, prefix="/api/v1/stats", tags=["Stats"])
 app.include_router(health_router, tags=["Health"])
@@ -142,6 +146,7 @@ async def root() -> RootResponse:
         docs="/docs",
         redoc="/redoc",
         portal="/portal",
+        institutions="/api/v1/institutions",
         universities="/api/v1/universities/",
         stats="/api/v1/stats/",
     )
