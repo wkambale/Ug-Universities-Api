@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from datetime import datetime
 from enum import StrEnum
+from typing import Literal
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -208,3 +209,29 @@ class UniversityGeo(BaseModel):
     longitude: float | None = None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class UniversityResponse(BaseModel):
+    status: Literal["success"] = "success"
+    data: UniversityOut
+
+
+class UniversityDataListResponse(BaseModel):
+    status: Literal["success"] = "success"
+    data: list[UniversityOut]
+
+
+class UniversityListResponse(BaseModel):
+    status: Literal["success"] = "success"
+    count: int
+    page: int
+    page_size: int
+    total_pages: int
+    next: str | None
+    previous: str | None
+    results: list[UniversityOut]
+
+
+class UniversityGeoListResponse(BaseModel):
+    status: Literal["success"] = "success"
+    data: list[UniversityGeo]

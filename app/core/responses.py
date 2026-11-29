@@ -1,9 +1,32 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+
+
+class ErrorResponse(BaseModel):
+    status: Literal["error"] = "error"
+    code: int
+    message: str
+    details: list[dict[str, Any]] | None = None
+
+
+class MessageResponse(BaseModel):
+    status: Literal["success"] = "success"
+    message: str
+
+
+class StringListResponse(BaseModel):
+    status: Literal["success"] = "success"
+    data: list[str]
+
+
+class CountByTypeResponse(BaseModel):
+    status: Literal["success"] = "success"
+    data: dict[str, int]
 
 
 def success_response(
