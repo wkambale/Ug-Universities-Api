@@ -1,13 +1,7 @@
-# ────────────────────────────────────────────
-# Project-specific exclusions
-# ────────────────────────────────────────────
+# Local planning notes
 agents.md
-index.html
-requirements-dev.txt
 
-# ────────────────────────────────────────────
 # Python
-# ────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
@@ -17,31 +11,31 @@ dist/
 build/
 *.egg
 
-# ────────────────────────────────────────────
 # Virtual environments
-# ────────────────────────────────────────────
 env/
 venv/
 .venv/
 ENV/
 
-# ────────────────────────────────────────────
 # Environment and secrets
-# ────────────────────────────────────────────
 .env
 .env.*
 !.env.example
 github-actions-key.json
 
-# ────────────────────────────────────────────
-# Database
-# ────────────────────────────────────────────
-db.sqlite3
+# Databases and logs
 *.db
+*.sqlite3
+*.log
 
-# ────────────────────────────────────────────
-# IDE / Editor
-# ────────────────────────────────────────────
+# Tool caches and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# IDE and OS artifacts
 .vscode/
 .idea/
 *.swp
@@ -49,31 +43,5 @@ db.sqlite3
 *~
 .DS_Store
 
-# ────────────────────────────────────────────
-# Alembic auto-generated migrations
-# ────────────────────────────────────────────
-alembic/versions/
-
-# ────────────────────────────────────────────
-# Legacy Django artifacts
-# ────────────────────────────────────────────
-Procfile
-Aptfile
-accounts/
-universities/
-src/
-manage.py
-filters.py
-
-# ────────────────────────────────────────────
-# Testing / Coverage
-# ────────────────────────────────────────────
-.coverage
-htmlcov/
-.pytest_cache/
-test_universities_data.json
-
-# ────────────────────────────────────────────
-# Docker
-# ────────────────────────────────────────────
+# Docker local overrides
 docker-compose.override.yml
