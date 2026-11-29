@@ -112,6 +112,13 @@ jobs:
             -e POSTGRES_PASSWORD=ci_smoke_password \
             -e POSTGRES_DB=universities \
             postgres:15-alpine
+          trap "docker rm -f ug-api-smoke ug-pg-smoke 2>/dev/null || true; docker network rm ug-ci-net 2>/dev/null || true" EXIT
+          for i in $(seq 1 30); do
+            if docker exec ug-pg-smoke pg_isready -U api_user -d universities; then
+              break
+            fi
+            sleep 1
+          done
           docker run -d --name ug-api-smoke --network ug-ci-net -p 18080:18080 \
             -e PORT=18080 \
             -e UVICORN_WORKERS=1 \
@@ -120,7 +127,6 @@ jobs:
             -e ADMIN_TOKEN="smoke-test-token-value-123456" \
             -e SECRET_KEY="smoke-test-secret-value-123456" \
             ug-universities-api:ci
-          trap "docker rm -f ug-api-smoke ug-pg-smoke; docker network rm ug-ci-net" EXIT
           for i in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:18080/health \
               && curl -fsS http://127.0.0.1:18080/ready \
