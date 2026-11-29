@@ -1,16 +1,139 @@
-name: Test on PR
+name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  lint-typecheck:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
-      - run: pytest tests/ -v --tb=short
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy app/ tests/
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: bandit -r app/ -ll
+      - run: pip-audit --desc
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - run: pytest --cov=app --cov-report=term-missing --cov-fail-under=85 -v --tb=short
+
+  postgres-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: api_user
+          POSTGRES_PASSWORD: ci_test_password
+          POSTGRES_DB: universities_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Run full test suite against PostgreSQL 15
+        env:
+          TEST_DATABASE_URL: postgresql+asyncpg://api_user:ci_test_password@127.0.0.1:5432/universities_test
+        run: pytest tests/ -v --tb=short
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build container image
+        run: docker build -t ug-universities-api:ci .
+      - name: Verify non-root user, PostgreSQL readiness, and HTTP endpoints
+        run: |
+          USER_ID=$(docker run --rm --entrypoint id ug-universities-api:ci -u)
+          if [ "$USER_ID" = "0" ]; then
+            echo "Container must not run as root" >&2
+            exit 1
+          fi
+          docker network create ug-ci-net
+          docker run -d --name ug-pg-smoke --network ug-ci-net \
+            -e POSTGRES_USER=api_user \
+            -e POSTGRES_PASSWORD=ci_smoke_password \
+            -e POSTGRES_DB=universities \
+            postgres:15-alpine
+          trap "docker rm -f ug-api-smoke ug-pg-smoke 2>/dev/null || true; docker network rm ug-ci-net 2>/dev/null || true" EXIT
+          for i in $(seq 1 30); do
+            if docker exec ug-pg-smoke pg_isready -U api_user -d universities; then
+              break
+            fi
+            sleep 1
+          done
+          docker run -d --name ug-api-smoke --network ug-ci-net -p 18080:18080 \
+            -e PORT=18080 \
+            -e UVICORN_WORKERS=1 \
+            -e ENVIRONMENT=development \
+            -e DATABASE_URL="postgresql+asyncpg://api_user:ci_smoke_password@ug-pg-smoke:5432/universities" \
+            -e ADMIN_TOKEN="smoke-test-token-value-123456" \
+            -e SECRET_KEY="smoke-test-secret-value-123456" \
+            ug-universities-api:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:18080/health \
+              && curl -fsS http://127.0.0.1:18080/ready \
+              && curl -fsS -I http://127.0.0.1:18080/health | grep -qi "x-request-id:"; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs ug-api-smoke
+          exit 1

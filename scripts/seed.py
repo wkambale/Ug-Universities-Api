@@ -2,6 +2,7 @@
 Run once after first migration to seed PostgreSQL from JSON source.
 Usage: python scripts/seed.py
 """
+
 import asyncio
 import json
 import os
@@ -19,7 +20,7 @@ async def seed():
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
         "uganda-universities-domains.json",
     )
-    with open(json_path, "r") as f:
+    with open(json_path) as f:
         records = json.load(f)
 
     async with AsyncSessionLocal() as db:
@@ -33,8 +34,10 @@ async def seed():
                 type=entry.get("type", "private"),
                 domains=entry.get("domains", []),
                 web_pages=entry.get("web_pages", []),
-                latitude=entry.get("latitude") or (float(entry["lat"]) if entry.get("lat") else None),
-                longitude=entry.get("longitude") or (float(entry["lon"]) if entry.get("lon") else None),
+                latitude=entry.get("latitude")
+                or (float(entry["lat"]) if entry.get("lat") else None),
+                longitude=entry.get("longitude")
+                or (float(entry["lon"]) if entry.get("lon") else None),
                 established=entry.get("established"),
                 alpha_two_code=entry.get("alpha_two_code", "UG"),
                 alpha_three_code=entry.get("alpha_three_code", "UGA"),

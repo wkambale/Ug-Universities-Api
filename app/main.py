@@ -8,13 +8,15 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
 
-from app.database import engine, Base
-from app.universities.router import router as universities_router
-from app.stats.router import router as stats_router
-from app.core.health import router as health_router
-from app.core.exceptions import global_exception_handler, http_exception_handler
 from app.config import settings
+from app.core.exceptions import global_exception_handler, http_exception_handler
+from app.core.health import router as health_router
+from app.core.logging import RequestLoggingMiddleware, configure_logging
+from app.database import Base, engine
+from app.stats.router import router as stats_router
+from app.universities.router import router as universities_router
 
+configure_logging(settings.ENVIRONMENT)
 logger = logging.getLogger("uvicorn.error")
 
 
@@ -29,9 +31,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         response.headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=()"
         if settings.ENVIRONMENT == "production":
-            response.headers["Strict-Transport-Security"] = (
-                "max-age=31536000; includeSubDomains"
-            )
+            response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
         return response
 
 
@@ -58,22 +58,21 @@ app = FastAPI(
 # ── Middleware ───────────────────────────────────────────────────
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],          # public read API — open CORS
+    allow_origins=["*"],  # public read API — open CORS
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
     expose_headers=["Content-Disposition"],
     max_age=600,
 )
 app.add_middleware(SecurityHeadersMiddleware)
+app.add_middleware(RequestLoggingMiddleware)
 
 # ── Exception handlers ──────────────────────────────────────────
 app.add_exception_handler(Exception, global_exception_handler)
 app.add_exception_handler(HTTPException, http_exception_handler)
 
 # ── Routers ─────────────────────────────────────────────────────
-app.include_router(
-    universities_router, prefix="/api/v1/universities", tags=["Universities"]
-)
+app.include_router(universities_router, prefix="/api/v1/universities", tags=["Universities"])
 app.include_router(stats_router, prefix="/api/v1/stats", tags=["Stats"])
 app.include_router(health_router, tags=["Health"])
 
