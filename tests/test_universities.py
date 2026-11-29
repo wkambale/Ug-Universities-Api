@@ -12,14 +12,27 @@ def make_university():
             "web_pages": ["http://test.edu"],
         }
         return {**defaults, **kwargs}
+
     return _make
 
 
 @pytest.mark.asyncio
 async def test_create_university_no_auth(client, make_university):
-    """Write endpoints should return 403 without a bearer token."""
+    """Write endpoints should return 401 without a bearer token."""
     data = make_university()
     response = await client.post("/api/v1/universities/", json=data)
+    assert response.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_create_university_invalid_token(client, make_university):
+    """Write endpoints should return 403 with an invalid bearer token."""
+    data = make_university()
+    response = await client.post(
+        "/api/v1/universities/",
+        json=data,
+        headers={"Authorization": "Bearer wrong-token"},
+    )
     assert response.status_code == 403
 
 
@@ -36,8 +49,16 @@ async def test_create_university(client, admin_headers, make_university):
 @pytest.mark.asyncio
 async def test_list_universities(client, admin_headers, make_university):
     """List endpoint should return paginated results."""
-    await client.post("/api/v1/universities/", json=make_university(name="Makerere", type="public"), headers=admin_headers)
-    await client.post("/api/v1/universities/", json=make_university(name="KIU", type="private"), headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json=make_university(name="Makerere", type="public"),
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json=make_university(name="KIU", type="private"),
+        headers=admin_headers,
+    )
 
     response = await client.get("/api/v1/universities/")
     assert response.status_code == 200
@@ -50,7 +71,9 @@ async def test_list_universities(client, admin_headers, make_university):
 @pytest.mark.asyncio
 async def test_get_university(client, admin_headers, make_university):
     """Retrieve a single university by ID."""
-    c_res = await client.post("/api/v1/universities/", json=make_university(), headers=admin_headers)
+    c_res = await client.post(
+        "/api/v1/universities/", json=make_university(), headers=admin_headers
+    )
     u_id = c_res.json()["data"]["id"]
 
     response = await client.get(f"/api/v1/universities/{u_id}")
@@ -69,7 +92,9 @@ async def test_get_university_not_found(client):
 @pytest.mark.asyncio
 async def test_update_university_put(client, admin_headers, make_university):
     """Full update (PUT) of an existing university."""
-    c_res = await client.post("/api/v1/universities/", json=make_university(), headers=admin_headers)
+    c_res = await client.post(
+        "/api/v1/universities/", json=make_university(), headers=admin_headers
+    )
     u_id = c_res.json()["data"]["id"]
 
     put_data = {
@@ -86,10 +111,14 @@ async def test_update_university_put(client, admin_headers, make_university):
 @pytest.mark.asyncio
 async def test_update_university_patch(client, admin_headers, make_university):
     """Partial update (PATCH) of an existing university."""
-    c_res = await client.post("/api/v1/universities/", json=make_university(), headers=admin_headers)
+    c_res = await client.post(
+        "/api/v1/universities/", json=make_university(), headers=admin_headers
+    )
     u_id = c_res.json()["data"]["id"]
 
-    patch_res = await client.patch(f"/api/v1/universities/{u_id}", json={"name": "New Name"}, headers=admin_headers)
+    patch_res = await client.patch(
+        f"/api/v1/universities/{u_id}", json={"name": "New Name"}, headers=admin_headers
+    )
     assert patch_res.status_code == 200
     assert patch_res.json()["data"]["name"] == "New Name"
     # Original fields should be preserved
@@ -99,14 +128,18 @@ async def test_update_university_patch(client, admin_headers, make_university):
 @pytest.mark.asyncio
 async def test_update_not_found(client, admin_headers):
     """Update a non-existent university should return 404."""
-    res = await client.patch("/api/v1/universities/99999", json={"name": "Ghost"}, headers=admin_headers)
+    res = await client.patch(
+        "/api/v1/universities/99999", json={"name": "Ghost"}, headers=admin_headers
+    )
     assert res.status_code == 404
 
 
 @pytest.mark.asyncio
 async def test_delete_university(client, admin_headers, make_university):
     """Soft-delete sets is_active=False; university no longer appears in default list."""
-    c_res = await client.post("/api/v1/universities/", json=make_university(), headers=admin_headers)
+    c_res = await client.post(
+        "/api/v1/universities/", json=make_university(), headers=admin_headers
+    )
     u_id = c_res.json()["data"]["id"]
 
     del_res = await client.delete(f"/api/v1/universities/{u_id}", headers=admin_headers)
@@ -131,9 +164,11 @@ async def test_delete_not_found(client, admin_headers):
 
 @pytest.mark.asyncio
 async def test_delete_without_auth(client, admin_headers, make_university):
-    """Delete without token should return 403."""
-    c_res = await client.post("/api/v1/universities/", json=make_university(), headers=admin_headers)
+    """Delete without token should return 401."""
+    c_res = await client.post(
+        "/api/v1/universities/", json=make_university(), headers=admin_headers
+    )
     u_id = c_res.json()["data"]["id"]
 
     del_res = await client.delete(f"/api/v1/universities/{u_id}")
-    assert del_res.status_code == 403
+    assert del_res.status_code == 401

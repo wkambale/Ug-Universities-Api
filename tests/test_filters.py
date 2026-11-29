@@ -12,8 +12,16 @@ def base_data():
 @pytest.mark.asyncio
 async def test_filter_by_type(client, admin_headers, base_data):
     """Filter universities by type (public/private)."""
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Public Uni", "location": "Kampala", "type": "public"}, headers=admin_headers)
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Private Uni", "location": "Entebbe", "type": "private"}, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Public Uni", "location": "Kampala", "type": "public"},
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Private Uni", "location": "Entebbe", "type": "private"},
+        headers=admin_headers,
+    )
 
     res_public = await client.get("/api/v1/universities/?type=public")
     assert res_public.json()["count"] == 1
@@ -27,8 +35,16 @@ async def test_filter_by_type(client, admin_headers, base_data):
 @pytest.mark.asyncio
 async def test_filter_by_location(client, admin_headers, base_data):
     """Filter universities by location (case-insensitive partial match)."""
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Uni A", "location": "Kampala", "type": "public"}, headers=admin_headers)
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Uni B", "location": "Gulu", "type": "private"}, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Uni A", "location": "Kampala", "type": "public"},
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Uni B", "location": "Gulu", "type": "private"},
+        headers=admin_headers,
+    )
 
     res_kampala = await client.get("/api/v1/universities/?location=Kampala")
     assert res_kampala.json()["count"] == 1
@@ -38,8 +54,16 @@ async def test_filter_by_location(client, admin_headers, base_data):
 @pytest.mark.asyncio
 async def test_search(client, admin_headers, base_data):
     """Search across name, abbrev, and location fields."""
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Makerere", "location": "Kampala", "type": "public"}, headers=admin_headers)
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Kyambogo", "location": "Kampala", "type": "public"}, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Makerere", "location": "Kampala", "type": "public"},
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Kyambogo", "location": "Kampala", "type": "public"},
+        headers=admin_headers,
+    )
 
     res_search = await client.get("/api/v1/universities/?search=makerere")
     assert res_search.json()["count"] == 1
@@ -49,8 +73,16 @@ async def test_search(client, admin_headers, base_data):
 @pytest.mark.asyncio
 async def test_search_by_location(client, admin_headers, base_data):
     """Search should also match location field."""
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Uni X", "location": "Gulu", "type": "public"}, headers=admin_headers)
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Uni Y", "location": "Kampala", "type": "private"}, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Uni X", "location": "Gulu", "type": "public"},
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Uni Y", "location": "Kampala", "type": "private"},
+        headers=admin_headers,
+    )
 
     res = await client.get("/api/v1/universities/?search=gulu")
     assert res.json()["count"] == 1
@@ -60,8 +92,16 @@ async def test_search_by_location(client, admin_headers, base_data):
 @pytest.mark.asyncio
 async def test_ordering_ascending(client, admin_headers, base_data):
     """Ordering by name ascending."""
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Zulu Uni", "location": "Kampala", "type": "public"}, headers=admin_headers)
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Alpha Uni", "location": "Gulu", "type": "private"}, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Zulu Uni", "location": "Kampala", "type": "public"},
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Alpha Uni", "location": "Gulu", "type": "private"},
+        headers=admin_headers,
+    )
 
     res = await client.get("/api/v1/universities/?ordering=name")
     results = res.json()["results"]
@@ -72,8 +112,16 @@ async def test_ordering_ascending(client, admin_headers, base_data):
 @pytest.mark.asyncio
 async def test_ordering_descending(client, admin_headers, base_data):
     """Ordering by name descending (prefix -)."""
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Zulu Uni", "location": "Kampala", "type": "public"}, headers=admin_headers)
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Alpha Uni", "location": "Gulu", "type": "private"}, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Zulu Uni", "location": "Kampala", "type": "public"},
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Alpha Uni", "location": "Gulu", "type": "private"},
+        headers=admin_headers,
+    )
 
     res = await client.get("/api/v1/universities/?ordering=-name")
     results = res.json()["results"]
@@ -84,8 +132,28 @@ async def test_ordering_descending(client, admin_headers, base_data):
 @pytest.mark.asyncio
 async def test_ordering_by_established(client, admin_headers, base_data):
     """Ordering by established year."""
-    await client.post("/api/v1/universities/", json={**base_data, "name": "Old Uni", "location": "Kampala", "type": "public", "established": 1922}, headers=admin_headers)
-    await client.post("/api/v1/universities/", json={**base_data, "name": "New Uni", "location": "Gulu", "type": "private", "established": 2015}, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            **base_data,
+            "name": "Old Uni",
+            "location": "Kampala",
+            "type": "public",
+            "established": 1922,
+        },
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            **base_data,
+            "name": "New Uni",
+            "location": "Gulu",
+            "type": "private",
+            "established": 2015,
+        },
+        headers=admin_headers,
+    )
 
     res = await client.get("/api/v1/universities/?ordering=-established")
     results = res.json()["results"]
@@ -97,7 +165,11 @@ async def test_ordering_by_established(client, admin_headers, base_data):
 async def test_pagination(client, admin_headers, base_data):
     """Pagination controls page, page_size, total_pages, next, previous."""
     for i in range(25):
-        await client.post("/api/v1/universities/", json={**base_data, "name": f"Uni {i:03d}", "location": "Kampala", "type": "public"}, headers=admin_headers)
+        await client.post(
+            "/api/v1/universities/",
+            json={**base_data, "name": f"Uni {i:03d}", "location": "Kampala", "type": "public"},
+            headers=admin_headers,
+        )
 
     # Page 1
     res = await client.get("/api/v1/universities/?page=1&page_size=10")
@@ -126,7 +198,11 @@ async def test_pagination(client, admin_headers, base_data):
 @pytest.mark.asyncio
 async def test_filter_is_active(client, admin_headers, base_data):
     """is_active filter shows active (default) or inactive universities."""
-    c_res = await client.post("/api/v1/universities/", json={**base_data, "name": "Active Uni", "location": "Kampala", "type": "public"}, headers=admin_headers)
+    c_res = await client.post(
+        "/api/v1/universities/",
+        json={**base_data, "name": "Active Uni", "location": "Kampala", "type": "public"},
+        headers=admin_headers,
+    )
     u_id = c_res.json()["data"]["id"]
 
     # Soft delete

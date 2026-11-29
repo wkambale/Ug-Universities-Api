@@ -51,11 +51,19 @@ async def test_openapi_schema(client):
 @pytest.mark.asyncio
 async def test_geo_endpoint(client, admin_headers):
     """Geo endpoint returns universities with coordinates."""
-    await client.post("/api/v1/universities/", json={
-        "name": "Geo Uni", "location": "Kampala", "type": "public",
-        "domains": [], "web_pages": [],
-        "latitude": 0.3476, "longitude": 32.5825
-    }, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            "name": "Geo Uni",
+            "location": "Kampala",
+            "type": "public",
+            "domains": [],
+            "web_pages": [],
+            "latitude": 0.3476,
+            "longitude": 32.5825,
+        },
+        headers=admin_headers,
+    )
 
     response = await client.get("/api/v1/universities/geo")
     assert response.status_code == 200
@@ -68,10 +76,17 @@ async def test_geo_endpoint(client, admin_headers):
 @pytest.mark.asyncio
 async def test_domains_endpoint(client, admin_headers):
     """Domains endpoint returns flat list of all domains."""
-    await client.post("/api/v1/universities/", json={
-        "name": "Domain Uni", "location": "Kampala", "type": "public",
-        "domains": ["mak.ac.ug", "mak.edu"], "web_pages": []
-    }, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            "name": "Domain Uni",
+            "location": "Kampala",
+            "type": "public",
+            "domains": ["mak.ac.ug", "mak.edu"],
+            "web_pages": [],
+        },
+        headers=admin_headers,
+    )
 
     response = await client.get("/api/v1/universities/domains")
     assert response.status_code == 200
@@ -83,12 +98,28 @@ async def test_domains_endpoint(client, admin_headers):
 @pytest.mark.asyncio
 async def test_locations_endpoint(client, admin_headers):
     """Locations endpoint returns distinct list of locations."""
-    await client.post("/api/v1/universities/", json={
-        "name": "Loc Uni 1", "location": "Kampala", "type": "public", "domains": [], "web_pages": []
-    }, headers=admin_headers)
-    await client.post("/api/v1/universities/", json={
-        "name": "Loc Uni 2", "location": "Gulu", "type": "private", "domains": [], "web_pages": []
-    }, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            "name": "Loc Uni 1",
+            "location": "Kampala",
+            "type": "public",
+            "domains": [],
+            "web_pages": [],
+        },
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            "name": "Loc Uni 2",
+            "location": "Gulu",
+            "type": "private",
+            "domains": [],
+            "web_pages": [],
+        },
+        headers=admin_headers,
+    )
 
     response = await client.get("/api/v1/universities/locations")
     assert response.status_code == 200
@@ -111,12 +142,28 @@ async def test_types_endpoint(client):
 @pytest.mark.asyncio
 async def test_count_endpoint(client, admin_headers):
     """Count endpoint returns counts by type."""
-    await client.post("/api/v1/universities/", json={
-        "name": "Count Public", "location": "Kampala", "type": "public", "domains": [], "web_pages": []
-    }, headers=admin_headers)
-    await client.post("/api/v1/universities/", json={
-        "name": "Count Private", "location": "Gulu", "type": "private", "domains": [], "web_pages": []
-    }, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            "name": "Count Public",
+            "location": "Kampala",
+            "type": "public",
+            "domains": [],
+            "web_pages": [],
+        },
+        headers=admin_headers,
+    )
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            "name": "Count Private",
+            "location": "Gulu",
+            "type": "private",
+            "domains": [],
+            "web_pages": [],
+        },
+        headers=admin_headers,
+    )
 
     response = await client.get("/api/v1/universities/count")
     assert response.status_code == 200

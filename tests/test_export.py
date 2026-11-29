@@ -1,16 +1,24 @@
-import pytest
-import json
 import csv
 import io
+import json
+
+import pytest
 
 
 @pytest.mark.asyncio
 async def test_export_json(client, admin_headers):
     """JSON export should return valid JSON with all university data."""
-    await client.post("/api/v1/universities/", json={
-        "name": "JSON Uni", "location": "Entebbe", "type": "public",
-        "domains": ["json.edu"], "web_pages": ["http://json.edu"]
-    }, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            "name": "JSON Uni",
+            "location": "Entebbe",
+            "type": "public",
+            "domains": ["json.edu"],
+            "web_pages": ["http://json.edu"],
+        },
+        headers=admin_headers,
+    )
 
     response = await client.get("/api/v1/universities/export/json")
     assert response.status_code == 200
@@ -29,10 +37,17 @@ async def test_export_json(client, admin_headers):
 async def test_export_json_multiple(client, admin_headers):
     """JSON export should include all universities."""
     for i in range(5):
-        await client.post("/api/v1/universities/", json={
-            "name": f"Uni {i}", "location": "Kampala", "type": "private",
-            "domains": [], "web_pages": []
-        }, headers=admin_headers)
+        await client.post(
+            "/api/v1/universities/",
+            json={
+                "name": f"Uni {i}",
+                "location": "Kampala",
+                "type": "private",
+                "domains": [],
+                "web_pages": [],
+            },
+            headers=admin_headers,
+        )
 
     response = await client.get("/api/v1/universities/export/json")
     assert response.status_code == 200
@@ -42,10 +57,17 @@ async def test_export_json_multiple(client, admin_headers):
 @pytest.mark.asyncio
 async def test_export_csv(client, admin_headers):
     """CSV export should return valid CSV with correct headers and data."""
-    await client.post("/api/v1/universities/", json={
-        "name": "CSV Uni", "location": "Jinja", "type": "private",
-        "domains": ["csv.edu"], "web_pages": ["http://csv.edu"]
-    }, headers=admin_headers)
+    await client.post(
+        "/api/v1/universities/",
+        json={
+            "name": "CSV Uni",
+            "location": "Jinja",
+            "type": "private",
+            "domains": ["csv.edu"],
+            "web_pages": ["http://csv.edu"],
+        },
+        headers=admin_headers,
+    )
 
     response = await client.get("/api/v1/universities/export/csv")
     assert response.status_code == 200

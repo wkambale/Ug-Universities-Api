@@ -1,58 +1,64 @@
-from pydantic import BaseModel, ConfigDict
-from typing import Optional, List
-from enum import Enum
 from datetime import datetime
+from enum import StrEnum
 
-class UniversityType(str, Enum):
-    public   = "public"
-    private  = "private"
+from pydantic import BaseModel, ConfigDict
+
+
+class UniversityType(StrEnum):
+    public = "public"
+    private = "private"
     military = "military"
 
+
 class UniversityBase(BaseModel):
-    name:             str
-    abbrev:           Optional[str] = None
-    location:         str
-    type:             UniversityType
-    domains:          List[str] = []
-    web_pages:        List[str] = []
-    latitude:         Optional[float] = None
-    longitude:        Optional[float] = None
-    established:      Optional[int] = None
-    logo_url:         Optional[str] = None
+    name: str
+    abbrev: str | None = None
+    location: str
+    type: UniversityType
+    domains: list[str] = []
+    web_pages: list[str] = []
+    latitude: float | None = None
+    longitude: float | None = None
+    established: int | None = None
+    logo_url: str | None = None
+
 
 class UniversityCreate(UniversityBase):
     pass
 
+
 class UniversityUpdate(BaseModel):
-    name:             Optional[str] = None
-    abbrev:           Optional[str] = None
-    location:         Optional[str] = None
-    type:             Optional[UniversityType] = None
-    domains:          Optional[List[str]] = None
-    web_pages:        Optional[List[str]] = None
-    latitude:         Optional[float] = None
-    longitude:        Optional[float] = None
-    established:      Optional[int] = None
-    logo_url:         Optional[str] = None
+    name: str | None = None
+    abbrev: str | None = None
+    location: str | None = None
+    type: UniversityType | None = None
+    domains: list[str] | None = None
+    web_pages: list[str] | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    established: int | None = None
+    logo_url: str | None = None
+
 
 class UniversityOut(UniversityBase):
-    id:               int
-    alpha_two_code:   str
+    id: int
+    alpha_two_code: str
     alpha_three_code: str
-    country:          str
-    is_active:        bool
-    created_at:       datetime
-    updated_at:       Optional[datetime] = None
-    
+    country: str
+    is_active: bool
+    created_at: datetime
+    updated_at: datetime | None = None
+
     model_config = ConfigDict(from_attributes=True)
 
+
 class UniversityGeo(BaseModel):
-    id:        int
-    name:      str
-    abbrev:    Optional[str] = None
-    location:  str
-    type:      UniversityType
-    latitude:  Optional[float] = None
-    longitude: Optional[float] = None
-    
+    id: int
+    name: str
+    abbrev: str | None = None
+    location: str
+    type: UniversityType
+    latitude: float | None = None
+    longitude: float | None = None
+
     model_config = ConfigDict(from_attributes=True)
